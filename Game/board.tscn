@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c1nvpsrx2r06b" path="res://icon.png" id="2_nt2nu"]
 [ext_resource type="Script" uid="uid://46mmmus18g3m" path="res://BoardGameEngine/Core/Components/StackableBoardObject.gd" id="3_gn7pi"]
 [ext_resource type="Script" uid="uid://b287j3hmroy1h" path="res://BoardGameEngine/Core/Components/card/Card.gd" id="4_gn7pi"]
+[ext_resource type="Texture2D" uid="uid://cc7w6rbfmj1td" path="res://red_icon.png" id="4_sbf3a"]
 [ext_resource type="Resource" uid="uid://fanwomlfofoo" path="res://Game/resources/cards/card_1.tres" id="5_xtqq7"]
 [ext_resource type="Script" uid="uid://cqw2j4gi4rn04" path="res://BoardGameEngine/Core/Components/die/Die.gd" id="6_xtqq7"]
 [ext_resource type="Resource" uid="uid://lq0mlcvlmj1q" path="res://BoardGameEngine/Resources/dices/d6.tres" id="7_f38gw"]
@@ -44,6 +45,14 @@ offset_top = 1603.0
 offset_right = 1775.0
 offset_bottom = 1768.0
 texture = ExtResource("2_nt2nu")
+script = ExtResource("3_gn7pi")
+
+[node name="BoardObject6" type="TextureRect" parent="." unique_id=1303212099]
+offset_left = 1048.0
+offset_top = 1869.0
+offset_right = 1213.0
+offset_bottom = 2034.0
+texture = ExtResource("4_sbf3a")
 script = ExtResource("3_gn7pi")
 
 [node name="Card" type="TextureRect" parent="." unique_id=2010803809]

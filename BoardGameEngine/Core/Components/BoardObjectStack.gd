@@ -10,7 +10,7 @@ var _dissolving: bool = false
 var active_type: Script = null
 var objects_rotation: float 
 
-const OBJECTS_SEPARATION: float = 5.0
+const MIN_OBJECTS_SEPARATION: float = 3.0
 
 
 func setup(_objects: Array[StackableBoardObject]) -> BoardObjectStack:
@@ -43,6 +43,8 @@ func _ready() -> void:
 		for obj in get_children():
 			if obj is BoardObject:
 				objects.append(obj)
+	
+	renderer_3D.elevation = 0.0
 	
 	update_display()
 
@@ -120,15 +122,18 @@ func update_display() -> void:
 	if objects.is_empty():
 		return
 	
-	if shadow.get_parent() == self:
-		move_child(shadow, 0)
+	if renderer_3D.get_parent() == self:
+		move_child(renderer_3D, 0)
 	for obj in objects:
 		move_child(obj, -1)
 	
-	var new_rise: float = (objects.size() - 1) * OBJECTS_SEPARATION
-	shadow.source = objects[0]
-	shadow.show_edge = false
-	shadow.object_thickness = new_rise + objects.back().shadow.object_thickness
+	# The stack's renderer only draws the shadow of the whole stack. Every stacked
+	# object draws its own side and bevel, so the stack's renderer must draw neither.
+	renderer_3D.source = objects[0]
+	renderer_3D.show_side = false
+	renderer_3D.show_bevel = false
+	renderer_3D.object_thickness = objects[0].renderer_3D.object_thickness
+	renderer_3D.stack_rise = _get_stack_rise()
 	
 	_layout()
 
@@ -137,19 +142,26 @@ func _layout() -> void:
 	if objects.is_empty():
 		return
 	
+	# Compute each object's elevation once (cumulative thickness of the objects below).
+	var elevations: Array[float] = []
+	var elevation: float = 0.0
+	for obj in objects:
+		elevations.append(elevation)
+		elevation += _get_separation(obj)
+	
 	# Layout space: bottom object's center is the origin, higher objects go up.
 	var bounds: Rect2
 	for i in objects.size():
 		var obj := objects[i]
 		obj.pivot_offset = obj.size / 2.0
 		var half := _rotated_half_extents(obj.size, objects_rotation)
-		var center := Vector2(0.0, -i * OBJECTS_SEPARATION)
+		var center := Vector2(0.0, -elevations[i])
 		var rect := Rect2(center - half, half * 2.0)
 		bounds = rect if i == 0 else bounds.merge(rect)
 	
 	for i in objects.size():
 		var obj := objects[i]
-		var center := Vector2(0.0, -i * OBJECTS_SEPARATION)
+		var center := Vector2(0.0, -elevations[i])
 		# position is the unrotated top-left; rotation happens around the object's center
 		obj.position = center - bounds.position - obj.size / 2.0
 	
@@ -163,6 +175,25 @@ func _layout() -> void:
 	size = bounds.size
 	pivot_offset = size / 2.0
 	queue_redraw()
+
+
+# Gap between an object and the one resting on top of it.
+func _get_separation(object: StackableBoardObject) -> float:
+	return maxf(object.renderer_3D.object_thickness, MIN_OBJECTS_SEPARATION)
+
+
+# How far object `index` sits above the bottom object: the sum of the thickness
+# of every object beneath it.
+func _get_elevation(index: int) -> float:
+	var elevation: float = 0.0
+	for i in index:
+		elevation += _get_separation(objects[i])
+	return elevation
+
+
+# Total rise of the stack: elevation of the top object.
+func _get_stack_rise() -> float:
+	return _get_elevation(objects.size() - 1)
 
 
 func _rotated_half_extents(rect_size: Vector2, angle: float) -> Vector2:
@@ -204,7 +235,7 @@ func _get_visual_rotation() -> float:
 
 func _set_visual_rotation(value: float) -> void:
 	objects_rotation = value
-	shadow.rotation = value
+	renderer_3D.rotation = value
 	for obj in objects:
 		obj.rotation = value
 	_layout()
@@ -241,7 +272,7 @@ func add_object(object: StackableBoardObject, index: int = -1) -> void:
 	if objects.is_empty():
 		active_type = object.get_script()
 		objects_rotation = object.rotation
-		shadow.rotation = object.rotation
+		renderer_3D.rotation = object.rotation
 	
 	if not is_instance_of(object, active_type):
 		push_warning("BoardObjectStack: rejected object of a different type.")

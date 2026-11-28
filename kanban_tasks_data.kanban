@@ -75,20 +75,26 @@
 		{
 			"uuid": "a549cb8e-33c4-4150-ac7e-0bccba3425e2",
 			"title": "Ideas for later",
-			"tasks": []
+			"tasks": [
+				"97bb5bff-fbfb-41a0-92a6-4c011e6e82ea"
+			]
 		},
 		{
 			"uuid": "08c0258f-53c0-47de-b29f-f2fb2cb07369",
 			"title": "📋 Todo",
 			"tasks": [
 				"f2616c12-0e06-4d8e-9c15-494bb96260b3",
-				"feebaa5c-c7fb-49d4-87a0-0fd03ec9cf40"
+				"feebaa5c-c7fb-49d4-87a0-0fd03ec9cf40",
+				"138b868c-8c54-4d2b-8378-bf2ab180a605",
+				"2cb04d30-1499-4f0e-9ec5-a5d3c25a80c8"
 			]
 		},
 		{
 			"uuid": "d5c8ccba-8494-498a-9fdf-2eef6f6c4c3f",
 			"title": "✅ Completed",
 			"tasks": [
+				"45bab6d3-3b7e-4851-a3eb-aa3a98d7d638",
+				"55c3ae4e-f970-44c8-98dc-4a5a0394b36a",
 				"ece13da4-adf2-417f-bd4d-6448aa22d6a4",
 				"f243e590-1ca4-4073-a209-a041fd59e75a",
 				"f6baafee-26e2-42c6-a8fd-5fc5e2e84234",
@@ -997,6 +1003,41 @@
 			"title": "Properly implement Hotseat mode",
 			"description": "",
 			"category": "a6fb1065-b4d9-423b-be4c-b46c7ded508a",
+			"steps": []
+		},
+		{
+			"uuid": "97bb5bff-fbfb-41a0-92a6-4c011e6e82ea",
+			"title": "Bags should be movable even if they contain smth",
+			"description": "Pressing the bottom part of a bag could grab it instead of taking an item out of it.",
+			"category": "4d096707-4085-4dda-930c-197d016c00c7",
+			"steps": []
+		},
+		{
+			"uuid": "2cb04d30-1499-4f0e-9ec5-a5d3c25a80c8",
+			"title": "Implement a BoardObjectData resource",
+			"description": "",
+			"category": "4d096707-4085-4dda-930c-197d016c00c7",
+			"steps": []
+		},
+		{
+			"uuid": "45bab6d3-3b7e-4851-a3eb-aa3a98d7d638",
+			"title": "Add a 3D rendering system to the BoardObject",
+			"description": "",
+			"category": "4d096707-4085-4dda-930c-197d016c00c7",
+			"steps": []
+		},
+		{
+			"uuid": "55c3ae4e-f970-44c8-98dc-4a5a0394b36a",
+			"title": "28/11/2026",
+			"description": "",
+			"category": "e4504c36-30ac-488a-bc61-7614e79cfe09",
+			"steps": []
+		},
+		{
+			"uuid": "138b868c-8c54-4d2b-8378-bf2ab180a605",
+			"title": "Dice shadow is wrong",
+			"description": "",
+			"category": "b387926a-9bc2-4530-84ac-7f2a77eb51f9",
 			"steps": []
 		}
 	],

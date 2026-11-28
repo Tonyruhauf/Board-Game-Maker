@@ -15,14 +15,22 @@ class_name Die extends BoardObject
 
 @export_group("Look")
 ## Direction the light comes from, in degrees (225 = top-left).
+## Drives the die's own shading AND the direction of the Object3DRenderer's shadow.
 @export_range(0.0, 360.0) var light_angle: float = 225.0:
 	set(v):
 		light_angle = v
+		_sync_renderer()
 		queue_redraw()
+## Shadow cast by the die (drawn by the Object3DRenderer).
 @export var draw_shadow: bool = true:
 	set(v):
 		draw_shadow = v
-		queue_redraw()
+		_sync_renderer()
+## Thickness of the die in px: the visible extruded side (drawn by the Object3DRenderer).
+@export_range(0.0, 32.0, 0.1) var thickness: float = 6.0:
+	set(v):
+		thickness = v
+		_sync_renderer()
 ## Light/dark shading on the die itself (bevels, facets, gradients, rim light).
 ## Disable for a flat-colored die.
 @export var draw_shading: bool = true:
@@ -53,9 +61,15 @@ var _face_poly := PackedVector2Array()
 var _bold_font: FontVariation
 var _bevel_mode := false
 
+var _sil_key: Array = []  # what the current silhouette texture was built from
+
 const ROLE_FACE := 0   # the main (front) face, holds the value
 const ROLE_SIDE := 1   # other visible faces of a polyhedron
 const ROLE_BEVEL := 2  # chamfered edge pieces (d4 / d6 / d10)
+
+## Resolution (px of the longest side) of the silhouette image given to the renderer.
+const SILHOUETTE_RES := 160.0
+const SILHOUETTE_SUBROWS := 4
 
 const _TL := Vector2(-1, -1)
 const _TR := Vector2(1, -1)
@@ -94,6 +108,7 @@ func _init() -> void:
 func _ready() -> void:
 	super()
 	resized.connect(queue_redraw)
+	_setup_renderer()
 
 
 func _input(event: InputEvent) -> void:
@@ -208,27 +223,104 @@ func shake() -> void:
 	return_to_origin()
 
 
+# 3D renderer (shadow, thickness / extruded side)
+# ----------------------------------------------------------------------------
+func _setup_renderer() -> void:
+	# The die paints its own bevels and shading, so the renderer's bevel overlay is off.
+	renderer_3D.show_bevel = false
+	renderer_3D.show_side = false
+	renderer_3D.shadow_color.a = 0.2
+	_sync_renderer()
+	queue_redraw()
+
+
+## Pushes the die's look settings into the renderer.
+func _sync_renderer() -> void:
+	if renderer_3D == null:
+		return
+	renderer_3D.casts_shadow = draw_shadow
+	renderer_3D.object_thickness = thickness
+	# The shadow falls away from the light, keeping the renderer's current shadow length.
+	var length := renderer_3D.light_offset.length()
+	if length < 0.001:
+		length = 5.0
+	renderer_3D.light_offset = -Vector2.from_angle(deg_to_rad(light_angle)) * length
+
+
+## The die is drawn procedurally and has no texture, so the renderer gets a silhouette
+## image generated from the die's outline. It is only rebuilt when the outline can change.
+func _update_silhouette() -> void:
+	if renderer_3D == null or _sil.size() < 3 or size.x < 2.0 or size.y < 2.0:
+		return
+	var key: Array = [Vector2i(size), data.die_type, data.body_color]
+	if key == _sil_key:
+		return
+	_sil_key = key
+	renderer_3D.source_texture = _make_silhouette_texture(_sil, size, data.body_color)
+
+
+## Anti-aliased filled image of a CONVEX polygon (every die outline is convex).
+## RGB = `color` everywhere, alpha = coverage, so the renderer's extruded side takes the
+## die's body colour.
+func _make_silhouette_texture(poly: PackedVector2Array, rect: Vector2, color: Color) -> ImageTexture:
+	var k := SILHOUETTE_RES / maxf(maxf(rect.x, rect.y), 1.0)
+	var w := maxi(2, ceili(rect.x * k))
+	var h := maxi(2, ceili(rect.y * k))
+	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
+	img.fill(Color(color, 0.0))
+	
+	var n := poly.size()
+	var cover := PackedFloat32Array()
+	cover.resize(w)
+	
+	for y in h:
+		cover.fill(0.0)
+		var any := false
+		for s in SILHOUETTE_SUBROWS:
+			var ys := (float(y) + (float(s) + 0.5) / SILHOUETTE_SUBROWS) / k
+			var xmin := INF
+			var xmax := -INF
+			for i in n:
+				var a := poly[i]
+				var b := poly[(i + 1) % n]
+				if (a.y <= ys) != (b.y <= ys):
+					var x := a.x + (ys - a.y) / (b.y - a.y) * (b.x - a.x)
+					xmin = minf(xmin, x)
+					xmax = maxf(xmax, x)
+			if xmax <= xmin:
+				continue
+			any = true
+			var x0 := clampf(xmin * k, 0.0, float(w))
+			var x1 := clampf(xmax * k, 0.0, float(w))
+			for px in range(int(floorf(x0)), mini(int(ceilf(x1)), w)):
+				cover[px] += (minf(float(px + 1), x1) - maxf(float(px), x0)) / SILHOUETTE_SUBROWS
+		if not any:
+			continue
+		for px in w:
+			if cover[px] > 0.0:
+				img.set_pixel(px, y, Color(color, clampf(cover[px], 0.0, 1.0)))
+	
+	return ImageTexture.create_from_image(img)
+
+
 # Drawing
 # ----------------------------------------------------------------------------
 func _draw() -> void:
 	super()
-	if not data: return
+	if not data:
+		if renderer_3D != null and renderer_3D.source_texture != null:
+			renderer_3D.source_texture = null
+			_sil_key = []
+		return
 	
 	var c := size * 0.5
 	_unit = minf(size.x, size.y) * 0.5 * 0.88
 	_build_geometry(c, _unit)
+	_update_silhouette()
 
 	var light := Vector2.from_angle(deg_to_rad(light_angle))
-	if draw_shadow:
-		_draw_shadow(light)
 	_draw_body(light)
 	_draw_value()
-
-
-func _draw_shadow(light: Vector2) -> void:
-	for i in 6:
-		var off := -light * _unit * 0.035 * (i + 1)
-		draw_colored_polygon(Transform2D(0.0, off) * _sil, Color(0, 0, 0, 0.07))
 
 
 func _draw_body(light: Vector2) -> void:

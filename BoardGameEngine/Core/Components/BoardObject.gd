@@ -3,7 +3,7 @@ class_name BoardObject extends TextureRect
 
 @onready var game: BoardGame = GameService.get_board_game() if not Engine.is_editor_hint() else null
 
-var shadow: ObjectShadow = ObjectShadow.new() if not Engine.is_editor_hint() else null
+var renderer_3D: Object3DRenderer = Object3DRenderer.new() if not Engine.is_editor_hint() else null
 var _selection_border: SelectionBorder
 
 var id: int = GameService.create_id(self) if not Engine.is_editor_hint() else 0
@@ -42,7 +42,7 @@ func _ready() -> void:
 	_selection_border = SelectionBorder.new()
 	add_child(_selection_border)
 	
-	add_child(shadow)
+	add_child(renderer_3D)
 
 
 func _process(_delta: float) -> void:

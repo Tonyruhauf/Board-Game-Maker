@@ -13,6 +13,12 @@ func _init() -> void:
 	scale = Vector2(0.35, 0.35)
 
 
+func _ready() -> void:
+	super()
+	
+	renderer_3D.thickness_shadow_length = 5.0
+
+
 func _gui_input(event: InputEvent) -> void:
 	super(event)
 	
