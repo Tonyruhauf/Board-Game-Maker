@@ -84,8 +84,9 @@
 			"title": "📋 Todo",
 			"tasks": [
 				"f2616c12-0e06-4d8e-9c15-494bb96260b3",
-				"44b7f6a3-f4e7-40c9-95c0-3049b2a551cf",
+				"8d5d4994-26ca-40a5-a8d4-a5a91bbabf51",
 				"feebaa5c-c7fb-49d4-87a0-0fd03ec9cf40",
+				"44b7f6a3-f4e7-40c9-95c0-3049b2a551cf",
 				"138b868c-8c54-4d2b-8378-bf2ab180a605",
 				"2cb04d30-1499-4f0e-9ec5-a5d3c25a80c8"
 			]
@@ -1070,6 +1071,13 @@
 			"title": "Added a game templates folder",
 			"description": "",
 			"category": "d7eec21d-bff8-4a74-a2f0-b5c183337dfe",
+			"steps": []
+		},
+		{
+			"uuid": "8d5d4994-26ca-40a5-a8d4-a5a91bbabf51",
+			"title": "Implemented a CardBuilder to build cards visuals",
+			"description": "",
+			"category": "4d096707-4085-4dda-930c-197d016c00c7",
 			"steps": []
 		}
 	],

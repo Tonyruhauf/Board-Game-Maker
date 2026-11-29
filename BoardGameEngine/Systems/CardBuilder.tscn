@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://b2ve3i2o7juqb"]
+
+[node name="CardBuilder" type="Control" unique_id=1243257918]
+layout_mode = 3
+anchors_preset = 0

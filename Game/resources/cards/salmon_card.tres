@@ -1,8 +1,9 @@
 [gd_resource type="Resource" script_class="FishCardData" format=3 uid="uid://bpuby1kfn3j6b"]
 
-[ext_resource type="Script" uid="uid://bfrxrjs1wi1fc" path="res://Game/classes/card_types/FishCardData.gd" id="1_75rd5"]
+[ext_resource type="Script" uid="uid://c80kh5coq18gk" path="res://Game/classes/card_types/FishCardData.gd" id="1_75rd5"]
 
 [resource]
 script = ExtResource("1_75rd5")
 points = 4
-metadata/_custom_type_script = "uid://bfrxrjs1wi1fc"
+card_builder_path = "res://Game/card_builders/FishCardData.tscn"
+metadata/_custom_type_script = "uid://c80kh5coq18gk"
