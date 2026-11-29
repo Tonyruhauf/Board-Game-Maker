@@ -12,6 +12,7 @@ class_name Board extends Node2D
 		show_bounds_in_editor = value
 		queue_redraw()
 
+var game: BoardGame
 var common_ui: CommonUI
 var interface: Control
 var hand: Hand
@@ -42,6 +43,8 @@ func _ready() -> void:
 	camera = BoardCamera.new()
 	camera.board = self
 	add_child(camera)
+	
+	game = GameService.get_board_game()
 
 
 func _draw() -> void:

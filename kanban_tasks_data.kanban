@@ -84,6 +84,7 @@
 			"title": "📋 Todo",
 			"tasks": [
 				"f2616c12-0e06-4d8e-9c15-494bb96260b3",
+				"44b7f6a3-f4e7-40c9-95c0-3049b2a551cf",
 				"feebaa5c-c7fb-49d4-87a0-0fd03ec9cf40",
 				"138b868c-8c54-4d2b-8378-bf2ab180a605",
 				"2cb04d30-1499-4f0e-9ec5-a5d3c25a80c8"
@@ -93,6 +94,9 @@
 			"uuid": "d5c8ccba-8494-498a-9fdf-2eef6f6c4c3f",
 			"title": "✅ Completed",
 			"tasks": [
+				"858c7b9f-a16a-4929-b242-eb3b6323a918",
+				"2792d3af-94cc-4d3d-8b39-d720fc2905c8",
+				"ae372511-7e4e-4d4f-9462-be85cacf002f",
 				"45bab6d3-3b7e-4851-a3eb-aa3a98d7d638",
 				"55c3ae4e-f970-44c8-98dc-4a5a0394b36a",
 				"ece13da4-adf2-417f-bd4d-6448aa22d6a4",
@@ -1038,6 +1042,34 @@
 			"title": "Dice shadow is wrong",
 			"description": "",
 			"category": "b387926a-9bc2-4530-84ac-7f2a77eb51f9",
+			"steps": []
+		},
+		{
+			"uuid": "44b7f6a3-f4e7-40c9-95c0-3049b2a551cf",
+			"title": "Create a simple fishing game",
+			"description": "",
+			"category": "960e1227-ed98-4446-900d-158bb453c5f7",
+			"steps": []
+		},
+		{
+			"uuid": "ae372511-7e4e-4d4f-9462-be85cacf002f",
+			"title": "29/11/2026",
+			"description": "",
+			"category": "e4504c36-30ac-488a-bc61-7614e79cfe09",
+			"steps": []
+		},
+		{
+			"uuid": "2792d3af-94cc-4d3d-8b39-d720fc2905c8",
+			"title": "Improved game files creation system",
+			"description": "",
+			"category": "4d096707-4085-4dda-930c-197d016c00c7",
+			"steps": []
+		},
+		{
+			"uuid": "858c7b9f-a16a-4929-b242-eb3b6323a918",
+			"title": "Added a game templates folder",
+			"description": "",
+			"category": "d7eec21d-bff8-4a74-a2f0-b5c183337dfe",
 			"steps": []
 		}
 	],

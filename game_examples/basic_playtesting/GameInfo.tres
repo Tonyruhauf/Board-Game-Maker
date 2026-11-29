@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GameInfo" format=3 uid="uid://b8blcnnnoavpl"]
+
+[ext_resource type="PackedScene" uid="uid://da13rmwojud4a" path="res://game_examples/basic_playtesting/board.tscn" id="1_02a8i"]
+[ext_resource type="Script" uid="uid://7atgtbnweprk" path="res://game_examples/basic_playtesting/TestGame.gd" id="2_nhafo"]
+[ext_resource type="Script" uid="uid://bobb0gcesnk4t" path="res://game_examples/basic_playtesting/TestGameState.gd" id="3_oiyv0"]
+[ext_resource type="Script" uid="uid://bgu3cbpvv54yk" path="res://BoardGameEngine/Core/Game/GameInfo.gd" id="4_3d0tk"]
+
+[resource]
+script = ExtResource("4_3d0tk")
+board_scene = ExtResource("1_02a8i")
+game_class = ExtResource("2_nhafo")
+game_state_class = ExtResource("3_oiyv0")
+name = "Test Game"

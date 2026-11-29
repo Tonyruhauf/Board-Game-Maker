@@ -46,7 +46,13 @@ folder_colors={
 "res://BoardGameEngine/Resources/": "yellow",
 "res://BoardGameEngine/Shared Assets/": "green",
 "res://BoardGameEngine/Systems/": "purple",
+"res://BoardGameEngine/Templates/": "gray",
 "res://BoardGameEngine/UI/": "teal",
+"res://Game/classes/": "red",
+"res://Game/resources/": "yellow",
+"res://addons/": "gray",
+"res://game_examples/": "gray",
+"res://modules/": "gray",
 "res://script_templates/": "orange"
 }
 
