@@ -4,11 +4,25 @@ class_name Card extends StackableBoardObject
 @export var data: CardData
 @export var is_front_up: bool = true
 
+var front_texture: Texture2D
+var back_texture: Texture2D
+
 
 func _ready() -> void:
 	super()
 	
 	renderer_3D.object_thickness = 0.2
+	
+	if data:
+		setup(data)
+
+
+func setup(_data: CardData, upscale: float = -1.0) -> void:
+	data = _data
+	
+	var tex := await CardRenderer.get_card_textures(data, upscale)
+	front_texture = tex.front
+	back_texture = tex.back
 	
 	_update_size()
 	expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -17,7 +31,7 @@ func _ready() -> void:
 
 
 func _update_size() -> void:
-	var ref_texture = data.front_texture if data.front_texture else data.back_texture
+	var ref_texture = front_texture if front_texture else back_texture
 	if ref_texture:
 		var tex_size = ref_texture.get_size()
 		if tex_size.x > 0 and tex_size.y > 0:
@@ -31,7 +45,7 @@ func _update_size() -> void:
 
 
 func _update_texture() -> void:
-	texture = data.front_texture if is_front_up else data.back_texture
+	texture = front_texture if is_front_up else back_texture
 
 
 func request_flip() -> void:

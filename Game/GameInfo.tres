@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="GameInfo" format=3 uid="uid://bfruwhlyrxi7x"]
 
-[ext_resource type="PackedScene" uid="uid://bxp0noqxg4dx7" path="res://Game/board.tscn" id="1_qefqg"]
+[ext_resource type="PackedScene" uid="uid://c5u04ynk6v68i" path="res://Game/board.tscn" id="1_qefqg"]
 [ext_resource type="Script" uid="uid://brcbp4kobbtud" path="res://Game/FishingGame.gd" id="2_gc7ql"]
 [ext_resource type="Script" uid="uid://lddtcnk441fh" path="res://Game/FishingGameState.gd" id="3_o1nh5"]
 [ext_resource type="Script" uid="uid://bgu3cbpvv54yk" path="res://BoardGameEngine/Core/Game/GameInfo.gd" id="3_vs45s"]

@@ -1,6 +1,176 @@
 [gd_scene format=3 uid="uid://c5u04ynk6v68i"]
 
 [ext_resource type="Script" uid="uid://b5ltfubm3jah6" path="res://Game/FishingGameBoard.gd" id="1_eisvb"]
+[ext_resource type="Script" uid="uid://b287j3hmroy1h" path="res://BoardGameEngine/Core/Components/card/Card.gd" id="2_fji08"]
+[ext_resource type="Resource" uid="uid://bpuby1kfn3j6b" path="res://Game/resources/cards/salmon_card.tres" id="3_nt2nu"]
 
 [node name="Board" type="Node2D" unique_id=1401451773]
 script = ExtResource("1_eisvb")
+
+[node name="Card" type="TextureRect" parent="." unique_id=1708240641]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_fji08")
+data = ExtResource("3_nt2nu")
+metadata/_custom_type_script = "uid://b287j3hmroy1h"
+
+[node name="Card2" type="TextureRect" parent="." unique_id=688732273]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_fji08")
+data = ExtResource("3_nt2nu")
+metadata/_custom_type_script = "uid://b287j3hmroy1h"
+
+[node name="Card3" type="TextureRect" parent="." unique_id=1043578311]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_fji08")
+data = ExtResource("3_nt2nu")
+metadata/_custom_type_script = "uid://b287j3hmroy1h"
+
+[node name="Card4" type="TextureRect" parent="." unique_id=603470333]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_fji08")
+data = ExtResource("3_nt2nu")
+metadata/_custom_type_script = "uid://b287j3hmroy1h"
+
+[node name="Card5" type="TextureRect" parent="." unique_id=2087246727]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_fji08")
+data = ExtResource("3_nt2nu")
+metadata/_custom_type_script = "uid://b287j3hmroy1h"
+
+[node name="Card6" type="TextureRect" parent="." unique_id=1722590398]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_fji08")
+data = ExtResource("3_nt2nu")
+metadata/_custom_type_script = "uid://b287j3hmroy1h"
+
+[node name="Card7" type="TextureRect" parent="." unique_id=1609861155]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_fji08")
+data = ExtResource("3_nt2nu")
+metadata/_custom_type_script = "uid://b287j3hmroy1h"
+
+[node name="Card8" type="TextureRect" parent="." unique_id=761870501]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_fji08")
+data = ExtResource("3_nt2nu")
+metadata/_custom_type_script = "uid://b287j3hmroy1h"
+
+[node name="Card9" type="TextureRect" parent="." unique_id=2121803311]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_fji08")
+data = ExtResource("3_nt2nu")
+metadata/_custom_type_script = "uid://b287j3hmroy1h"
+
+[node name="Card10" type="TextureRect" parent="." unique_id=5660157]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_fji08")
+data = ExtResource("3_nt2nu")
+metadata/_custom_type_script = "uid://b287j3hmroy1h"
+
+[node name="Card11" type="TextureRect" parent="." unique_id=588971104]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_fji08")
+data = ExtResource("3_nt2nu")
+metadata/_custom_type_script = "uid://b287j3hmroy1h"
+
+[node name="Card12" type="TextureRect" parent="." unique_id=32777278]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_fji08")
+data = ExtResource("3_nt2nu")
+metadata/_custom_type_script = "uid://b287j3hmroy1h"
+
+[node name="Card13" type="TextureRect" parent="." unique_id=410619053]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_fji08")
+data = ExtResource("3_nt2nu")
+metadata/_custom_type_script = "uid://b287j3hmroy1h"
+
+[node name="Card14" type="TextureRect" parent="." unique_id=1928012533]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_fji08")
+data = ExtResource("3_nt2nu")
+metadata/_custom_type_script = "uid://b287j3hmroy1h"
+
+[node name="Card15" type="TextureRect" parent="." unique_id=769554064]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_fji08")
+data = ExtResource("3_nt2nu")
+metadata/_custom_type_script = "uid://b287j3hmroy1h"
+
+[node name="Card16" type="TextureRect" parent="." unique_id=291791168]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_fji08")
+data = ExtResource("3_nt2nu")
+metadata/_custom_type_script = "uid://b287j3hmroy1h"
+
+[node name="Card17" type="TextureRect" parent="." unique_id=510472319]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_fji08")
+data = ExtResource("3_nt2nu")
+metadata/_custom_type_script = "uid://b287j3hmroy1h"
+
+[node name="Card18" type="TextureRect" parent="." unique_id=1663493973]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_fji08")
+data = ExtResource("3_nt2nu")
+metadata/_custom_type_script = "uid://b287j3hmroy1h"
+
+[node name="Card19" type="TextureRect" parent="." unique_id=137523180]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_fji08")
+data = ExtResource("3_nt2nu")
+metadata/_custom_type_script = "uid://b287j3hmroy1h"
+
+[node name="Card20" type="TextureRect" parent="." unique_id=414887067]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_fji08")
+data = ExtResource("3_nt2nu")
+metadata/_custom_type_script = "uid://b287j3hmroy1h"
+
+[node name="Card21" type="TextureRect" parent="." unique_id=1151705559]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_fji08")
+data = ExtResource("3_nt2nu")
+metadata/_custom_type_script = "uid://b287j3hmroy1h"
+
+[node name="Card22" type="TextureRect" parent="." unique_id=1247935001]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_fji08")
+data = ExtResource("3_nt2nu")
+metadata/_custom_type_script = "uid://b287j3hmroy1h"
+
+[node name="Card23" type="TextureRect" parent="." unique_id=1118870912]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_fji08")
+data = ExtResource("3_nt2nu")
+metadata/_custom_type_script = "uid://b287j3hmroy1h"
+
+[node name="Card24" type="TextureRect" parent="." unique_id=1365683542]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_fji08")
+data = ExtResource("3_nt2nu")
+metadata/_custom_type_script = "uid://b287j3hmroy1h"

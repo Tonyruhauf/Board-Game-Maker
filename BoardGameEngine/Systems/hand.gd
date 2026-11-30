@@ -69,6 +69,7 @@ func add_object(object: BoardObject, index: int = -1) -> void:
 	
 	objects_container.move_child(object, target_index)
 	
+	object._set_visual_rotation(0.0)
 	object.set_selected(false)
 	object.set_locked(true)
 	

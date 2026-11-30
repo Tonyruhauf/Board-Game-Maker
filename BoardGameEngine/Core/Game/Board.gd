@@ -43,8 +43,14 @@ func _ready() -> void:
 	camera = BoardCamera.new()
 	camera.board = self
 	add_child(camera)
+	camera.target_position = Vector2.ZERO
 	
 	game = GameService.get_board_game()
+
+
+func preload_cards(cards: Array[CardData]) -> void:
+	for data in cards:
+		await CardRenderer.get_card_textures(data)
 
 
 func _draw() -> void:

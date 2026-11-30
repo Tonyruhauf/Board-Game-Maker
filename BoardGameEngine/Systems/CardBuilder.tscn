@@ -1,5 +1,24 @@
 [gd_scene format=3 uid="uid://b2ve3i2o7juqb"]
 
+[ext_resource type="Script" uid="uid://de4tp4crbvxg1" path="res://BoardGameEngine/Systems/card_builder.gd" id="1_1vsf2"]
+
 [node name="CardBuilder" type="Control" unique_id=1243257918]
 layout_mode = 3
 anchors_preset = 0
+script = ExtResource("1_1vsf2")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1461520147]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 40
+
+[node name="Front" type="Panel" parent="HBoxContainer" unique_id=1350822613]
+clip_children = 2
+custom_minimum_size = Vector2(630, 880)
+layout_mode = 2
+
+[node name="Back" type="Panel" parent="HBoxContainer" unique_id=2026319033]
+clip_children = 2
+custom_minimum_size = Vector2(630, 880)
+layout_mode = 2

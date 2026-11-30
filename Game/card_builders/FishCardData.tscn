@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://dym8s5ma7lfta"]
+
+[ext_resource type="Script" uid="uid://de4tp4crbvxg1" path="res://BoardGameEngine/Systems/card_builder.gd" id="1_y8gpm"]
+[ext_resource type="Texture2D" uid="uid://c3y2abytuwi6a" path="res://Game/textures/salmon.png" id="2_uu0ps"]
+[ext_resource type="FontFile" uid="uid://ba7k2n4o4adlo" path="res://BoardGameEngine/Resources/fonts/Inter/static/Inter_18pt-Bold.ttf" id="3_sin2l"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uu0ps"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 36
+corner_radius_top_right = 36
+corner_radius_bottom_right = 36
+corner_radius_bottom_left = 36
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i77v8"]
+bg_color = Color(0.98234254, 0.9823423, 0.9823424, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sin2l"]
+bg_color = Color(0.494, 0.7828, 0.95, 1)
+corner_radius_bottom_right = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e0vuv"]
+bg_color = Color(1, 1, 1, 1)
+draw_center = false
+border_width_left = 18
+border_width_top = 18
+border_width_right = 18
+border_width_bottom = 18
+border_color = Color(0.10340001, 0.14226669, 0.22, 1)
+corner_radius_top_left = 36
+corner_radius_top_right = 36
+corner_radius_bottom_right = 36
+corner_radius_bottom_left = 36
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y8gpm"]
+bg_color = Color(0.18039216, 0.18039216, 0.18039216, 1)
+border_width_left = 18
+border_width_top = 18
+border_width_right = 18
+border_width_bottom = 18
+border_color = Color(0.1, 0.1, 0.1, 1)
+corner_radius_top_left = 36
+corner_radius_top_right = 36
+corner_radius_bottom_right = 36
+corner_radius_bottom_left = 36
+
+[node name="CardBuilder" type="Control" unique_id=1243257918]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_y8gpm")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1461520147]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 40
+
+[node name="Front" type="Panel" parent="HBoxContainer" unique_id=1350822613]
+clip_children = 2
+custom_minimum_size = Vector2(630, 880)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uu0ps")
+
+[node name="Field_background" type="TextureRect" parent="HBoxContainer/Front" unique_id=298716438]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_uu0ps")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Field_name" type="Label" parent="HBoxContainer/Front" unique_id=1106549523]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 131.0
+offset_top = 17.0
+offset_right = -15.0
+offset_bottom = 134.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_sin2l")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_i77v8")
+text = "Fish Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Field_points" type="Label" parent="HBoxContainer/Front" unique_id=398898328]
+layout_mode = 1
+offset_left = 17.0
+offset_top = 17.0
+offset_right = 140.881
+offset_bottom = 134.0
+theme_override_font_sizes/font_size = 72
+theme_override_styles/normal = SubResource("StyleBoxFlat_sin2l")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Border" type="Panel" parent="HBoxContainer/Front" unique_id=1930740655]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_e0vuv")
+
+[node name="Back" type="Panel" parent="HBoxContainer" unique_id=2026319033]
+custom_minimum_size = Vector2(630, 880)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_y8gpm")

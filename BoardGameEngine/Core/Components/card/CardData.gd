@@ -7,8 +7,7 @@ class_name CardData extends Resource
 @export var back_texture: Texture2D
 
 @export_group("Dimensions")
-@export var size: Vector2 = Vector2(140, 200)
-@export var scale: Vector2 = Vector2(1.0, 1.0)
+@export var size: Vector2 = Vector2(280, 400)
 
 @export_group("Behavior")
 @export var hand_flip_preference: HandFlipPreference = HandFlipPreference.FLIP_TO_FRONT
@@ -39,7 +38,7 @@ func _create_card_builder() -> bool:
 			printerr("Can't create Card Builder: failed to create folder '%s' (%s)." % [CARD_BUILDER_COPY_PATH, error_string(dir_err)])
 			return false
 	
-	var path: String = _get_card_builder_path()
+	var path: String = get_builder_path()
 	
 	# Duplicate the default scene
 	var source_scene: PackedScene = load(CARD_BUILDER_DEFAULT_PATH)
@@ -64,7 +63,7 @@ func _create_card_builder() -> bool:
 	return true
 
 
-func _get_card_builder_path() -> String:
+func get_builder_path() -> String:
 	if not card_builder_path.is_empty():
 		return card_builder_path
 	
@@ -80,7 +79,7 @@ func _get_card_builder_path() -> String:
 
 
 func _open_card_builder() -> void:
-	var path: String = _get_card_builder_path()
+	var path: String = get_builder_path()
 	
 	if FileAccess.file_exists(path):
 		EditorInterface.open_scene_from_path(path)

@@ -84,9 +84,9 @@
 			"title": "📋 Todo",
 			"tasks": [
 				"f2616c12-0e06-4d8e-9c15-494bb96260b3",
-				"8d5d4994-26ca-40a5-a8d4-a5a91bbabf51",
-				"feebaa5c-c7fb-49d4-87a0-0fd03ec9cf40",
 				"44b7f6a3-f4e7-40c9-95c0-3049b2a551cf",
+				"feebaa5c-c7fb-49d4-87a0-0fd03ec9cf40",
+				"f984aeb1-ab73-4711-b082-3ea4a4c764e6",
 				"138b868c-8c54-4d2b-8378-bf2ab180a605",
 				"2cb04d30-1499-4f0e-9ec5-a5d3c25a80c8"
 			]
@@ -95,6 +95,9 @@
 			"uuid": "d5c8ccba-8494-498a-9fdf-2eef6f6c4c3f",
 			"title": "✅ Completed",
 			"tasks": [
+				"572cc8a7-a672-4eae-a591-78e9f12bf89f",
+				"9a5769f9-de1a-4d5b-b1dc-324ebe6490c5",
+				"8d5d4994-26ca-40a5-a8d4-a5a91bbabf51",
 				"858c7b9f-a16a-4929-b242-eb3b6323a918",
 				"2792d3af-94cc-4d3d-8b39-d720fc2905c8",
 				"ae372511-7e4e-4d4f-9462-be85cacf002f",
@@ -1076,6 +1079,27 @@
 		{
 			"uuid": "8d5d4994-26ca-40a5-a8d4-a5a91bbabf51",
 			"title": "Implemented a CardBuilder to build cards visuals",
+			"description": "",
+			"category": "4d096707-4085-4dda-930c-197d016c00c7",
+			"steps": []
+		},
+		{
+			"uuid": "572cc8a7-a672-4eae-a591-78e9f12bf89f",
+			"title": "Cards should reset their rotation when entering hand",
+			"description": "",
+			"category": "b387926a-9bc2-4530-84ac-7f2a77eb51f9",
+			"steps": []
+		},
+		{
+			"uuid": "9a5769f9-de1a-4d5b-b1dc-324ebe6490c5",
+			"title": "Cards dimensions are too small !!!",
+			"description": "",
+			"category": "b387926a-9bc2-4530-84ac-7f2a77eb51f9",
+			"steps": []
+		},
+		{
+			"uuid": "f984aeb1-ab73-4711-b082-3ea4a4c764e6",
+			"title": "Press space on a card to open a big preview of it",
 			"description": "",
 			"category": "4d096707-4085-4dda-930c-197d016c00c7",
 			"steps": []
