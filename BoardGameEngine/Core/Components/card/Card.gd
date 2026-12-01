@@ -17,7 +17,7 @@ func _ready() -> void:
 		setup(data)
 
 
-func setup(_data: CardData, upscale: float = -1.0) -> void:
+func setup(_data: CardData, upscale: float = 1.0) -> void:
 	data = _data
 	
 	var tex := await CardRenderer.get_card_textures(data, upscale)

@@ -4,6 +4,24 @@ class_name FishingGame extends BoardGame
 var state: FishingGameState:
 	get(): return game_state as FishingGameState
 
+enum Action {
+	SQUARE_ACTION,
+	TRIANGLE_ACTION,
+	PENTAGON_ACTION
+}
+
+
+func get_action_icon(action: Action) -> Texture2D:
+	match action:
+		Action.SQUARE_ACTION:
+			return load("res://Game/textures/action_icon_square.png")
+		Action.TRIANGLE_ACTION:
+			return load("res://Game/textures/action_icon_triangle.png")
+		Action.PENTAGON_ACTION:
+			return load("res://Game/textures/action_icon_pentagon.png")
+		_:
+			return null
+
 
 func _create_game_state() -> void:
 	game_state = FishingGameState.new()

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="FishCardData" format=3 uid="uid://bpuby1kfn3j6b"]
+
+[ext_resource type="Texture2D" uid="uid://c3y2abytuwi6a" path="res://Game/textures/salmon.png" id="1_vmj7e"]
+[ext_resource type="Script" uid="uid://c80kh5coq18gk" path="res://Game/classes/card_types/FishCardData.gd" id="2_cq3d6"]
+
+[resource]
+script = ExtResource("2_cq3d6")
+name = "Saumon"
+points = 4
+requirements = Array[int]([0, 1])
+background = ExtResource("1_vmj7e")
+card_builder_path = "res://Game/card_builders/FishCardData.tscn"
+metadata/_custom_type_script = "uid://c80kh5coq18gk"

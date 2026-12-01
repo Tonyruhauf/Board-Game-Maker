@@ -4,6 +4,3 @@
 # meta-space-indent: 4
 @tool
 class_name _CLASS_ extends CardData
-
-
-const CARD_BUILDER_SCENE_PATH: String = ""

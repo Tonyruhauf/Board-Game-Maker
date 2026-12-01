@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ActionCardData" format=3 uid="uid://jcax1jskgoje"]
+
+[ext_resource type="Script" uid="uid://fpa33yx2g6sl" path="res://Game/classes/card_types/ActionCardData.gd" id="1_r5nkp"]
+[ext_resource type="Texture2D" uid="uid://tqnhu4rjvnjl" path="res://Game/textures/action_icon_square.png" id="1_sab85"]
+
+[resource]
+script = ExtResource("1_r5nkp")
+icon = ExtResource("1_sab85")
+size = Vector2(168, 240)
+metadata/_custom_type_script = "uid://fpa33yx2g6sl"

@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://d2xbqstyaupkc"]
+
+[ext_resource type="Script" uid="uid://de4tp4crbvxg1" path="res://BoardGameEngine/Systems/card_builder.gd" id="1_vthj3"]
+[ext_resource type="Texture2D" uid="uid://c3fkrtyp3kkcv" path="res://Game/textures/action_card_bg.png" id="2_mk453"]
+[ext_resource type="Texture2D" uid="uid://rt7xkgf3u4le" path="res://Game/textures/action_icon_triangle.png" id="3_uge0m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0jesf"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 18
+border_width_top = 18
+border_width_right = 18
+border_width_bottom = 18
+corner_radius_top_left = 27
+corner_radius_top_right = 27
+corner_radius_bottom_right = 27
+corner_radius_bottom_left = 27
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uge0m"]
+bg_color = Color(0.18039216, 0.18039216, 0.18039216, 1)
+border_width_left = 18
+border_width_top = 18
+border_width_right = 18
+border_width_bottom = 18
+border_color = Color(0.1, 0.1, 0.1, 1)
+corner_radius_top_left = 36
+corner_radius_top_right = 36
+corner_radius_bottom_right = 36
+corner_radius_bottom_left = 36
+
+[node name="CardBuilder" type="Control" unique_id=1243257918]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_vthj3")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1461520147]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 40
+
+[node name="Front" type="Panel" parent="HBoxContainer" unique_id=1350822613]
+clip_children = 2
+custom_minimum_size = Vector2(630, 880)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0jesf")
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Front" unique_id=1699541091]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_mk453")
+expand_mode = 1
+
+[node name="Field_icon" type="TextureRect" parent="HBoxContainer/Front" unique_id=714543404]
+layout_mode = 1
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 139.0
+offset_bottom = 139.0
+texture = ExtResource("3_uge0m")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Field_icon(2)" type="TextureRect" parent="HBoxContainer/Front" unique_id=1300928716]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -139.0
+offset_top = -139.0
+offset_right = -40.0
+offset_bottom = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("3_uge0m")
+expand_mode = 1
+stretch_mode = 5
+flip_v = true
+
+[node name="Back" type="Panel" parent="HBoxContainer" unique_id=2026319033]
+clip_children = 2
+custom_minimum_size = Vector2(630, 880)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uge0m")

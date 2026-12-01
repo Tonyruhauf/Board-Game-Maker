@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="DieData" format=3 uid="uid://cjw8yv8b71k10"]
+
+[ext_resource type="Script" uid="uid://bj0486uec00wr" path="res://BoardGameEngine/Core/Components/die/DieData.gd" id="1_ac52u"]
+[ext_resource type="Script" uid="uid://c2jkti4puuluc" path="res://BoardGameEngine/Core/Components/die/DieSide.gd" id="2_kbj5p"]
+[ext_resource type="Texture2D" uid="uid://tqnhu4rjvnjl" path="res://Game/textures/action_icon_square.png" id="3_l06vr"]
+[ext_resource type="Texture2D" uid="uid://rt7xkgf3u4le" path="res://Game/textures/action_icon_triangle.png" id="4_f6vca"]
+[ext_resource type="Texture2D" uid="uid://dxgjsx726ru5u" path="res://Game/textures/action_icon_pentagon.png" id="5_ox785"]
+
+[sub_resource type="Resource" id="Resource_tax8r"]
+script = ExtResource("2_kbj5p")
+image = ExtResource("3_l06vr")
+engraved = false
+
+[sub_resource type="Resource" id="Resource_y2lt8"]
+script = ExtResource("2_kbj5p")
+image = ExtResource("4_f6vca")
+
+[sub_resource type="Resource" id="Resource_l7c05"]
+script = ExtResource("2_kbj5p")
+image = ExtResource("5_ox785")
+
+[resource]
+script = ExtResource("1_ac52u")
+die_name = "Action die"
+sides = Array[ExtResource("2_kbj5p")]([SubResource("Resource_tax8r"), SubResource("Resource_y2lt8"), SubResource("Resource_l7c05"), SubResource("Resource_tax8r"), SubResource("Resource_y2lt8"), SubResource("Resource_l7c05")])
+body_color = Color(0.47000003, 0.85866666, 1, 1)
+metadata/_custom_type_script = "uid://bj0486uec00wr"

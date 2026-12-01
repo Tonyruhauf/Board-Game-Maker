@@ -37,6 +37,11 @@ class_name Die extends BoardObject
 	set(v):
 		draw_shading = v
 		queue_redraw()
+## Tint the image with pip_color (useful for white/monochrome icons).
+@export var tint_image: bool = false:
+	set(v):
+		tint_image = v
+		queue_redraw()
 ## Pip size multiplier. 1.2 is the default size.
 @export_range(0.5, 2.0, 0.05) var pip_size: float = 1.2:
 	set(v):
@@ -60,6 +65,7 @@ var _facets: Array[Dictionary] = []
 var _face_poly := PackedVector2Array()
 var _bold_font: FontVariation
 var _bevel_mode := false
+var _engraved := true
 
 var _sil_key: Array = []  # what the current silhouette texture was built from
 
@@ -226,10 +232,11 @@ func shake() -> void:
 # 3D renderer (shadow, thickness / extruded side)
 # ----------------------------------------------------------------------------
 func _setup_renderer() -> void:
-	# The die paints its own bevels and shading, so the renderer's bevel overlay is off.
-	renderer_3D.show_bevel = false
-	renderer_3D.show_side = false
-	renderer_3D.shadow_color.a = 0.2
+	if not Engine.is_editor_hint():
+		# The die paints its own bevels and shading, so the renderer's bevel overlay is off.
+		renderer_3D.show_bevel = false
+		renderer_3D.show_side = false
+		renderer_3D.shadow_color.a = 0.2
 	_sync_renderer()
 	queue_redraw()
 
@@ -396,16 +403,20 @@ func _draw_body(light: Vector2) -> void:
 
 
 func _draw_value() -> void:
-	var text: String = get_text()
-	if text.is_empty(): return
-	
 	var center := _centroid(_face_poly)
 	var fit := 1.15 if _face_poly.size() == 3 else 1.0
 	var radius := _inradius(_face_poly, center) * fit
-
+	
+	var text: String = get_text()
 	var text_is_valid_pip = text.is_valid_int() and int(text) >= 0 and int(text) <= 9
-
-	if text_is_valid_pip and get_current_side().use_pips:
+	
+	var side := get_current_side()
+	var side_texture: Texture2D = side.image
+	_engraved = side.engraved
+	
+	if side_texture != null:
+		_draw_image(side_texture)
+	elif text_is_valid_pip and get_current_side().use_pips:
 		_draw_pips(center, radius)
 	else:
 		_draw_label(center, radius, text)
@@ -427,11 +438,15 @@ func _draw_pips(c: Vector2, r: float) -> void:
 
 
 func _draw_pip(p: Vector2, radius: float) -> void:
-	# Engraved look: lower lip highlight, dark rim, painted fill, little gloss.
-	draw_circle(p + Vector2(0, radius * 0.16), radius * 1.1, Color(1, 1, 1, 0.25))
-	draw_circle(p, radius * 1.1, Color(0, 0, 0, 0.4))
+	if _engraved:
+		# Engraved look: lower lip highlight, dark rim, painted fill, little gloss.
+		draw_circle(p + Vector2(0, radius * 0.16), radius * 1.1, Color(1, 1, 1, 0.25))
+		draw_circle(p, radius * 1.1, Color(0, 0, 0, 0.4))
+	
 	draw_circle(p, radius, data.pip_color)
-	draw_circle(p + Vector2(-radius * 0.28, -radius * 0.3), radius * 0.35, Color(1, 1, 1, 0.35))
+	
+	if _engraved:
+		draw_circle(p + Vector2(-radius * 0.28, -radius * 0.3), radius * 0.35, Color(1, 1, 1, 0.35))
 
 
 func _draw_label(c: Vector2, r: float, text: String) -> void:
@@ -443,15 +458,42 @@ func _draw_label(c: Vector2, r: float, text: String) -> void:
 	var w := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, test_size).x
 	var fs := mini(int(max_fs), int(test_size * max_w / maxf(w, 1.0)))
 	fs = maxi(fs, 8)
-
+	
 	var tw := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 	# Digits sit on the baseline with cap height of about 0.72 em.
 	var pos := Vector2(c.x - tw * 0.5, c.y + fs * 0.36)
-
-	var o := maxi(2, int(fs * 0.12))
-	draw_string_outline(f, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, o, Color(0, 0, 0, 0.35))
-	draw_string(f, pos + Vector2(0, maxf(1.0, fs * 0.04)), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1, 1, 1, 0.3))
+	
+	if _engraved:
+		var o := maxi(2, int(fs * 0.12))
+		draw_string_outline(f, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, o, Color(0, 0, 0, 0.35))
+		draw_string(f, pos + Vector2(0, maxf(1.0, fs * 0.04)), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1, 1, 1, 0.3))
 	draw_string(f, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, data.pip_color)
+
+
+func _draw_image(tex: Texture2D) -> void:
+	if tex == null:
+		return
+
+	var cen := _centroid(_face_poly)
+	var r := _inradius(_face_poly, cen)
+
+	# Largest square that stays inside the face. Triangles get a smaller box.
+	var box := r * (1.4 if _face_poly.size() == 3 else 1.6)
+
+	# Fit inside the box while keeping the aspect ratio.
+	var tex_size := tex.get_size()
+	var s := minf(box / tex_size.x, box / tex_size.y)
+	var img_size := tex_size * s
+	var rect := Rect2(cen - img_size * 0.5, img_size)
+
+	var main_col := data.pip_color if tint_image else Color.WHITE
+	var off := Vector2(0, maxf(1.0, r * 0.03))
+	
+	if _engraved:
+		# Engraved look: lower lip highlight, upper inner shadow, then the image itself.
+		draw_texture_rect(tex, Rect2(rect.position + off, rect.size), false, Color(1, 1, 1, 0.25))
+		draw_texture_rect(tex, Rect2(rect.position - off * 0.5, rect.size), false, Color(0, 0, 0, 0.4))
+	draw_texture_rect(tex, rect, false, main_col)
 
 
 func _get_font() -> Font:

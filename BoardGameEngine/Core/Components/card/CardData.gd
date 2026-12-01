@@ -1,10 +1,8 @@
 @tool
-class_name CardData extends Resource
+class_name CardData extends BoardObjectData
 
 
 @export_tool_button("Open Card Builder") var open_card_builder_button = _open_card_builder
-@export var front_texture: Texture2D
-@export var back_texture: Texture2D
 
 @export_group("Dimensions")
 @export var size: Vector2 = Vector2(280, 400)

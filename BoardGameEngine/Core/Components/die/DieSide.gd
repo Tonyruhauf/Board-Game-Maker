@@ -21,6 +21,8 @@ class_name DieSide extends Resource
 		text = value
 		emit_changed()
 
+@export var engraved: bool = true
+
 ## When set to true, 0-9 are drawn as pips.
 @export var use_pips: bool = true:
 	set(value):

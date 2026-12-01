@@ -4,6 +4,8 @@ extends Control
 @onready var front: Panel = $HBoxContainer/Front
 @onready var back: Panel = $HBoxContainer/Back
 
+var regex = RegEx.create_from_string(r"\s*\(\d+\)$")
+
 const DEFAULT_BUILDER_PATH: String = CardData.CARD_BUILDER_DEFAULT_PATH
 const DEFAULT_FRONT_STYLEBOX_PATH: String = "res://BoardGameEngine/Resources/card_front_default_stylebox.tres"
 const DEFAULT_BACK_STYLEBOX_PATH: String = "res://BoardGameEngine/Resources/card_back_default_stylebox.tres"
@@ -26,10 +28,15 @@ func _ready() -> void:
 func apply(data: CardData) -> void:
 	for field in find_children("Field_*", "", true, false):
 		var property_name: String = field.name.trim_prefix("Field_")
+		property_name = regex.sub(property_name, "")
+		
 		if not property_name in data:
 			push_warning("CardData has no property '%s'" % property_name)
 			continue
 		var value = data.get(property_name)
+		
+		if field.get_script() != null:
+			field.setup(value)
 		
 		if field is Label or field is RichTextLabel:
 			field.text = str(value)

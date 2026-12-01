@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FishCardData" format=3 uid="uid://2ih6wjt4puhj"]
+
+[ext_resource type="Script" uid="uid://c80kh5coq18gk" path="res://Game/classes/card_types/FishCardData.gd" id="2_fr0lb"]
+
+[resource]
+script = ExtResource("2_fr0lb")
+name = "Brochet"
+points = 7
+requirements = Array[int]([1, 1, 1])
+card_builder_path = "res://Game/card_builders/FishCardData.tscn"
+metadata/_custom_type_script = "uid://c80kh5coq18gk"
