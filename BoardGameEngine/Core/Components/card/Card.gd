@@ -1,7 +1,7 @@
 class_name Card extends StackableBoardObject
 
 
-@export var data: CardData
+@export var card_data: CardData
 @export var is_front_up: bool = true
 
 var front_texture: Texture2D
@@ -13,14 +13,14 @@ func _ready() -> void:
 	
 	renderer_3D.object_thickness = 0.2
 	
-	if data:
-		setup(data)
+	if card_data:
+		setup(card_data)
 
 
-func setup(_data: CardData, upscale: float = 1.0) -> void:
-	data = _data
+func setup(_card_data: CardData, upscale: float = 1.0) -> void:
+	card_data = _card_data
 	
-	var tex := await CardRenderer.get_card_textures(data, upscale)
+	var tex := await CardRenderer.get_card_textures(card_data, upscale)
 	front_texture = tex.front
 	back_texture = tex.back
 	
@@ -36,12 +36,12 @@ func _update_size() -> void:
 		var tex_size = ref_texture.get_size()
 		if tex_size.x > 0 and tex_size.y > 0:
 			# Scale uniformly to fit within max_size while maintaining aspect ratio
-			var scale_factor = min(data.size.x / tex_size.x, data.size.y / tex_size.y)
+			var scale_factor = min(card_data.size.x / tex_size.x, card_data.size.y / tex_size.y)
 			size = tex_size * scale_factor
 		else:
-			size = data.size
+			size = card_data.size
 	else:
-		size = data.size
+		size = card_data.size
 
 
 func _update_texture() -> void:

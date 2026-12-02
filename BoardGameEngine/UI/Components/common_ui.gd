@@ -27,6 +27,7 @@ class_name CommonUI extends CanvasLayer
 
 var tab_override: bool = false
 var hidden_nodes: Array[Node]
+var added_nodes: Array[Node]
 
 enum Slot {
 	TOP_LEFT,
@@ -76,6 +77,22 @@ func set_UI_element_visibility(element: UINode, visibility: bool):
 				hidden_nodes.append(node)
 	
 	_update_visibility()
+
+
+func add_node_to_slot(node: Node, slot: Slot) -> void:
+	_get_slot(slot).add_child(node)
+	added_nodes.append(node)
+
+
+func remove_custom_node(node: Node) -> void:
+	if added_nodes.has(node):
+		node.queue_free()
+		added_nodes.erase(node)
+
+
+func move_custom_node_to_slot(node: Node, new_slot: Slot) -> void:
+	if added_nodes.has(node):
+		node.reparent(_get_slot(new_slot))
 
 
 func _get_ui_node(node: UINode) -> Node:

@@ -110,7 +110,7 @@ func get_fake_object(object: BoardObject) -> BoardObject:
 
 
 func _try_flipping_card(card: Card) -> void:
-	match card.data.hand_flip_preference:
+	match card.card_data.hand_flip_preference:
 		CardData.HandFlipPreference.NEVER_FLIP:
 			return
 		
@@ -179,7 +179,7 @@ func remove_object(object: BoardObject) -> void:
 	
 	objects_list.erase(object)
 	
-	object.reparent(GameService.board)
+	object.reparent(GameService.get_board())
 	object.set_selected(true)
 	object.set_dragging(true)
 	

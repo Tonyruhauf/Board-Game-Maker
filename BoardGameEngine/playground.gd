@@ -4,6 +4,8 @@ extends Control
 
 @export var game_info: GameInfo
 
+const SETUP_EDITOR_PATH: String = "res://BoardGameEngine/Systems/setup_editor.tscn"
+
 
 func _ready() -> void:
 	if not game_info:
@@ -21,5 +23,22 @@ func _ready() -> void:
 		self
 	)
 	
-	if game:
-		game.start()
+	if not game:
+		printerr("Can't start game because 'game' is null.")
+		return
+	
+	game.start()
+	
+	if OS.has_environment("SETUP_EDITOR_MODE"):
+		_launch_setup_editor()
+
+
+func _launch_setup_editor() -> void:
+	var data: Dictionary = JSON.parse_string(OS.get_environment("SETUP_EDITOR_MODE"))
+	var setup: BoardSetup = load(data.setup_file_path)
+	
+	var setup_editor: Node = load(SETUP_EDITOR_PATH).instantiate()
+	setup_editor.setup = setup
+	add_child(setup_editor)
+	
+	print_rich("[color=yellow]Setup Editor Launched")

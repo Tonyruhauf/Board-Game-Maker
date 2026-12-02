@@ -86,7 +86,7 @@ func _on_object_released(object: BoardObject) -> void:
 	var action: GameAction
 	
 	# Adding to Hand
-	var hand: Hand = GameService.board.hand
+	var hand: Hand = GameService.get_board().hand
 	if hand.is_focused() and hand.can_accept(object):
 		action = AddObjectToHandAction.new(
 			GameService.local_player.ID,
@@ -134,6 +134,9 @@ func request_action(action: GameAction) -> bool:
 
 
 func validate_action(action: GameAction) -> bool:
+	if OS.has_environment("SETUP_EDITOR_MODE"):
+		return true
+	
 	if not turn_manager.is_player_active(action.player_id):
 		return false
 	

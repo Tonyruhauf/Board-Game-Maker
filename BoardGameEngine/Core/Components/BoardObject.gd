@@ -3,6 +3,8 @@ class_name BoardObject extends TextureRect
 
 @onready var game: BoardGame = GameService.get_board_game() if not Engine.is_editor_hint() else null
 
+@export var object_data: BoardObjectData
+
 var renderer_3D: Object3DRenderer = Object3DRenderer.new() if not Engine.is_editor_hint() else null
 var _selection_border: SelectionBorder
 
@@ -33,7 +35,7 @@ func _init() -> void:
 func _ready() -> void:
 	if Engine.is_editor_hint(): return
 	
-	released.connect(GameService.game._on_object_released)
+	released.connect(GameService.get_board_game()._on_object_released)
 	resized.connect(_on_resized)
 	
 	pivot_offset = size / 2.0  # Rotate around the center
@@ -43,15 +45,26 @@ func _ready() -> void:
 	add_child(_selection_border)
 	
 	add_child(renderer_3D)
+	
+	if object_data:
+		apply_object_data()
+	else:
+		object_data = BoardObjectData.new()
 
 
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint(): return
 	
+	object_data.global_position = global_position # CRITICAL: TEMPORARY SOLUTION
+	
 	if dragging:
 		global_position = get_global_mouse_position() + drag_offset
 	elif rotating:
 		_update_rotation_from_mouse()
+
+
+func apply_object_data() -> void:
+	global_position = object_data.global_position
 
 
 func _gui_input(event: InputEvent) -> void:

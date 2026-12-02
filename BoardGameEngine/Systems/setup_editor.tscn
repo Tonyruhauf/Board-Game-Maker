@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://crh275vgtu1sg"]
+
+[ext_resource type="Script" uid="uid://w8nf3uhkue2p" path="res://BoardGameEngine/Systems/setup_editor.gd" id="1_t1jyx"]
+
+[node name="SetupEditor" type="Node2D" unique_id=538093432]
+script = ExtResource("1_t1jyx")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2092421927]
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=523817352]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 91.0
+grow_horizontal = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer" unique_id=1512931339]
+layout_mode = 2
+
+[node name="SaveButton" type="Button" parent="CanvasLayer/PanelContainer/HBoxContainer" unique_id=1010399517]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Save Setup"
+
+[connection signal="pressed" from="CanvasLayer/PanelContainer/HBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]

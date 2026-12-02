@@ -86,8 +86,9 @@
 			"title": "📋 Todo",
 			"tasks": [
 				"f2616c12-0e06-4d8e-9c15-494bb96260b3",
+				"954f9bcd-b6f4-4f4f-a4ef-612263715280",
+				"710aa413-88b0-4135-b0d8-61c350a7208f",
 				"feebaa5c-c7fb-49d4-87a0-0fd03ec9cf40",
-				"9624274e-f16f-483e-ac37-b9e4089178d1",
 				"aac3b2fc-8804-4429-a40e-b798a2f70702",
 				"f7bbd2b0-b30a-44af-b4e6-5deade13d597",
 				"93ef5ef5-e7ca-442e-9116-6f1fd3572f1f"
@@ -97,6 +98,8 @@
 			"uuid": "d5c8ccba-8494-498a-9fdf-2eef6f6c4c3f",
 			"title": "✅ Completed",
 			"tasks": [
+				"9624274e-f16f-483e-ac37-b9e4089178d1",
+				"7845f3b5-30f1-4bc3-a56f-aeea4e65ea8e",
 				"1b179335-50c9-46d0-89a6-0c767270f158",
 				"2cb04d30-1499-4f0e-9ec5-a5d3c25a80c8",
 				"44b7f6a3-f4e7-40c9-95c0-3049b2a551cf",
@@ -1119,7 +1122,7 @@
 		},
 		{
 			"uuid": "9624274e-f16f-483e-ac37-b9e4089178d1",
-			"title": "Add tools to create the setup of the board",
+			"title": "Implement the Setup Editor and Setup system",
 			"description": "The setup editor should probably be used in-game, so we can see cards and properly interact with game objects when making the setup. It should then be saved to file.\n\nThe board in-editor could  be used only to create the game objects, but they are then arranged in the setup editor.",
 			"category": "4d096707-4085-4dda-930c-197d016c00c7",
 			"steps": []
@@ -1149,6 +1152,27 @@
 			"uuid": "aac3b2fc-8804-4429-a40e-b798a2f70702",
 			"title": "Implement the BoardObjectData resource",
 			"description": "",
+			"category": "4d096707-4085-4dda-930c-197d016c00c7",
+			"steps": []
+		},
+		{
+			"uuid": "7845f3b5-30f1-4bc3-a56f-aeea4e65ea8e",
+			"title": "02/12/2026",
+			"description": "",
+			"category": "e4504c36-30ac-488a-bc61-7614e79cfe09",
+			"steps": []
+		},
+		{
+			"uuid": "954f9bcd-b6f4-4f4f-a4ef-612263715280",
+			"title": "Fix the issues commented with \"CRITICAL\"",
+			"description": "",
+			"category": "b387926a-9bc2-4530-84ac-7f2a77eb51f9",
+			"steps": []
+		},
+		{
+			"uuid": "710aa413-88b0-4135-b0d8-61c350a7208f",
+			"title": "Properly and fully implement the BoardObjectData",
+			"description": "BoardObjects properties should be entirely linked to the BoardObjectData.\nThe BoardObjectData should also know which BoardObject its linked to.",
 			"category": "4d096707-4085-4dda-930c-197d016c00c7",
 			"steps": []
 		}
