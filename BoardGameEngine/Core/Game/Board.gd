@@ -54,15 +54,17 @@ func _ready() -> void:
 	camera.target_position = Vector2.ZERO
 	
 	game = GameService.get_board_game()
-	
-	load_default_setup()
 
 
 func _create_BoardSetup() -> BoardSetup:
+	var save_path: String = SETUPS_FOLDER_PATH + "/setup_%d.tres" % setups.size()
+	
+	if FileAccess.file_exists(save_path):
+		return load(save_path)
+	
 	var setup: BoardSetup = BoardSetup.new()
 	setup.name = "Setup %d" % setups.size()
 	
-	var save_path: String = SETUPS_FOLDER_PATH + "/setup_%d.tres" % setups.size()
 	ResourceSaver.save(setup, save_path)
 	EditorInterface.get_resource_filesystem().scan()
 	
@@ -70,19 +72,9 @@ func _create_BoardSetup() -> BoardSetup:
 	return setup
 
 
-func load_default_setup() -> void:
-	var default_setup = setups[default_setup_index]
-	if not default_setup: return
-	
-	if default_setup.objects_data.is_empty():
-		return
-	
-	var i = -1
-	for object in get_children():
-		i += 1
-		if object is BoardObject:
-			object.object_data = default_setup.objects_data[i] # CRITICAL: BAD SOLUTION, PREFER AN ID SYSTEM INSTEAD
-			object.apply_object_data()
+func get_default_setup() -> BoardSetup:
+	if setups.size() <= default_setup_index: return null
+	return setups.get(default_setup_index)
 
 
 func preload_cards(cards: Array[CardData]) -> void:

@@ -86,10 +86,8 @@
 			"title": "📋 Todo",
 			"tasks": [
 				"f2616c12-0e06-4d8e-9c15-494bb96260b3",
-				"954f9bcd-b6f4-4f4f-a4ef-612263715280",
-				"710aa413-88b0-4135-b0d8-61c350a7208f",
+				"238ced36-2700-4641-9db8-1d33b9a03ce1",
 				"feebaa5c-c7fb-49d4-87a0-0fd03ec9cf40",
-				"aac3b2fc-8804-4429-a40e-b798a2f70702",
 				"f7bbd2b0-b30a-44af-b4e6-5deade13d597",
 				"93ef5ef5-e7ca-442e-9116-6f1fd3572f1f"
 			]
@@ -1149,13 +1147,6 @@
 			"steps": []
 		},
 		{
-			"uuid": "aac3b2fc-8804-4429-a40e-b798a2f70702",
-			"title": "Implement the BoardObjectData resource",
-			"description": "",
-			"category": "4d096707-4085-4dda-930c-197d016c00c7",
-			"steps": []
-		},
-		{
 			"uuid": "7845f3b5-30f1-4bc3-a56f-aeea4e65ea8e",
 			"title": "02/12/2026",
 			"description": "",
@@ -1163,17 +1154,10 @@
 			"steps": []
 		},
 		{
-			"uuid": "954f9bcd-b6f4-4f4f-a4ef-612263715280",
-			"title": "Fix the issues commented with \"CRITICAL\"",
+			"uuid": "238ced36-2700-4641-9db8-1d33b9a03ce1",
+			"title": "Implement a GOOD Setup system (with Claude?)",
 			"description": "",
 			"category": "b387926a-9bc2-4530-84ac-7f2a77eb51f9",
-			"steps": []
-		},
-		{
-			"uuid": "710aa413-88b0-4135-b0d8-61c350a7208f",
-			"title": "Properly and fully implement the BoardObjectData",
-			"description": "BoardObjects properties should be entirely linked to the BoardObjectData.\nThe BoardObjectData should also know which BoardObject its linked to.",
-			"category": "4d096707-4085-4dda-930c-197d016c00c7",
 			"steps": []
 		}
 	],

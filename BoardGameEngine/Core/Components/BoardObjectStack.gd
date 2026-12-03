@@ -49,6 +49,25 @@ func _ready() -> void:
 	update_display()
 
 
+#func save_object_data() -> void:
+	#super()
+	#
+	#var data: BoardObjectData = object_data
+	#data.save_value("stack_objects", objects)
+#
+#
+#func _apply_object_data() -> void:
+	#super()
+	#
+	#objects = object_data.get_value("stack_objects")
+	#_bottom_center = object_data.get_value("_bottom_center")
+	#_has_layout
+	#_is_mouse_down
+	#_dissolving
+	#active_type
+	#objects_rotation
+
+
 func _exit_tree() -> void:
 	# Never leave a dead stack in the hover list.
 	if hovered:

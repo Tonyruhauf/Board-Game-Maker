@@ -1,9 +1,7 @@
 [gd_scene format=3 uid="uid://c5u04ynk6v68i"]
 
 [ext_resource type="Script" uid="uid://b5ltfubm3jah6" path="res://Game/FishingGameBoard.gd" id="1_eisvb"]
-[ext_resource type="Script" uid="uid://dvnv4bsi3g4pv" path="res://BoardGameEngine/Core/Game/BoardSetup.gd" id="2_3ku0t"]
 [ext_resource type="Script" uid="uid://b287j3hmroy1h" path="res://BoardGameEngine/Core/Components/card/Card.gd" id="2_fji08"]
-[ext_resource type="Resource" uid="uid://dne5q6jcv8kp0" path="res://Game/board_setups/setup_0.tres" id="3_3ku0t"]
 [ext_resource type="Resource" uid="uid://bpuby1kfn3j6b" path="res://Game/resources/cards/fish_cards/salmon_card.tres" id="3_nt2nu"]
 [ext_resource type="Resource" uid="uid://2ih6wjt4puhj" path="res://Game/resources/cards/fish_cards/pike_card.tres" id="3_xtqq7"]
 [ext_resource type="Script" uid="uid://cqw2j4gi4rn04" path="res://BoardGameEngine/Core/Components/die/Die.gd" id="7_3ku0t"]
@@ -11,8 +9,6 @@
 
 [node name="Board" type="Node2D" unique_id=1401451773]
 script = ExtResource("1_eisvb")
-setups = Array[ExtResource("2_3ku0t")]([ExtResource("3_3ku0t")])
-default_setup_index = null
 
 [node name="Card" type="TextureRect" parent="." unique_id=1708240641]
 offset_left = -170.0

@@ -117,6 +117,19 @@ func _ready() -> void:
 	_setup_renderer()
 
 
+#func save_object_data() -> void:
+	#super()
+	#
+	#var obj_data: BoardObjectData = object_data
+	#obj_data.save_value("die_data", data)
+#
+#
+#func _apply_object_data() -> void:
+	#super()
+	#
+	#data = object_data.get_value("die_data")
+
+
 func _input(event: InputEvent) -> void:
 	super(event)
 	

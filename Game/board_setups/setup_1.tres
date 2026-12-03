@@ -1,8 +1,0 @@
-[gd_resource type="Resource" script_class="BoardSetup" format=3 uid="uid://dxhicyed1p8of"]
-
-[ext_resource type="Script" uid="uid://cqufnncplnx27" path="res://BoardGameEngine/Core/Components/BoardObjectData.gd" id="1_o6scd"]
-[ext_resource type="Script" uid="uid://dvnv4bsi3g4pv" path="res://BoardGameEngine/Core/Game/BoardSetup.gd" id="2_c1lmj"]
-
-[resource]
-script = ExtResource("2_c1lmj")
-name = "Setup 1"

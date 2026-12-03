@@ -26,7 +26,6 @@ func setup(_card_data: CardData, upscale: float = 1.0) -> void:
 	
 	_update_size()
 	expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	position += -size / 2
 	_update_texture()
 
 
@@ -46,6 +45,19 @@ func _update_size() -> void:
 
 func _update_texture() -> void:
 	texture = front_texture if is_front_up else back_texture
+
+
+#func save_object_data() -> void:
+	#super()
+	#
+	#var data: BoardObjectData = object_data
+	#data.save_value("card_data", card_data)
+#
+#
+#func _apply_object_data() -> void:
+	#super()
+	#
+	#card_data = object_data.get_value("card_data")
 
 
 func request_flip() -> void:

@@ -3,8 +3,9 @@ class_name BoardSetup extends Resource
 
 
 @export_multiline() var name: String = "Unnamed setup"
-@export var objects_data: Array[BoardObjectData]
 @export_tool_button("Edit Setup") var edit_setup_button = _edit_setup
+
+# AAAAAAAAAAAHHHHHHH
 
 const PLAYGROUND_PATH: String = "res://BoardGameEngine/playground.tscn"
 
@@ -19,3 +20,6 @@ func _edit_setup() -> void:
 		
 		await Engine.get_main_loop().create_timer(1.0).timeout
 		OS.unset_environment("SETUP_EDITOR_MODE")
+
+
+# AAAAAAAAAAAHHHHHHH
