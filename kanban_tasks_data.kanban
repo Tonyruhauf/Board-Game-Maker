@@ -86,7 +86,6 @@
 			"title": "📋 Todo",
 			"tasks": [
 				"f2616c12-0e06-4d8e-9c15-494bb96260b3",
-				"238ced36-2700-4641-9db8-1d33b9a03ce1",
 				"feebaa5c-c7fb-49d4-87a0-0fd03ec9cf40",
 				"f7bbd2b0-b30a-44af-b4e6-5deade13d597",
 				"93ef5ef5-e7ca-442e-9116-6f1fd3572f1f"
@@ -96,6 +95,7 @@
 			"uuid": "d5c8ccba-8494-498a-9fdf-2eef6f6c4c3f",
 			"title": "✅ Completed",
 			"tasks": [
+				"238ced36-2700-4641-9db8-1d33b9a03ce1",
 				"9624274e-f16f-483e-ac37-b9e4089178d1",
 				"7845f3b5-30f1-4bc3-a56f-aeea4e65ea8e",
 				"1b179335-50c9-46d0-89a6-0c767270f158",
@@ -1156,7 +1156,7 @@
 		{
 			"uuid": "238ced36-2700-4641-9db8-1d33b9a03ce1",
 			"title": "Implement a GOOD Setup system (with Claude?)",
-			"description": "",
+			"description": "Honestly it may be bad but I'm exhausted.",
 			"category": "b387926a-9bc2-4530-84ac-7f2a77eb51f9",
 			"steps": []
 		}

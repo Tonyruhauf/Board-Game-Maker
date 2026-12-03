@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BoardSetup" format=3 uid="uid://dkdi7siy4cyre"]
+
+[ext_resource type="Script" uid="uid://dvnv4bsi3g4pv" path="res://BoardGameEngine/Core/Game/BoardSetup.gd" id="1_shnhk"]
+
+[resource]
+script = ExtResource("1_shnhk")
+name = "Setup 0"
+save_path = "res://Game/board_setups/setup_0.tscn"

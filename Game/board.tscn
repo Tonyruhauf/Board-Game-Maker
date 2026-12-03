@@ -41,6 +41,9 @@ offset_right = -64.0
 offset_bottom = 462.0
 script = ExtResource("7_3ku0t")
 data = ExtResource("8_3owx7")
+_die_center = Vector2(80, 80)
+_bevel_mode = true
+_engraved = false
 metadata/_custom_type_script = "uid://cqw2j4gi4rn04"
 
 [node name="Die2" type="TextureRect" parent="." unique_id=1436090818]
@@ -51,6 +54,9 @@ offset_right = 82.0
 offset_bottom = 464.0
 script = ExtResource("7_3ku0t")
 data = ExtResource("8_3owx7")
+_die_center = Vector2(80, 80)
+_bevel_mode = true
+_engraved = false
 metadata/_custom_type_script = "uid://cqw2j4gi4rn04"
 
 [node name="Die3" type="TextureRect" parent="." unique_id=1239184996]
@@ -61,6 +67,9 @@ offset_right = 227.0
 offset_bottom = 455.0
 script = ExtResource("7_3ku0t")
 data = ExtResource("8_3owx7")
+_die_center = Vector2(80, 80)
+_bevel_mode = true
+_engraved = false
 metadata/_custom_type_script = "uid://cqw2j4gi4rn04"
 
 [node name="Die4" type="TextureRect" parent="." unique_id=2115457353]
@@ -71,6 +80,9 @@ offset_right = 372.0
 offset_bottom = 464.0
 script = ExtResource("7_3ku0t")
 data = ExtResource("8_3owx7")
+_die_center = Vector2(80, 80)
+_bevel_mode = true
+_engraved = false
 metadata/_custom_type_script = "uid://cqw2j4gi4rn04"
 
 [node name="Defausse" type="ColorRect" parent="." unique_id=83533824]

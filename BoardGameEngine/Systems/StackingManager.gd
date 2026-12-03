@@ -6,5 +6,5 @@ func create_stack(first: StackableBoardObject, second: StackableBoardObject) -> 
 		return
 	
 	var stack: BoardObjectStack = BoardObjectStack.new()
-	GameService.get_board().add_child(stack)
+	GameService.get_board().add_persistent_child(stack)
 	stack.setup([first, second])

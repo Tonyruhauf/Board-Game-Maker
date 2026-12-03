@@ -1,3 +1,4 @@
+
 class_name GameLauncher extends RefCounted
 
 
@@ -11,14 +12,19 @@ static func launch(
 	board_parent: Node
 ) -> BoardGame:
 	
-	if game_info == null or match_state == null:
+	if game_info == null or match_state == null or board_parent == null:
 		return null
 	
 	if match_state.joined_players.is_empty():
 		return null
 	
 	var game: BoardGame = game_info.game_class.new()
-	var board: Board = game_info.board_scene.instantiate()
+	
+	var default_board_setup: BoardSetup = game_info.get_default_setup()
+	var board: Board = BoardSetupSerializer.load_board(default_board_setup)
+	
+	if board == null:
+		board = game_info.board_scene.instantiate()
 	
 	var common_ui: CanvasLayer = COMMON_UI_SCENE.instantiate()
 	board.common_ui = common_ui

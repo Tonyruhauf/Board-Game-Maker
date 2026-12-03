@@ -6,15 +6,14 @@ class_name BoardObject extends TextureRect
 var renderer_3D: Object3DRenderer = Object3DRenderer.new() if not Engine.is_editor_hint() else null
 var _selection_border: SelectionBorder
 
-var id: int = GameService.create_id(self) if not Engine.is_editor_hint() else 0
+@export_storage var id: int
 
-var drop_shadow_enabled: bool = true
-var locked: bool = false
+@export_storage var locked: bool = false
 var selected: bool = false
 var hovered: bool = false
 var dragging: bool = false
 var drag_offset: Vector2 = Vector2.ZERO
-var original_pos: Vector2
+@export_storage var original_pos: Vector2
 var rotating: bool = false
 var _rotate_start_mouse_angle: float = 0.0
 var _rotate_start_rotation: float = 0.0
@@ -32,6 +31,11 @@ func _init() -> void:
 
 func _ready() -> void:
 	if Engine.is_editor_hint(): return
+	
+	if id == 0:
+		id = GameService.create_id(self)
+	else:
+		GameService.register_object(self)
 	
 	released.connect(GameService.get_board_game()._on_object_released)
 	resized.connect(_on_resized)

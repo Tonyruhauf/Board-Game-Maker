@@ -35,7 +35,7 @@ func _ready() -> void:
 
 func _launch_setup_editor() -> void:
 	var data: Dictionary = JSON.parse_string(OS.get_environment("SETUP_EDITOR_MODE"))
-	var setup: BoardSetup = load(data.setup_file_path)
+	var setup: BoardSetup = ResourceLoader.load(data.setup_file_path)
 	
 	var setup_editor: Node = load(SETUP_EDITOR_PATH).instantiate()
 	setup_editor.setup = setup

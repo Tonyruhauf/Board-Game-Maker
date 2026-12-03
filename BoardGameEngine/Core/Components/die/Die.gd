@@ -55,17 +55,17 @@ class_name Die extends BoardObject
 
 # Internals
 # ----------------------------------------------------------------------------
-var side_index: int = 0
+@export_storage var side_index: int = 0
 var is_rolling: bool = false
 
-var _die_center := Vector2.ZERO
+@export_storage var _die_center := Vector2.ZERO
 var _unit := 1.0
 var _sil := PackedVector2Array()
 var _facets: Array[Dictionary] = []
 var _face_poly := PackedVector2Array()
 var _bold_font: FontVariation
-var _bevel_mode := false
-var _engraved := true
+@export_storage var _bevel_mode := false
+@export_storage var _engraved := true
 
 var _sil_key: Array = []  # what the current silhouette texture was built from
 
@@ -115,19 +115,6 @@ func _ready() -> void:
 	super()
 	resized.connect(queue_redraw)
 	_setup_renderer()
-
-
-#func save_object_data() -> void:
-	#super()
-	#
-	#var obj_data: BoardObjectData = object_data
-	#obj_data.save_value("die_data", data)
-#
-#
-#func _apply_object_data() -> void:
-	#super()
-	#
-	#data = object_data.get_value("die_data")
 
 
 func _input(event: InputEvent) -> void:

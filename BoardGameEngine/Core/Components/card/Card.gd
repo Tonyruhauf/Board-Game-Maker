@@ -47,19 +47,6 @@ func _update_texture() -> void:
 	texture = front_texture if is_front_up else back_texture
 
 
-#func save_object_data() -> void:
-	#super()
-	#
-	#var data: BoardObjectData = object_data
-	#data.save_value("card_data", card_data)
-#
-#
-#func _apply_object_data() -> void:
-	#super()
-	#
-	#card_data = object_data.get_value("card_data")
-
-
 func request_flip() -> void:
 	var action: GameAction = FlipCardAction.new(
 		GameService.local_player.ID,

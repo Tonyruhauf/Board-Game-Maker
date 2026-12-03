@@ -38,6 +38,11 @@ func release_id(id: int) -> void:
 	occupied_ids.erase(id)
 
 
+func register_object(object: Object) -> void:
+	if not occupied_ids.has(object.id):
+		occupied_ids[object.id] = object
+
+
 # Players
 
 func get_local_player() -> Player:

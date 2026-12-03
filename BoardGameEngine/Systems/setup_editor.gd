@@ -1,4 +1,4 @@
-extends Node2D
+class_name SetupEditor extends Node2D
 
 var setup: BoardSetup
 var board: Board
@@ -13,6 +13,14 @@ func _on_save_button_pressed() -> void:
 		push_error("No BoardSetup assigned, can't save.")
 		return
 	
-	# AAAAAAAAAAAHHHHHHH
+	save_setup()
+
+
+func save_setup() -> void:
+	var error := BoardSetupSerializer.save_board(
+		GameService.get_board(),
+		setup
+	)
 	
-	#print('Saved Setup: "%s" to path: "%s"' % [setup.name, path])
+	if error == OK:
+		print("Board saved!")

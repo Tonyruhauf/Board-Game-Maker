@@ -12,19 +12,6 @@ class_name Board extends Node2D
 		show_bounds_in_editor = value
 		queue_redraw()
 
-@export_group("Setup Editor")
-@export var setups: Array[BoardSetup]:
-	set(value):
-		if not value.is_empty() and value[-1] == null:
-			value[-1] = _create_BoardSetup()
-		setups = value
-		
-		if (value.size() - 1) < default_setup_index:
-			default_setup_index = (value.size() - 1)
-@export var default_setup_index: int = 0:
-	set(value):
-		default_setup_index = clamp(value, 0, max(0, setups.size() - 1))
-
 var game: BoardGame
 var common_ui: CommonUI
 var interface: CanvasLayer
@@ -32,7 +19,6 @@ var hand: Hand
 var camera: BoardCamera
 var turn_indicator: Control
 
-const SETUPS_FOLDER_PATH: String = "res://Game/board_setups"
 const HAND_SCENE: PackedScene = preload("res://BoardGameEngine/Systems/hand.tscn")
 const TURN_INDICATOR_SCENE: PackedScene = preload("res://BoardGameEngine/UI/Components/turn_indicator.tscn")
 
@@ -56,30 +42,26 @@ func _ready() -> void:
 	game = GameService.get_board_game()
 
 
-func _create_BoardSetup() -> BoardSetup:
-	var save_path: String = SETUPS_FOLDER_PATH + "/setup_%d.tres" % setups.size()
-	
-	if FileAccess.file_exists(save_path):
-		return load(save_path)
-	
-	var setup: BoardSetup = BoardSetup.new()
-	setup.name = "Setup %d" % setups.size()
-	
-	ResourceSaver.save(setup, save_path)
-	EditorInterface.get_resource_filesystem().scan()
-	
-	setup.resource_path = save_path
-	return setup
-
-
-func get_default_setup() -> BoardSetup:
-	if setups.size() <= default_setup_index: return null
-	return setups.get(default_setup_index)
-
-
 func preload_cards(cards: Array[CardData]) -> void:
 	for data in cards:
 		await CardRenderer.get_card_textures(data)
+
+
+func add_persistent_child(node: Node, parent: Node = self) -> void:
+	if parent != self and not self.is_ancestor_of(parent):
+		push_error("Board: Parent does not belong to this board.")
+		return
+
+	parent.add_child(node)
+	_assign_persistent_ownership(node)
+
+
+func _assign_persistent_ownership(node: Node) -> void:
+	if node.owner == null:
+		node.owner = self
+
+	for child in node.get_children():
+		_assign_persistent_ownership(child)
 
 
 func _draw() -> void:

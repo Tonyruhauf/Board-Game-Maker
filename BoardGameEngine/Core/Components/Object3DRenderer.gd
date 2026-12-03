@@ -184,7 +184,7 @@ var _last_size := Vector2.INF
 var _last_rot := INF
 
 
-func _ready() -> void:
+func setup() -> void:
 	show_behind_parent = true
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	expand_mode = TextureRect.EXPAND_IGNORE_SIZE

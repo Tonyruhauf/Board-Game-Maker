@@ -3,12 +3,12 @@ class_name BoardObjectStack extends StackableBoardObject
 
 var objects: Array[StackableBoardObject] = []
 
-var _bottom_center: Vector2 = Vector2.ZERO  # Bottom object's center, in stack-local space
-var _has_layout: bool = false
+@export_storage var _bottom_center: Vector2 = Vector2.ZERO  # Bottom object's center, in stack-local space
+@export_storage var _has_layout: bool = false
 var _is_mouse_down: bool = false
 var _dissolving: bool = false
 var active_type: Script = null
-var objects_rotation: float 
+@export_storage var objects_rotation: float 
 
 const MIN_OBJECTS_SEPARATION: float = 3.0
 
@@ -32,40 +32,24 @@ func _ready() -> void:
 	super()
 	
 	texture = PlaceholderTexture2D.new()
-	# Don't let the texture dictate our minimum size, so `size` applies immediately.
 	expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	stretch_mode = TextureRect.STRETCH_SCALE
 	self_modulate.a = 0.0
 	
 	_selection_border.use_only_rect = true
 	
-	if objects.is_empty():
-		for obj in get_children():
-			if obj is BoardObject:
-				objects.append(obj)
+	objects.clear()
+	for child in get_children():
+		if child is StackableBoardObject:
+			objects.append(child)
+	
+	# The type is determined by the objects inside the stack.
+	active_type = objects[0].get_script() if not objects.is_empty() else null
 	
 	renderer_3D.elevation = 0.0
+	renderer_3D.rotation = objects_rotation
 	
 	update_display()
-
-
-#func save_object_data() -> void:
-	#super()
-	#
-	#var data: BoardObjectData = object_data
-	#data.save_value("stack_objects", objects)
-#
-#
-#func _apply_object_data() -> void:
-	#super()
-	#
-	#objects = object_data.get_value("stack_objects")
-	#_bottom_center = object_data.get_value("_bottom_center")
-	#_has_layout
-	#_is_mouse_down
-	#_dissolving
-	#active_type
-	#objects_rotation
 
 
 func _exit_tree() -> void:
@@ -298,10 +282,9 @@ func add_object(object: StackableBoardObject, index: int = -1) -> void:
 		return
 	
 	# Steal the object from its previous stack, if any.
-	var previous: BoardObjectStack = object.stack
+	var previous: BoardObjectStack = GameService.get_object(object.stack_id)
 	if previous and previous != self:
 		previous.objects.erase(object)
-		object.stack = null
 		object.stack_id = -1
 		previous._after_removal.call_deferred()
 	
@@ -318,7 +301,6 @@ func add_object(object: StackableBoardObject, index: int = -1) -> void:
 	object.reparent(self)
 	
 	object.stack_id = id
-	object.stack = self
 	object.set_locked(true)
 	
 	update_display()
@@ -363,7 +345,6 @@ func _release_object(object: StackableBoardObject) -> void:
 	objects.erase(object)
 	
 	object.stack_id = -1
-	object.stack = null
 	object.rotation = objects_rotation
 	object.reparent(GameService.get_board())
 	object.set_locked(false)

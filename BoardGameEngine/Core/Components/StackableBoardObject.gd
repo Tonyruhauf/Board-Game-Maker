@@ -1,8 +1,7 @@
 class_name StackableBoardObject extends BoardObject
 
 
-var stack_id: int = -1
-var stack: BoardObjectStack
+@export_storage var stack_id: int = -1
 var stack_candidate: StackableBoardObject
 
 

@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://c5u04ynk6v68i" path="res://Game/board.tscn" id="1_qefqg"]
 [ext_resource type="Script" uid="uid://brcbp4kobbtud" path="res://Game/FishingGame.gd" id="2_gc7ql"]
+[ext_resource type="Script" uid="uid://dvnv4bsi3g4pv" path="res://BoardGameEngine/Core/Game/BoardSetup.gd" id="2_vs45s"]
+[ext_resource type="Resource" uid="uid://do24c3mys1nx4" path="res://Game/board_setups/setup_0.tres" id="3_annx0"]
 [ext_resource type="Script" uid="uid://lddtcnk441fh" path="res://Game/FishingGameState.gd" id="3_o1nh5"]
 [ext_resource type="Script" uid="uid://bgu3cbpvv54yk" path="res://BoardGameEngine/Core/Game/GameInfo.gd" id="3_vs45s"]
 
@@ -11,3 +13,4 @@ board_scene = ExtResource("1_qefqg")
 game_class = ExtResource("2_gc7ql")
 game_state_class = ExtResource("3_o1nh5")
 name = "Fishing Game"
+board_setups = Array[ExtResource("2_vs45s")]([ExtResource("3_annx0")])
