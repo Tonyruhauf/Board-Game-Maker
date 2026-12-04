@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://bpuby1kfn3j6b" path="res://Game/resources/cards/fish_cards/salmon_card.tres" id="3_nt2nu"]
 [ext_resource type="Resource" uid="uid://2ih6wjt4puhj" path="res://Game/resources/cards/fish_cards/pike_card.tres" id="3_xtqq7"]
 [ext_resource type="Script" uid="uid://cqw2j4gi4rn04" path="res://BoardGameEngine/Core/Components/die/Die.gd" id="7_3ku0t"]
+[ext_resource type="Resource" uid="uid://lq0mlcvlmj1q" path="res://BoardGameEngine/Resources/dices/d6.tres" id="7_f38gw"]
 [ext_resource type="Resource" uid="uid://cjw8yv8b71k10" path="res://Game/resources/dices/action_die.tres" id="8_3owx7"]
 
 [node name="Board" type="Node2D" unique_id=1401451773]
@@ -12,8 +13,7 @@ script = ExtResource("1_eisvb")
 
 [node name="Card" type="TextureRect" parent="." unique_id=1708240641]
 offset_left = -170.0
-offset_right = -130.0
-offset_bottom = 40.0
+offset_right = -170.0
 script = ExtResource("2_fji08")
 card_data = ExtResource("3_nt2nu")
 metadata/_custom_type_script = "uid://b287j3hmroy1h"
@@ -40,10 +40,7 @@ offset_top = 302.0
 offset_right = -64.0
 offset_bottom = 462.0
 script = ExtResource("7_3ku0t")
-data = ExtResource("8_3owx7")
-_die_center = Vector2(80, 80)
-_bevel_mode = true
-_engraved = false
+die_data = ExtResource("8_3owx7")
 metadata/_custom_type_script = "uid://cqw2j4gi4rn04"
 
 [node name="Die2" type="TextureRect" parent="." unique_id=1436090818]
@@ -53,10 +50,7 @@ offset_top = 304.0
 offset_right = 82.0
 offset_bottom = 464.0
 script = ExtResource("7_3ku0t")
-data = ExtResource("8_3owx7")
-_die_center = Vector2(80, 80)
-_bevel_mode = true
-_engraved = false
+die_data = ExtResource("8_3owx7")
 metadata/_custom_type_script = "uid://cqw2j4gi4rn04"
 
 [node name="Die3" type="TextureRect" parent="." unique_id=1239184996]
@@ -66,10 +60,7 @@ offset_top = 295.0
 offset_right = 227.0
 offset_bottom = 455.0
 script = ExtResource("7_3ku0t")
-data = ExtResource("8_3owx7")
-_die_center = Vector2(80, 80)
-_bevel_mode = true
-_engraved = false
+die_data = ExtResource("8_3owx7")
 metadata/_custom_type_script = "uid://cqw2j4gi4rn04"
 
 [node name="Die4" type="TextureRect" parent="." unique_id=2115457353]
@@ -79,10 +70,7 @@ offset_top = 304.0
 offset_right = 372.0
 offset_bottom = 464.0
 script = ExtResource("7_3ku0t")
-data = ExtResource("8_3owx7")
-_die_center = Vector2(80, 80)
-_bevel_mode = true
-_engraved = false
+die_data = ExtResource("8_3owx7")
 metadata/_custom_type_script = "uid://cqw2j4gi4rn04"
 
 [node name="Defausse" type="ColorRect" parent="." unique_id=83533824]
@@ -98,3 +86,13 @@ offset_top = 259.0
 offset_right = 962.0
 offset_bottom = 687.0
 color = Color(0.33814156, 0.59687585, 0.9623098, 1)
+
+[node name="Die5" type="TextureRect" parent="." unique_id=1682698816]
+custom_minimum_size = Vector2(160, 160)
+offset_left = -262.0
+offset_top = -220.0
+offset_right = -102.0
+offset_bottom = -60.0
+script = ExtResource("7_3ku0t")
+die_data = ExtResource("7_f38gw")
+metadata/_custom_type_script = "uid://cqw2j4gi4rn04"

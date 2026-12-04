@@ -52,6 +52,20 @@ func _ready() -> void:
 	update_display()
 
 
+func get_object_setup() -> ObjectSetup:
+	var obj_setup: ObjectSetup = super()
+	obj_setup.register_setup({
+		"objects": objects
+	})
+	return obj_setup
+
+
+func restore_setup(obj_setup: ObjectSetup) -> void:
+	super(obj_setup)
+	
+	objects = obj_setup.restore("objects")
+
+
 func _exit_tree() -> void:
 	# Never leave a dead stack in the hover list.
 	if hovered:

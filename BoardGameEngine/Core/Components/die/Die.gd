@@ -3,14 +3,14 @@
 class_name Die extends BoardObject
 
 
-@export var data: DieData:
+@export var die_data: DieData:
 	set(v):
 		if v == null:
-			if data != null and data.changed.is_connected(queue_redraw):
-				data.changed.disconnect(queue_redraw)
+			if die_data != null and die_data.changed.is_connected(queue_redraw):
+				die_data.changed.disconnect(queue_redraw)
 		elif not v.changed.is_connected(queue_redraw):
 			v.changed.connect(queue_redraw)
-		data = v
+		die_data = v
 		queue_redraw()
 
 @export_group("Look")
@@ -55,17 +55,17 @@ class_name Die extends BoardObject
 
 # Internals
 # ----------------------------------------------------------------------------
-@export_storage var side_index: int = 0
+var side_index: int = 0
 var is_rolling: bool = false
 
-@export_storage var _die_center := Vector2.ZERO
+var _die_center := Vector2.ZERO
 var _unit := 1.0
 var _sil := PackedVector2Array()
 var _facets: Array[Dictionary] = []
 var _face_poly := PackedVector2Array()
 var _bold_font: FontVariation
-@export_storage var _bevel_mode := false
-@export_storage var _engraved := true
+var _bevel_mode := false
+var _engraved := true
 
 var _sil_key: Array = []  # what the current silhouette texture was built from
 
@@ -117,6 +117,22 @@ func _ready() -> void:
 	_setup_renderer()
 
 
+func get_object_setup() -> ObjectSetup:
+	var obj_setup: ObjectSetup = super()
+	obj_setup.register_setup({
+		"die_data": die_data,
+		"side_index": side_index
+	})
+	return obj_setup
+
+
+func restore_setup(obj_setup: ObjectSetup) -> void:
+	super(obj_setup)
+	
+	die_data = obj_setup.restore("die_data")
+	side_index = obj_setup.restore("side_index")
+
+
 func _input(event: InputEvent) -> void:
 	super(event)
 	
@@ -157,13 +173,13 @@ func get_text() -> String:
 
 
 func get_current_side() -> DieSide:
-	if data.sides.size() <= side_index: return null
-	return data.sides.get(side_index)
+	if die_data.sides.size() <= side_index: return null
+	return die_data.sides.get(side_index)
 
 
 func get_sides_count() -> int:
-	if not data: return 0
-	return data.sides.size()
+	if not die_data: return 0
+	return die_data.sides.size()
 
 
 func request_roll() -> void:
@@ -196,7 +212,7 @@ func _play_face_animation() -> void:
 	for i in 24:
 		await get_tree().create_timer(delay).timeout
 	
-		var new_side_index := randi_range(0, data.sides.size() - 2)
+		var new_side_index := randi_range(0, die_data.sides.size() - 2)
 		if new_side_index >= previous_side_index:
 			new_side_index += 1
 		
@@ -259,11 +275,11 @@ func _sync_renderer() -> void:
 func _update_silhouette() -> void:
 	if renderer_3D == null or _sil.size() < 3 or size.x < 2.0 or size.y < 2.0:
 		return
-	var key: Array = [Vector2i(size), data.die_type, data.body_color]
+	var key: Array = [Vector2i(size), die_data.die_type, die_data.body_color]
 	if key == _sil_key:
 		return
 	_sil_key = key
-	renderer_3D.source_texture = _make_silhouette_texture(_sil, size, data.body_color)
+	renderer_3D.source_texture = _make_silhouette_texture(_sil, size, die_data.body_color)
 
 
 ## Anti-aliased filled image of a CONVEX polygon (every die outline is convex).
@@ -314,7 +330,7 @@ func _make_silhouette_texture(poly: PackedVector2Array, rect: Vector2, color: Co
 # ----------------------------------------------------------------------------
 func _draw() -> void:
 	super()
-	if not data:
+	if not die_data:
 		if renderer_3D != null and renderer_3D.source_texture != null:
 			renderer_3D.source_texture = null
 			_sil_key = []
@@ -331,11 +347,11 @@ func _draw() -> void:
 
 
 func _draw_body(light: Vector2) -> void:
-	var outline := data.body_color.darkened(0.7)
+	var outline := die_data.body_color.darkened(0.7)
 	outline.a = 1.0
 
 	# Underlay so there are never hairline gaps between facets.
-	draw_colored_polygon(_sil, data.body_color.darkened(0.3))
+	draw_colored_polygon(_sil, die_data.body_color.darkened(0.3))
 
 	for f in _facets:
 		var pts: PackedVector2Array = f["pts"]
@@ -343,7 +359,7 @@ func _draw_body(light: Vector2) -> void:
 		var cen := _centroid(pts)
 
 		if not draw_shading:
-			draw_colored_polygon(pts, data.body_color)
+			draw_colored_polygon(pts, die_data.body_color)
 		elif role == ROLE_FACE:
 			# Smooth gradient across the front face (per-vertex colors).
 			var reach := 1.0
@@ -352,7 +368,7 @@ func _draw_body(light: Vector2) -> void:
 			var cols := PackedColorArray()
 			for p in pts:
 				var g := clampf((p - cen).dot(light) / reach, -1.0, 1.0)
-				cols.append(_shade(data.body_color, g * 0.14))
+				cols.append(_shade(die_data.body_color, g * 0.14))
 			draw_polygon(pts, cols)
 		elif role == ROLE_BEVEL:
 			# Per-vertex colors from smooth normals: no hard steps at the rounded corners,
@@ -363,14 +379,14 @@ func _draw_body(light: Vector2) -> void:
 			var outer_k := 0.45
 			var inner_k := 0.05 * 0.5
 			var cols := PackedColorArray([
-				_shade(data.body_color, ka * outer_k), _shade(data.body_color, kb * outer_k),
-				_shade(data.body_color, kb * inner_k), _shade(data.body_color, ka * inner_k)
+				_shade(die_data.body_color, ka * outer_k), _shade(die_data.body_color, kb * outer_k),
+				_shade(die_data.body_color, kb * inner_k), _shade(die_data.body_color, ka * inner_k)
 			])
 			draw_polygon(pts, cols)
 		else:
 			var n := (cen - _die_center).normalized()
 			var k := n.dot(light)
-			draw_colored_polygon(pts, _shade(data.body_color, k * 0.3 - 0.08))
+			draw_colored_polygon(pts, _shade(die_data.body_color, k * 0.3 - 0.08))
 
 	# Thin facet edges.
 	var thin := maxf(1.0, _unit * 0.012)
@@ -443,7 +459,7 @@ func _draw_pip(p: Vector2, radius: float) -> void:
 		draw_circle(p + Vector2(0, radius * 0.16), radius * 1.1, Color(1, 1, 1, 0.25))
 		draw_circle(p, radius * 1.1, Color(0, 0, 0, 0.4))
 	
-	draw_circle(p, radius, data.pip_color)
+	draw_circle(p, radius, die_data.pip_color)
 	
 	if _engraved:
 		draw_circle(p + Vector2(-radius * 0.28, -radius * 0.3), radius * 0.35, Color(1, 1, 1, 0.35))
@@ -467,7 +483,7 @@ func _draw_label(c: Vector2, r: float, text: String) -> void:
 		var o := maxi(2, int(fs * 0.12))
 		draw_string_outline(f, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, o, Color(0, 0, 0, 0.35))
 		draw_string(f, pos + Vector2(0, maxf(1.0, fs * 0.04)), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1, 1, 1, 0.3))
-	draw_string(f, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, data.pip_color)
+	draw_string(f, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, die_data.pip_color)
 
 
 func _draw_image(tex: Texture2D) -> void:
@@ -486,7 +502,7 @@ func _draw_image(tex: Texture2D) -> void:
 	var img_size := tex_size * s
 	var rect := Rect2(cen - img_size * 0.5, img_size)
 
-	var main_col := data.pip_color if tint_image else Color.WHITE
+	var main_col := die_data.pip_color if tint_image else Color.WHITE
 	var off := Vector2(0, maxf(1.0, r * 0.03))
 	
 	if _engraved:
@@ -513,7 +529,7 @@ func _build_geometry(c: Vector2, R: float) -> void:
 	_facets.clear()
 	_die_center = c
 	_bevel_mode = false
-	match data.die_type:
+	match die_data.die_type:
 		4:
 			_build_bevel(_ngon(c + Vector2(0, R * 0.2), R * 1.12, 3, -90.0), R * 0.14, 0.7)
 		8:

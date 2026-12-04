@@ -42,26 +42,42 @@ func _ready() -> void:
 	game = GameService.get_board_game()
 
 
+func load_setup(setup: BoardSetup) -> void:
+	var loaded_objects: Array[BoardObject]
+	
+	for obj_setup in setup.object_setups:
+		var obj: BoardObject = obj_setup.object_class.new()
+		obj.id = obj_setup.object_id
+		GameService.register_object(obj)
+		loaded_objects.append(obj)
+	
+	for i in range(setup.object_setups.size()):
+		var obj: BoardObject = loaded_objects[i]
+		var obj_setup: ObjectSetup = setup.object_setups[i]
+		obj.restore_setup(obj_setup)
+		add_child(obj)
+
+
 func preload_cards(cards: Array[CardData]) -> void:
 	for data in cards:
 		await CardRenderer.get_card_textures(data)
 
 
-func add_persistent_child(node: Node, parent: Node = self) -> void:
-	if parent != self and not self.is_ancestor_of(parent):
-		push_error("Board: Parent does not belong to this board.")
-		return
-
-	parent.add_child(node)
-	_assign_persistent_ownership(node)
-
-
-func _assign_persistent_ownership(node: Node) -> void:
-	if node.owner == null:
-		node.owner = self
-
-	for child in node.get_children():
-		_assign_persistent_ownership(child)
+#func add_persistent_child(node: Node, parent: Node = self) -> void:
+	#if parent != self and not self.is_ancestor_of(parent):
+		#push_error("Board: Parent does not belong to this board.")
+		#return
+#
+	#parent.add_child(node)
+	#_assign_persistent_ownership(node)
+#
+#
+#func _assign_persistent_ownership(node: Node) -> void:
+	#if node.owner == null:
+		#node.owner = self
+#
+	#for child in node.get_children():
+		#_assign_persistent_ownership(child)
 
 
 func _draw() -> void:

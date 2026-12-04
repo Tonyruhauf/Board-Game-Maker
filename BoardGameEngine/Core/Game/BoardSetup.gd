@@ -4,10 +4,16 @@ class_name BoardSetup extends Resource
 @export_multiline var name: String = "Unnamed setup"
 @export_tool_button("Edit Setup") var edit_setup_button = _edit_setup
 
+@export var object_setups: Array[ObjectSetup]
+
 @export_file("*.tscn") var save_path: String
 @export var packed_board: PackedScene
 
 const PLAYGROUND_PATH: String = "res://BoardGameEngine/playground.tscn"
+
+
+func is_valid() -> bool:
+	return !object_setups.is_empty()
 
 
 func _edit_setup() -> void:

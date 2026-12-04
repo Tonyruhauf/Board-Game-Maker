@@ -11,6 +11,7 @@ var back_texture: Texture2D
 func _ready() -> void:
 	super()
 	
+	texture = null
 	renderer_3D.object_thickness = 0.2
 	
 	if card_data:
@@ -27,6 +28,20 @@ func setup(_card_data: CardData, upscale: float = 1.0) -> void:
 	_update_size()
 	expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_update_texture()
+
+
+func get_object_setup() -> ObjectSetup:
+	var obj_setup: ObjectSetup = super()
+	obj_setup.register_setup({
+		"card_data": card_data
+	})
+	return obj_setup
+
+
+func restore_setup(obj_setup: ObjectSetup) -> void:
+	super(obj_setup)
+	
+	card_data = obj_setup.restore("card_data")
 
 
 func _update_size() -> void:

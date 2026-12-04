@@ -6,14 +6,14 @@ class_name BoardObject extends TextureRect
 var renderer_3D: Object3DRenderer = Object3DRenderer.new() if not Engine.is_editor_hint() else null
 var _selection_border: SelectionBorder
 
-@export_storage var id: int
+var id: int
 
-@export_storage var locked: bool = false
+var locked: bool = false
 var selected: bool = false
 var hovered: bool = false
 var dragging: bool = false
 var drag_offset: Vector2 = Vector2.ZERO
-@export_storage var original_pos: Vector2
+var original_pos: Vector2
 var rotating: bool = false
 var _rotate_start_mouse_angle: float = 0.0
 var _rotate_start_rotation: float = 0.0
@@ -49,6 +49,31 @@ func _ready() -> void:
 	add_child(renderer_3D)
 
 
+func get_object_setup() -> ObjectSetup:
+	var obj_setup: ObjectSetup = ObjectSetup.new()
+	obj_setup.object_class = get_script()
+	obj_setup.object_id = id
+	obj_setup.register_setup({
+		"position": position,
+		"rotation": rotation,
+		"scale": scale,
+		"size": size,
+		"texture": texture,
+		"locked": locked
+	})
+	return obj_setup
+
+
+func restore_setup(obj_setup: ObjectSetup) -> void:
+	position = obj_setup.restore("position")
+	original_pos = obj_setup.restore("position")
+	rotation = obj_setup.restore("rotation")
+	scale = obj_setup.restore("scale")
+	size = obj_setup.restore("size")
+	texture = obj_setup.restore("texture")
+	locked = obj_setup.restore("locked")
+
+
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint(): return
 	
@@ -56,11 +81,6 @@ func _process(_delta: float) -> void:
 		global_position = get_global_mouse_position() + drag_offset
 	elif rotating:
 		_update_rotation_from_mouse()
-
-
-func _is_safe_resource(value: Object) -> bool:
-	# Allow null, or resources saved as external files (they have a plain path)
-	return value == null or (value is Resource and value.resource_path != "" and not "::" in value.resource_path)
 
 
 func _gui_input(event: InputEvent) -> void:

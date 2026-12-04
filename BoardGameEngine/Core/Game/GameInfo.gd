@@ -3,6 +3,7 @@ class_name GameInfo extends Resource
 
 
 @export var board_scene: PackedScene
+@export var board_class: GDScript
 @export var game_class: GDScript
 @export var game_state_class: GDScript
 

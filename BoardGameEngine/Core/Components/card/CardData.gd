@@ -1,5 +1,5 @@
 @tool
-class_name CardData extends BoardObjectData
+class_name CardData extends Resource
 
 
 @export_tool_button("Open Card Builder") var open_card_builder_button = _open_card_builder

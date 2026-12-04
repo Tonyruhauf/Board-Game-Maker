@@ -1,8 +1,22 @@
 class_name StackableBoardObject extends BoardObject
 
 
-@export_storage var stack_id: int = -1
+var stack_id: int = -1
 var stack_candidate: StackableBoardObject
+
+
+func get_object_setup() -> ObjectSetup:
+	var obj_setup: ObjectSetup = super()
+	obj_setup.register_setup({
+		"stack_id": stack_id
+	})
+	return obj_setup
+
+
+func restore_setup(obj_setup: ObjectSetup) -> void:
+	super(obj_setup)
+	
+	stack_id = obj_setup.restore("stack_id")
 
 
 func _input(event: InputEvent) -> void:

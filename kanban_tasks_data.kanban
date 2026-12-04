@@ -87,6 +87,7 @@
 			"tasks": [
 				"f2616c12-0e06-4d8e-9c15-494bb96260b3",
 				"feebaa5c-c7fb-49d4-87a0-0fd03ec9cf40",
+				"ab12442c-a3bb-43cf-9a7a-79242e7d1aa2",
 				"f7bbd2b0-b30a-44af-b4e6-5deade13d597",
 				"93ef5ef5-e7ca-442e-9116-6f1fd3572f1f"
 			]
@@ -95,7 +96,10 @@
 			"uuid": "d5c8ccba-8494-498a-9fdf-2eef6f6c4c3f",
 			"title": "✅ Completed",
 			"tasks": [
+				"136a2c76-6489-4930-b4fd-0381ed1774ff",
+				"b182c3a1-94b1-4aa9-993d-8af718a0fb46",
 				"238ced36-2700-4641-9db8-1d33b9a03ce1",
+				"166aaf49-22c9-4444-a14c-da9f62726998",
 				"9624274e-f16f-483e-ac37-b9e4089178d1",
 				"7845f3b5-30f1-4bc3-a56f-aeea4e65ea8e",
 				"1b179335-50c9-46d0-89a6-0c767270f158",
@@ -1158,6 +1162,34 @@
 			"title": "Implement a GOOD Setup system (with Claude?)",
 			"description": "Honestly it may be bad but I'm exhausted.",
 			"category": "b387926a-9bc2-4530-84ac-7f2a77eb51f9",
+			"steps": []
+		},
+		{
+			"uuid": "166aaf49-22c9-4444-a14c-da9f62726998",
+			"title": "03/12/2026",
+			"description": "",
+			"category": "e4504c36-30ac-488a-bc61-7614e79cfe09",
+			"steps": []
+		},
+		{
+			"uuid": "b182c3a1-94b1-4aa9-993d-8af718a0fb46",
+			"title": "04/12/2026",
+			"description": "",
+			"category": "e4504c36-30ac-488a-bc61-7614e79cfe09",
+			"steps": []
+		},
+		{
+			"uuid": "136a2c76-6489-4930-b4fd-0381ed1774ff",
+			"title": "Finally a good setup system",
+			"description": "I think I got it this time (all by myself instead of using AI recomendations)",
+			"category": "4d096707-4085-4dda-930c-197d016c00c7",
+			"steps": []
+		},
+		{
+			"uuid": "ab12442c-a3bb-43cf-9a7a-79242e7d1aa2",
+			"title": "Create a default script template for BoardObject",
+			"description": "",
+			"category": "6bced1c8-2d50-488a-b97e-23293fab8bb8",
 			"steps": []
 		}
 	],
