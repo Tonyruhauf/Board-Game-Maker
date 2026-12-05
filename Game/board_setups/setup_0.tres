@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BoardSetup" format=3 uid="uid://cvjsjinjpmt00"]
+[gd_resource type="Resource" script_class="BoardSetup" format=3 uid="uid://btfjg4lwmn4pk"]
 
 [ext_resource type="Script" uid="uid://pg2kovyv20xe" path="res://BoardGameEngine/Core/Game/ObjectSetup.gd" id="1_554nj"]
 [ext_resource type="Script" uid="uid://dvnv4bsi3g4pv" path="res://BoardGameEngine/Core/Game/BoardSetup.gd" id="1_shnhk"]
 [ext_resource type="Script" uid="uid://b287j3hmroy1h" path="res://BoardGameEngine/Core/Components/card/Card.gd" id="2_dm2bd"]
 [ext_resource type="Script" uid="uid://cysalpbhnq0w" path="res://BoardGameEngine/Core/Game/ResourceRef.gd" id="3_3sq1n"]
 [ext_resource type="Script" uid="uid://cqw2j4gi4rn04" path="res://BoardGameEngine/Core/Components/die/Die.gd" id="4_bgkrn"]
-[ext_resource type="Script" uid="uid://bp2ktj6eh8cq5" path="res://BoardGameEngine/Core/Components/BoardObjectStack.gd" id="5_7cqn4"]
-[ext_resource type="Script" uid="uid://cesxgvmvuomvs" path="res://BoardGameEngine/Core/Game/ObjectRef.gd" id="6_dvvj1"]
+[ext_resource type="Script" uid="uid://of3ejt08v63b" path="res://BoardGameEngine/Core/Components/ShapeObject.gd" id="5_7cqn4"]
+[ext_resource type="Script" uid="uid://bhee665m2swva" path="res://BoardGameEngine/Core/Components/spawners/StackSpawner.gd" id="6_dvvj1"]
 
-[sub_resource type="Resource" id="Resource_ttmgs"]
+[sub_resource type="Resource" id="Resource_3sq1n"]
 script = ExtResource("3_3sq1n")
 path = "uid://bpuby1kfn3j6b"
 
@@ -24,23 +24,23 @@ data = {
 [sub_resource type="ImageTexture" id="ImageTexture_0aapf"]
 image = SubResource("Image_dm2bd")
 
-[sub_resource type="Resource" id="Resource_etl13"]
+[sub_resource type="Resource" id="Resource_bgkrn"]
 script = ExtResource("1_554nj")
 object_class = ExtResource("2_dm2bd")
-object_id = 1012148091
-parent_id = 3769812084
+object_id = 1865311463
+parent_id = -1
 properties = {
-&"card_data": SubResource("Resource_ttmgs"),
-&"locked": true,
-&"position": Vector2(0, 6),
+&"card_data": SubResource("Resource_3sq1n"),
+&"locked": false,
+&"position": Vector2(-170, 0),
 &"rotation": 0.0,
 &"scale": Vector2(1, 1),
 &"size": Vector2(280, 391.1111),
-&"stack_id": 3769812084,
+&"stack_id": -1,
 &"texture": SubResource("ImageTexture_0aapf")
 }
 
-[sub_resource type="Resource" id="Resource_dyn1m"]
+[sub_resource type="Resource" id="Resource_dvvj1"]
 script = ExtResource("3_3sq1n")
 path = "uid://2ih6wjt4puhj"
 
@@ -56,73 +56,73 @@ data = {
 [sub_resource type="ImageTexture" id="ImageTexture_nofho"]
 image = SubResource("Image_3sq1n")
 
-[sub_resource type="Resource" id="Resource_k5t8s"]
+[sub_resource type="Resource" id="Resource_vyn6u"]
 script = ExtResource("1_554nj")
 object_class = ExtResource("2_dm2bd")
-object_id = 1826073327
-parent_id = 3769812084
+object_id = 3949777161
+parent_id = -1
 properties = {
-&"card_data": SubResource("Resource_dyn1m"),
-&"locked": true,
-&"position": Vector2(0, 3),
-&"rotation": 0.0,
-&"scale": Vector2(1, 1),
-&"size": Vector2(280, 391.1111),
-&"stack_id": 3769812084,
-&"texture": SubResource("ImageTexture_nofho")
-}
-
-[sub_resource type="Resource" id="Resource_3d47h"]
-script = ExtResource("3_3sq1n")
-path = "uid://bpuby1kfn3j6b"
-
-[sub_resource type="Resource" id="Resource_vn7v5"]
-script = ExtResource("1_554nj")
-object_class = ExtResource("2_dm2bd")
-object_id = 1010140622
-parent_id = 3769812084
-properties = {
-&"card_data": SubResource("Resource_3d47h"),
-&"locked": true,
+&"card_data": SubResource("Resource_dvvj1"),
+&"locked": false,
 &"position": Vector2(0, 0),
 &"rotation": 0.0,
 &"scale": Vector2(1, 1),
 &"size": Vector2(280, 391.1111),
-&"stack_id": 3769812084,
+&"stack_id": -1,
+&"texture": SubResource("ImageTexture_nofho")
+}
+
+[sub_resource type="Resource" id="Resource_0aapf"]
+script = ExtResource("3_3sq1n")
+path = "uid://bpuby1kfn3j6b"
+
+[sub_resource type="Resource" id="Resource_ttmgs"]
+script = ExtResource("1_554nj")
+object_class = ExtResource("2_dm2bd")
+object_id = 438129705
+parent_id = -1
+properties = {
+&"card_data": SubResource("Resource_0aapf"),
+&"locked": false,
+&"position": Vector2(152, 0),
+&"rotation": 0.0,
+&"scale": Vector2(1, 1),
+&"size": Vector2(280, 391.1111),
+&"stack_id": -1,
 &"texture": SubResource("ImageTexture_0aapf")
 }
 
-[sub_resource type="Resource" id="Resource_t6lkl"]
+[sub_resource type="Resource" id="Resource_etl13"]
 script = ExtResource("3_3sq1n")
 path = "uid://cjw8yv8b71k10"
 
-[sub_resource type="Resource" id="Resource_p5ibb"]
+[sub_resource type="Resource" id="Resource_7d35s"]
 script = ExtResource("1_554nj")
 object_class = ExtResource("4_bgkrn")
-object_id = 200750589
+object_id = 4077490018
 parent_id = -1
 properties = {
-&"die_data": SubResource("Resource_t6lkl"),
+&"die_data": SubResource("Resource_etl13"),
 &"locked": false,
-&"position": Vector2(-224, 302),
+&"position": Vector2(-399.46826, 161.38257),
 &"rotation": 0.0,
 &"scale": Vector2(1, 1),
-&"side_index": 0,
+&"side_index": 1,
 &"size": Vector2(160, 160),
 &"texture": null
 }
 
-[sub_resource type="Resource" id="Resource_cxoch"]
+[sub_resource type="Resource" id="Resource_nofho"]
 script = ExtResource("3_3sq1n")
 path = "uid://cjw8yv8b71k10"
 
-[sub_resource type="Resource" id="Resource_ei2uj"]
+[sub_resource type="Resource" id="Resource_dyn1m"]
 script = ExtResource("1_554nj")
 object_class = ExtResource("4_bgkrn")
-object_id = 1440373278
+object_id = 82129404
 parent_id = -1
 properties = {
-&"die_data": SubResource("Resource_cxoch"),
+&"die_data": SubResource("Resource_nofho"),
 &"locked": false,
 &"position": Vector2(-78, 304),
 &"rotation": 0.0,
@@ -132,17 +132,17 @@ properties = {
 &"texture": null
 }
 
-[sub_resource type="Resource" id="Resource_iewyy"]
+[sub_resource type="Resource" id="Resource_k5t8s"]
 script = ExtResource("3_3sq1n")
 path = "uid://cjw8yv8b71k10"
 
-[sub_resource type="Resource" id="Resource_g0h22"]
+[sub_resource type="Resource" id="Resource_3d47h"]
 script = ExtResource("1_554nj")
 object_class = ExtResource("4_bgkrn")
-object_id = 1893763303
+object_id = 1060877952
 parent_id = -1
 properties = {
-&"die_data": SubResource("Resource_iewyy"),
+&"die_data": SubResource("Resource_k5t8s"),
 &"locked": false,
 &"position": Vector2(67, 295),
 &"rotation": 0.0,
@@ -152,17 +152,17 @@ properties = {
 &"texture": null
 }
 
-[sub_resource type="Resource" id="Resource_qkfel"]
+[sub_resource type="Resource" id="Resource_vn7v5"]
 script = ExtResource("3_3sq1n")
 path = "uid://cjw8yv8b71k10"
 
-[sub_resource type="Resource" id="Resource_y2lpi"]
+[sub_resource type="Resource" id="Resource_t6lkl"]
 script = ExtResource("1_554nj")
 object_class = ExtResource("4_bgkrn")
-object_id = 2858325373
+object_id = 3368863307
 parent_id = -1
 properties = {
-&"die_data": SubResource("Resource_qkfel"),
+&"die_data": SubResource("Resource_vn7v5"),
 &"locked": false,
 &"position": Vector2(212, 304),
 &"rotation": 0.0,
@@ -172,58 +172,74 @@ properties = {
 &"texture": null
 }
 
-[sub_resource type="Resource" id="Resource_fikkb"]
-script = ExtResource("3_3sq1n")
-path = "uid://lq0mlcvlmj1q"
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prkuv"]
 
-[sub_resource type="Resource" id="Resource_vu67w"]
-script = ExtResource("1_554nj")
-object_class = ExtResource("4_bgkrn")
-object_id = 1739176856
-parent_id = -1
-properties = {
-&"die_data": SubResource("Resource_fikkb"),
-&"locked": false,
-&"position": Vector2(-262, -220),
-&"rotation": 0.0,
-&"scale": Vector2(1, 1),
-&"side_index": 0,
-&"size": Vector2(160, 160),
-&"texture": null
-}
-
-[sub_resource type="Resource" id="Resource_thow3"]
-script = ExtResource("6_dvvj1")
-id = 1012148091
-
-[sub_resource type="Resource" id="Resource_jorbm"]
-script = ExtResource("6_dvvj1")
-id = 1826073327
-
-[sub_resource type="Resource" id="Resource_q4yf6"]
-script = ExtResource("6_dvvj1")
-id = 1010140622
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_gcole"]
-
-[sub_resource type="Resource" id="Resource_ojkhp"]
+[sub_resource type="Resource" id="Resource_p5ibb"]
 script = ExtResource("1_554nj")
 object_class = ExtResource("5_7cqn4")
-object_id = 3769812084
+object_id = 1216065606
 parent_id = -1
 properties = {
+&"borders_width": 4.0,
+&"color": Color(1, 1, 1, 1),
+&"filled": true,
 &"locked": false,
-&"objects": [SubResource("Resource_thow3"), SubResource("Resource_jorbm"), SubResource("Resource_q4yf6")],
-&"position": Vector2(-684.8036, -230.698),
+&"position": Vector2(-815, 259),
 &"rotation": 0.0,
 &"scale": Vector2(1, 1),
-&"size": Vector2(280, 397.1111),
-&"stack_id": -1,
-&"texture": SubResource("PlaceholderTexture2D_gcole")
+&"shape": 0,
+&"size": Vector2(428, 428),
+&"stylebox": SubResource("StyleBoxFlat_prkuv"),
+&"texture": null,
+&"use_stylebox": true
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sbf3a"]
+bg_color = Color(0.3372549, 0.59607846, 0.9607843, 1)
+
+[sub_resource type="Resource" id="Resource_cxoch"]
+script = ExtResource("1_554nj")
+object_class = ExtResource("5_7cqn4")
+object_id = 1304693776
+parent_id = -1
+properties = {
+&"borders_width": 4.0,
+&"color": Color(1, 1, 1, 1),
+&"filled": true,
+&"locked": false,
+&"position": Vector2(651, 259),
+&"rotation": 0.0,
+&"scale": Vector2(1, 1),
+&"shape": 0,
+&"size": Vector2(311, 428),
+&"stylebox": SubResource("StyleBoxFlat_sbf3a"),
+&"texture": null,
+&"use_stylebox": true
+}
+
+[sub_resource type="Resource" id="Resource_ei2uj"]
+script = ExtResource("3_3sq1n")
+path = "uid://6q7p870fjwmx"
+
+[sub_resource type="Resource" id="Resource_iewyy"]
+script = ExtResource("1_554nj")
+object_class = ExtResource("6_dvvj1")
+object_id = 3302386692
+parent_id = -1
+properties = {
+&"cards_count": 6,
+&"deck": SubResource("Resource_ei2uj"),
+&"locked": false,
+&"position": Vector2(-815, -467),
+&"randomized": true,
+&"rotation": 0.0,
+&"scale": Vector2(1, 1),
+&"size": Vector2(280, 400),
+&"texture": null
 }
 
 [resource]
 script = ExtResource("1_shnhk")
 name = "Setup 0"
-object_setups = Array[ExtResource("1_554nj")]([SubResource("Resource_etl13"), SubResource("Resource_k5t8s"), SubResource("Resource_vn7v5"), SubResource("Resource_p5ibb"), SubResource("Resource_ei2uj"), SubResource("Resource_g0h22"), SubResource("Resource_y2lpi"), SubResource("Resource_vu67w"), SubResource("Resource_ojkhp")])
+object_setups = Array[ExtResource("1_554nj")]([SubResource("Resource_bgkrn"), SubResource("Resource_vyn6u"), SubResource("Resource_ttmgs"), SubResource("Resource_7d35s"), SubResource("Resource_dyn1m"), SubResource("Resource_3d47h"), SubResource("Resource_t6lkl"), SubResource("Resource_p5ibb"), SubResource("Resource_cxoch"), SubResource("Resource_iewyy")])
 save_path = "res://Game/board_setups/setup_0.tscn"

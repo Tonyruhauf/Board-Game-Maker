@@ -130,7 +130,7 @@ func restore_setup(obj_setup: ObjectSetup) -> void:
 	super(obj_setup)
 	
 	die_data = obj_setup.restore("die_data")
-	side_index = obj_setup.restore("side_index")
+	side_index = obj_setup.restore("side_index", side_index)
 
 
 func _input(event: InputEvent) -> void:

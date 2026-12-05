@@ -25,8 +25,6 @@ func setup(_objects: Array[StackableBoardObject]) -> BoardObjectStack:
 	# Put the bottom object's center back where the first object's center was
 	global_position += anchor_global - (get_global_transform() * _bottom_center)
 	
-	update_display()
-	
 	return self
 
 
@@ -62,7 +60,7 @@ func restore_setup(obj_setup: ObjectSetup) -> void:
 	super(obj_setup)
 	
 	var restored_objects: Array[StackableBoardObject]
-	restored_objects.assign(obj_setup.restore("objects"))
+	restored_objects.assign(obj_setup.restore("objects", objects))
 	setup(restored_objects)
 
 
@@ -312,7 +310,10 @@ func add_object(object: StackableBoardObject, index: int = -1) -> void:
 	object.set_dragging(false)
 	object.set_selected(false)
 	
-	object.reparent(self)
+	if object.get_parent():
+		object.reparent(self)
+	else:
+		add_child(object)
 	
 	object.stack_id = id
 	object.set_locked(true)

@@ -13,6 +13,13 @@ var local_player: Player
 var hovered_objects: Array[BoardObject]
 var held_object: BoardObject
 
+var is_in_setup_mode: bool = false
+
+
+func _ready() -> void:
+	if OS.has_environment("SETUP_EDITOR_MODE"):
+		is_in_setup_mode = true
+
 
 func get_board_game() -> BoardGame:
 	return game
@@ -45,6 +52,14 @@ func release_id(id: int) -> void:
 func register_object(object: Object) -> void:
 	if not occupied_ids.has(object.id):
 		occupied_ids[object.id] = object
+
+
+func create_object(obj_setup: ObjectSetup) -> BoardObject:
+	var obj: BoardObject = obj_setup.object_class.new()
+	obj.id = obj_setup.object_id
+	obj.restore_setup(obj_setup)
+	register_object(obj)
+	return obj
 
 
 # Players

@@ -5,8 +5,15 @@
 [ext_resource type="Resource" uid="uid://bpuby1kfn3j6b" path="res://Game/resources/cards/fish_cards/salmon_card.tres" id="3_nt2nu"]
 [ext_resource type="Resource" uid="uid://2ih6wjt4puhj" path="res://Game/resources/cards/fish_cards/pike_card.tres" id="3_xtqq7"]
 [ext_resource type="Script" uid="uid://cqw2j4gi4rn04" path="res://BoardGameEngine/Core/Components/die/Die.gd" id="7_3ku0t"]
-[ext_resource type="Resource" uid="uid://lq0mlcvlmj1q" path="res://BoardGameEngine/Resources/dices/d6.tres" id="7_f38gw"]
+[ext_resource type="Script" uid="uid://of3ejt08v63b" path="res://BoardGameEngine/Core/Components/ShapeObject.gd" id="7_f38gw"]
+[ext_resource type="Script" uid="uid://bhee665m2swva" path="res://BoardGameEngine/Core/Components/spawners/StackSpawner.gd" id="8_3ku0t"]
 [ext_resource type="Resource" uid="uid://cjw8yv8b71k10" path="res://Game/resources/dices/action_die.tres" id="8_3owx7"]
+[ext_resource type="Resource" uid="uid://6q7p870fjwmx" path="res://Game/resources/decks/fishes_deck.tres" id="9_3owx7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prkuv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sbf3a"]
+bg_color = Color(0.3372549, 0.59607846, 0.9607843, 1)
 
 [node name="Board" type="Node2D" unique_id=1401451773]
 script = ExtResource("1_eisvb")
@@ -73,26 +80,136 @@ script = ExtResource("7_3ku0t")
 die_data = ExtResource("8_3owx7")
 metadata/_custom_type_script = "uid://cqw2j4gi4rn04"
 
-[node name="Defausse" type="ColorRect" parent="." unique_id=83533824]
+[node name="Defausse" type="TextureRect" parent="." unique_id=1852074926]
+name = &"Defausse"
+scene_file_path = ""
+owner = Object(Node2D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","visible":true,"modulate":Color(1, 1, 1, 1),"self_modulate":Color(1, 1, 1, 1),"show_behind_parent":false,"top_level":false,"clip_children":0,"oversampling_with_scale":0,"light_mask":1,"visibility_layer":1,"z_index":0,"z_as_relative":true,"y_sort_enabled":false,"texture_filter":0,"texture_repeat":0,"material":null,"use_parent_material":false,"position":Vector2(0, 0),"rotation":0.0,"scale":Vector2(1, 1),"skew":0.0,"script":ExtResource("1_eisvb"),"bounds":Rect2(-1000, -1000, 2000, 2000),"show_bounds_in_editor":true,"game":null,"common_ui":null,"interface":null,"hand":null,"camera":null,"turn_indicator":null)
+
+multiplayer = Object(SceneMultiplayer,"root_path":NodePath("/root"),"auth_callback":Callable(),"auth_timeout":3.0,"allow_object_decoding":false,"refuse_new_connections":false,"server_relay":true,"max_sync_packet_size":1350,"max_delta_packet_size":65535,"script":null)
+
+Process = null
+"Thread Group" = null
+process_thread_group_order = 0
+process_thread_messages = 0
+"Physics Interpolation" = null
+"Auto Translate" = null
+auto_translate_mode = 1
+"Editor Description" = null
+Visibility = null
+Ordering = null
+Texture = null
+Material = null
+Layout = null
+"Anchor Points" = null
+"Anchor Offsets" = null
 offset_left = -815.0
 offset_top = 259.0
 offset_right = -387.0
 offset_bottom = 687.0
-color = Color(0.59717613, 0.59717613, 0.5971761, 1)
+"Grow Direction" = null
+Transform = null
+size = Vector2(428, 428)
+position = Vector2(-815, 259)
+global_position = Vector2(-815, 259)
+rotation_degrees = 0.0
+"Container Sizing" = null
+"Offset Transform" = null
+Localization = null
+auto_translate = true
+Tooltip = null
+Focus = null
+Mouse = null
+Input = null
+Accessibility = null
+Theme = null
+script = ExtResource("7_f38gw")
+use_stylebox = true
+stylebox = SubResource("StyleBoxFlat_prkuv")
+game = null
+renderer_3D = null
+_selection_border = null
+id = 0
+locked = false
+selected = false
+hovered = false
+dragging = false
+drag_offset = Vector2(0, 0)
+original_pos = Vector2(0, 0)
+rotating = false
+_rotate_start_mouse_angle = 0.0
+_rotate_start_rotation = 0.0
+_rotation_tween = null
+_rotation_target = 0.0
+metadata/_custom_type_script = "uid://of3ejt08v63b"
 
-[node name="Catches" type="ColorRect" parent="." unique_id=968086715]
+[node name="Catches" type="TextureRect" parent="." unique_id=566920611]
+name = &"Catches"
+scene_file_path = ""
+owner = Object(Node2D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","visible":true,"modulate":Color(1, 1, 1, 1),"self_modulate":Color(1, 1, 1, 1),"show_behind_parent":false,"top_level":false,"clip_children":0,"oversampling_with_scale":0,"light_mask":1,"visibility_layer":1,"z_index":0,"z_as_relative":true,"y_sort_enabled":false,"texture_filter":0,"texture_repeat":0,"material":null,"use_parent_material":false,"position":Vector2(0, 0),"rotation":0.0,"scale":Vector2(1, 1),"skew":0.0,"script":ExtResource("1_eisvb"),"bounds":Rect2(-1000, -1000, 2000, 2000),"show_bounds_in_editor":true,"game":null,"common_ui":null,"interface":null,"hand":null,"camera":null,"turn_indicator":null)
+
+multiplayer = Object(SceneMultiplayer,"root_path":NodePath("/root"),"auth_callback":Callable(),"auth_timeout":3.0,"allow_object_decoding":false,"refuse_new_connections":false,"server_relay":true,"max_sync_packet_size":1350,"max_delta_packet_size":65535,"script":null)
+
+Process = null
+"Thread Group" = null
+process_thread_group_order = 0
+process_thread_messages = 0
+"Physics Interpolation" = null
+"Auto Translate" = null
+auto_translate_mode = 1
+"Editor Description" = null
+Visibility = null
+Ordering = null
+Texture = null
+Material = null
+Layout = null
+"Anchor Points" = null
+"Anchor Offsets" = null
 offset_left = 651.0
 offset_top = 259.0
 offset_right = 962.0
 offset_bottom = 687.0
-color = Color(0.33814156, 0.59687585, 0.9623098, 1)
+"Grow Direction" = null
+Transform = null
+size = Vector2(311, 428)
+position = Vector2(651, 259)
+global_position = Vector2(651, 259)
+rotation_degrees = 0.0
+"Container Sizing" = null
+"Offset Transform" = null
+Localization = null
+auto_translate = true
+Tooltip = null
+Focus = null
+Mouse = null
+Input = null
+Accessibility = null
+Theme = null
+script = ExtResource("7_f38gw")
+use_stylebox = true
+stylebox = SubResource("StyleBoxFlat_sbf3a")
+game = null
+renderer_3D = null
+_selection_border = null
+id = 0
+locked = false
+selected = false
+hovered = false
+dragging = false
+drag_offset = Vector2(0, 0)
+original_pos = Vector2(0, 0)
+rotating = false
+_rotate_start_mouse_angle = 0.0
+_rotate_start_rotation = 0.0
+_rotation_tween = null
+_rotation_target = 0.0
+metadata/_custom_type_script = "uid://of3ejt08v63b"
 
-[node name="Die5" type="TextureRect" parent="." unique_id=1682698816]
-custom_minimum_size = Vector2(160, 160)
-offset_left = -262.0
-offset_top = -220.0
-offset_right = -102.0
-offset_bottom = -60.0
-script = ExtResource("7_3ku0t")
-die_data = ExtResource("7_f38gw")
-metadata/_custom_type_script = "uid://cqw2j4gi4rn04"
+[node name="StackSpawner" type="TextureRect" parent="." unique_id=1816111322]
+offset_left = -815.0
+offset_top = -467.0
+offset_right = -535.0
+offset_bottom = -67.0
+script = ExtResource("8_3ku0t")
+deck = ExtResource("9_3owx7")
+cards_count = 6
+metadata/_custom_type_script = "uid://bhee665m2swva"

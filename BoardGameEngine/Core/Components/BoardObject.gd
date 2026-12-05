@@ -49,6 +49,8 @@ func _ready() -> void:
 	add_child(renderer_3D)
 
 
+## Used to save this object as data to restore it later.
+## [br]It supports objects and resources very well, but using IDs is faster to save.
 func get_object_setup() -> ObjectSetup:
 	var obj_setup: ObjectSetup = ObjectSetup.new()
 	obj_setup.object_class = get_script()
@@ -65,14 +67,15 @@ func get_object_setup() -> ObjectSetup:
 	return obj_setup
 
 
+## Used to restore this object from the saved data.
 func restore_setup(obj_setup: ObjectSetup) -> void:
-	position = obj_setup.restore("position")
-	original_pos = obj_setup.restore("position")
-	rotation = obj_setup.restore("rotation")
-	scale = obj_setup.restore("scale")
-	size = obj_setup.restore("size")
-	texture = obj_setup.restore("texture")
-	locked = obj_setup.restore("locked")
+	position = obj_setup.restore("position", position)
+	original_pos = obj_setup.restore("position", position)
+	rotation = obj_setup.restore("rotation", rotation)
+	scale = obj_setup.restore("scale", scale)
+	size = obj_setup.restore("size", size)
+	texture = obj_setup.restore("texture", texture)
+	locked = obj_setup.restore("locked", locked)
 
 
 func _process(_delta: float) -> void:

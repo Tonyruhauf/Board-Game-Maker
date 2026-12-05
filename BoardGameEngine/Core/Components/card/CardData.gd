@@ -2,6 +2,7 @@
 class_name CardData extends Resource
 
 
+@export var object_class: GDScript
 @export_tool_button("Open Card Builder") var open_card_builder_button = _open_card_builder
 
 @export_group("Dimensions")

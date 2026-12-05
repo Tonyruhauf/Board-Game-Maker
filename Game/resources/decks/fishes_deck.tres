@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Deck" format=3 uid="uid://6q7p870fjwmx"]
+
+[ext_resource type="Script" uid="uid://bxkuwp2mvjcnd" path="res://BoardGameEngine/Core/Components/card/CardData.gd" id="1_ojtt8"]
+[ext_resource type="Script" uid="uid://d4ne20tockm3u" path="res://BoardGameEngine/Core/Components/Deck.gd" id="2_kvqg8"]
+[ext_resource type="Resource" uid="uid://bpuby1kfn3j6b" path="res://Game/resources/cards/fish_cards/salmon_card.tres" id="2_xg37i"]
+[ext_resource type="Resource" uid="uid://2ih6wjt4puhj" path="res://Game/resources/cards/fish_cards/pike_card.tres" id="3_ng1wd"]
+
+[resource]
+script = ExtResource("2_kvqg8")
+cards = Array[ExtResource("1_ojtt8")]([ExtResource("2_xg37i"), ExtResource("3_ng1wd")])
+metadata/_custom_type_script = "uid://d4ne20tockm3u"

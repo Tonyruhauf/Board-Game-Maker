@@ -68,23 +68,6 @@ func preload_cards(cards: Array[CardData]) -> void:
 		await CardRenderer.get_card_textures(data)
 
 
-#func add_persistent_child(node: Node, parent: Node = self) -> void:
-	#if parent != self and not self.is_ancestor_of(parent):
-		#push_error("Board: Parent does not belong to this board.")
-		#return
-#
-	#parent.add_child(node)
-	#_assign_persistent_ownership(node)
-#
-#
-#func _assign_persistent_ownership(node: Node) -> void:
-	#if node.owner == null:
-		#node.owner = self
-#
-	#for child in node.get_children():
-		#_assign_persistent_ownership(child)
-
-
 func _draw() -> void:
 	if Engine.is_editor_hint() and show_bounds_in_editor:
 		draw_rect(bounds, Color(0.2, 0.8, 1.0, 0.8), false, 8.0)

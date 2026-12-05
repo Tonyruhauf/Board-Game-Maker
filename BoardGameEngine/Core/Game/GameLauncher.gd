@@ -23,12 +23,10 @@ static func launch(
 	var board: Board
 	var default_board_setup: BoardSetup = game_info.get_default_setup()
 	if default_board_setup and default_board_setup.is_valid():
-		board = game_info.board_class.new() # NEW
-		board.load_setup(default_board_setup) # NEW
+		board = game_info.board_class.new()
+		board.load_setup(default_board_setup)
 	else:
-		board = game_info.board_scene.instantiate() # NEW
-	
-	#var board: Board = BoardSetupSerializer.load_board(default_board_setup)
+		board = game_info.board_scene.instantiate()
 	
 	var common_ui: CanvasLayer = COMMON_UI_SCENE.instantiate()
 	board.common_ui = common_ui

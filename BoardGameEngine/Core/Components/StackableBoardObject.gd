@@ -16,7 +16,7 @@ func get_object_setup() -> ObjectSetup:
 func restore_setup(obj_setup: ObjectSetup) -> void:
 	super(obj_setup)
 	
-	stack_id = obj_setup.restore("stack_id")
+	stack_id = obj_setup.restore("stack_id", stack_id)
 
 
 func _input(event: InputEvent) -> void:
@@ -70,7 +70,7 @@ func _stack_with(object: StackableBoardObject):
 		object.stack.add_object(self)
 		return
 	
-	StackingManager.create_stack(object, self)
+	StackingManager.create_stack([object, self])
 
 
 func can_stack(other: StackableBoardObject) -> bool:
