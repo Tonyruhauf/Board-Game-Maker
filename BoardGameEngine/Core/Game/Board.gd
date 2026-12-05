@@ -55,7 +55,12 @@ func load_setup(setup: BoardSetup) -> void:
 		var obj: BoardObject = loaded_objects[i]
 		var obj_setup: ObjectSetup = setup.object_setups[i]
 		obj.restore_setup(obj_setup)
-		add_child(obj)
+		
+		var parent: Node = GameService.get_object(obj_setup.parent_id)
+		if parent:
+			parent.add_child(obj)
+		else:
+			add_child(obj)
 
 
 func preload_cards(cards: Array[CardData]) -> void:

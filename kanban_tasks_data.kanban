@@ -96,6 +96,7 @@
 			"uuid": "d5c8ccba-8494-498a-9fdf-2eef6f6c4c3f",
 			"title": "✅ Completed",
 			"tasks": [
+				"c98a1fe5-2975-40fb-9483-62756d759540",
 				"136a2c76-6489-4930-b4fd-0381ed1774ff",
 				"b182c3a1-94b1-4aa9-993d-8af718a0fb46",
 				"238ced36-2700-4641-9db8-1d33b9a03ce1",
@@ -1190,6 +1191,13 @@
 			"title": "Create a default script template for BoardObject",
 			"description": "",
 			"category": "6bced1c8-2d50-488a-b97e-23293fab8bb8",
+			"steps": []
+		},
+		{
+			"uuid": "c98a1fe5-2975-40fb-9483-62756d759540",
+			"title": "Final improvements of the Setup System",
+			"description": "",
+			"category": "b387926a-9bc2-4530-84ac-7f2a77eb51f9",
 			"steps": []
 		}
 	],

@@ -25,6 +25,8 @@ func setup(_objects: Array[StackableBoardObject]) -> BoardObjectStack:
 	# Put the bottom object's center back where the first object's center was
 	global_position += anchor_global - (get_global_transform() * _bottom_center)
 	
+	update_display()
+	
 	return self
 
 
@@ -38,17 +40,13 @@ func _ready() -> void:
 	
 	_selection_border.use_only_rect = true
 	
-	objects.clear()
-	for child in get_children():
-		if child is StackableBoardObject:
-			objects.append(child)
-	
 	# The type is determined by the objects inside the stack.
 	active_type = objects[0].get_script() if not objects.is_empty() else null
 	
 	renderer_3D.elevation = 0.0
 	renderer_3D.rotation = objects_rotation
 	
+	await get_tree().process_frame
 	update_display()
 
 
@@ -63,7 +61,9 @@ func get_object_setup() -> ObjectSetup:
 func restore_setup(obj_setup: ObjectSetup) -> void:
 	super(obj_setup)
 	
-	objects = obj_setup.restore("objects")
+	var restored_objects: Array[StackableBoardObject]
+	restored_objects.assign(obj_setup.restore("objects"))
+	setup(restored_objects)
 
 
 func _exit_tree() -> void:

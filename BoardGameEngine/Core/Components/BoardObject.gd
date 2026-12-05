@@ -53,6 +53,7 @@ func get_object_setup() -> ObjectSetup:
 	var obj_setup: ObjectSetup = ObjectSetup.new()
 	obj_setup.object_class = get_script()
 	obj_setup.object_id = id
+	obj_setup.parent_id = get_parent().id if get_parent() is BoardObject else -1
 	obj_setup.register_setup({
 		"position": position,
 		"rotation": rotation,

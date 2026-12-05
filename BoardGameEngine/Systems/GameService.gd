@@ -26,6 +26,10 @@ func get_object(id: int) -> Node:
 	return occupied_ids.get(id)
 
 
+func get_registered_objects() -> Array[Node]:
+	return occupied_ids.values()
+
+
 func create_id(object: Object) -> int:
 	var new_id: int = -1
 	while new_id == -1 or occupied_ids.has(new_id):
