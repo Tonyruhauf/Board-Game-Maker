@@ -19,7 +19,8 @@ func _spawn() -> void:
 			choosen_cards.append(deck.cards[i % deck.cards.size()])
 	
 	var stack: BoardObjectStack = StackingManager.create_stack_from_data(choosen_cards)
-	stack.position = position
+	for i in 3: await get_tree().process_frame
+	stack.place_centered_at(global_position)
 
 
 func _draw_editor_display() -> void:

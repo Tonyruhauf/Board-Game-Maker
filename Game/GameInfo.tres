@@ -1,16 +1,15 @@
 [gd_resource type="Resource" script_class="GameInfo" format=3 uid="uid://bfruwhlyrxi7x"]
 
 [ext_resource type="Script" uid="uid://b5ltfubm3jah6" path="res://Game/FishingGameBoard.gd" id="1_annx0"]
-[ext_resource type="PackedScene" uid="uid://c5u04ynk6v68i" path="res://Game/board.tscn" id="1_qefqg"]
 [ext_resource type="Script" uid="uid://brcbp4kobbtud" path="res://Game/FishingGame.gd" id="2_gc7ql"]
 [ext_resource type="Script" uid="uid://dvnv4bsi3g4pv" path="res://BoardGameEngine/Core/Game/BoardSetup.gd" id="2_vs45s"]
-[ext_resource type="Resource" uid="uid://dkdi7siy4cyre" path="res://Game/board_setups/setup_0.tres" id="3_annx0"]
+[ext_resource type="Resource" uid="uid://btfjg4lwmn4pk" path="res://Game/board_setups/setup_0.tres" id="3_annx0"]
 [ext_resource type="Script" uid="uid://lddtcnk441fh" path="res://Game/FishingGameState.gd" id="3_o1nh5"]
 [ext_resource type="Script" uid="uid://bgu3cbpvv54yk" path="res://BoardGameEngine/Core/Game/GameInfo.gd" id="3_vs45s"]
 
 [resource]
 script = ExtResource("3_vs45s")
-board_scene = ExtResource("1_qefqg")
+board_scene_path = "res://Game/board.tscn"
 board_class = ExtResource("1_annx0")
 game_class = ExtResource("2_gc7ql")
 game_state_class = ExtResource("3_o1nh5")

@@ -9,6 +9,8 @@ class_name ShapeObject extends BoardObject
 		queue_redraw()
 @export var stylebox: StyleBox:
 	set(value):
+		if stylebox and stylebox.changed.is_connected(queue_redraw):
+			stylebox.changed.disconnect(queue_redraw)
 		stylebox = value
 		if stylebox:
 			stylebox.changed.connect(queue_redraw)
@@ -36,18 +38,16 @@ enum Shape {
 	CIRCLE
 }
 
+const STYLEBOX_PROPERTIES: Array[StringName] = [&"stylebox"]
+const SHAPE_PROPERTIES: Array[StringName] = [&"shape", &"color", &"filled", &"borders_width"]
+
 
 func _validate_property(property: Dictionary) -> void:
 	if use_stylebox:
-		var stylebox_properties: Array = [
-			"use_stylebox",
-			"stylebox",
-			"redraw_button"
-		]
-		if not stylebox_properties.has(property.name):
+		if property.name in STYLEBOX_PROPERTIES:
 			property.usage = PROPERTY_USAGE_NO_EDITOR
 	else:
-		if property.name == "stylebox":
+		if property.name in SHAPE_PROPERTIES:
 			property.usage = PROPERTY_USAGE_NO_EDITOR
 
 
@@ -74,11 +74,8 @@ func restore_setup(obj_setup: ObjectSetup) -> void:
 	borders_width = obj_setup.restore("borders_width", borders_width)
 
 
-func _gui_input(event: InputEvent) -> void:
-	super(event)
-	
-	if not can_interact():
-		return
+func can_interact() -> bool:
+	return false
 
 
 func is_flippable() -> bool:

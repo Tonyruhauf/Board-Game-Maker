@@ -155,7 +155,7 @@ func create_game_info_script():
 	var game_info: Resource = GAME_INFO_CLASS.new()
 	game_info.name = game_name
 	game_info.description = game_desc
-	game_info.board_scene = load(BOARD_SCENE_PATH)
+	game_info.board_scene_path = BOARD_SCENE_PATH
 	game_info.board_class = load(BOARD_SCRIPT_PATH % game_name.to_pascal_case())
 	game_info.game_class = load(GAME_SCRIPT_PATH % game_name.to_pascal_case())
 	game_info.game_state_class = load(GAME_STATE_PATH % game_name.to_pascal_case())

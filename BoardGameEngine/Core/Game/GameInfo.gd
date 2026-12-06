@@ -2,11 +2,13 @@
 class_name GameInfo extends Resource	
 
 
-@export var board_scene: PackedScene
+@export_group("References")
+@export var board_scene_path: String
 @export var board_class: GDScript
 @export var game_class: GDScript
 @export var game_state_class: GDScript
 
+@export_group("Infos")
 @export_multiline() var name: String
 @export_multiline() var description: String
 @export var thumbnail: Texture2D
@@ -32,7 +34,7 @@ const SETUPS_FOLDER_PATH: String = "res://Game/board_setups"
 
 func to_dict() -> Dictionary:
 	return {
-		"board_scene": board_scene.resource_path if board_scene != null else "",
+		"board_scene_path": board_scene_path if not board_scene_path.is_empty() else "",
 		"game_state_class": game_state_class.resource_path if game_state_class != null else "",
 		"name": name,
 		"description": description,

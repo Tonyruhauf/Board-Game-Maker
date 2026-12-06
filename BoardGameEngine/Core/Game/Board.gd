@@ -2,6 +2,7 @@
 class_name Board extends Node2D
 
 
+@export var game_info: GameInfo
 ## Fixed world-space area the camera is allowed to see.
 @export var bounds := Rect2(-1000, -1000, 2000, 2000):
 	set(value):
@@ -15,6 +16,7 @@ class_name Board extends Node2D
 var game: BoardGame
 var common_ui: CommonUI
 var interface: CanvasLayer
+var selection_box: SelectionBox
 var hand: Hand
 var camera: BoardCamera
 var turn_indicator: Control
@@ -25,6 +27,12 @@ const TURN_INDICATOR_SCENE: PackedScene = preload("res://BoardGameEngine/UI/Comp
 
 func _ready() -> void:
 	if Engine.is_editor_hint(): return
+	
+	selection_box = SelectionBox.new()
+	selection_box.size = bounds.size
+	selection_box.position = bounds.position
+	add_child(selection_box)
+	move_child(selection_box, 0)
 	
 	interface = CanvasLayer.new()
 	add_child(interface)

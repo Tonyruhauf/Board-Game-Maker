@@ -109,6 +109,10 @@ func _can_stack_with(other: StackableBoardObject) -> bool:
 	return super(other)
 
 
+func is_flippable() -> bool:
+	return true
+
+
 func request_flip() -> void:
 	var action: GameAction = FlipStackAction.new(
 		GameService.local_player.ID,
@@ -127,10 +131,6 @@ func _flip() -> void:
 		obj._flip()
 	
 	objects.reverse()
-
-
-func is_flippable() -> bool:
-	return true
 
 
 func update_display() -> void:
@@ -188,7 +188,6 @@ func _layout() -> void:
 	_has_layout = true
 	
 	size = bounds.size
-	pivot_offset = size / 2.0
 	queue_redraw()
 
 
@@ -226,7 +225,7 @@ func _gui_input(event: InputEvent) -> void:
 		
 		if event.pressed:
 			if event.double_click:
-				set_selected(true)
+				select_object(!event.shift_pressed)
 			
 			if selected:
 				if event.is_command_or_control_pressed():
@@ -318,6 +317,8 @@ func add_object(object: StackableBoardObject, index: int = -1) -> void:
 	object.stack_id = id
 	object.set_locked(true)
 	
+	object.item_rect_changed.connect(_layout)
+	
 	update_display()
 
 
@@ -351,6 +352,8 @@ func _pickup_objects(amount: int) -> void:
 	
 	_after_removal()
 	
+	GameService.selection.set_selection(released_objects)
+	
 	for obj in released_objects:
 		obj._start_drag()
 
@@ -363,6 +366,8 @@ func _release_object(object: StackableBoardObject) -> void:
 	object.rotation = objects_rotation
 	object.reparent(GameService.get_board())
 	object.set_locked(false)
+	
+	object.item_rect_changed.disconnect(_layout)
 
 
 # A stack with fewer than two objects is not a stack.

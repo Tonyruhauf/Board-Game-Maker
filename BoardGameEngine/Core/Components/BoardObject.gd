@@ -15,6 +15,11 @@ var selected: bool = false
 var hovered: bool = false
 var dragging: bool = false
 var drag_offset: Vector2 = Vector2.ZERO
+var is_pressed: bool = false
+var _group_offset: Vector2
+var following: bool = false
+var followers: Array[BoardObject]
+var _saved_mouse_filter: Control.MouseFilter = Control.MOUSE_FILTER_PASS
 var original_pos: Vector2
 var rotating: bool = false
 var _rotate_start_mouse_angle: float = 0.0
@@ -86,9 +91,10 @@ func restore_setup(obj_setup: ObjectSetup) -> void:
 
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint(): return
-	
 	if dragging:
 		global_position = get_global_mouse_position() + drag_offset
+		for other in followers:
+			other.global_position = global_position + other._group_offset
 	elif rotating:
 		_update_rotation_from_mouse()
 
@@ -98,12 +104,11 @@ func _gui_input(event: InputEvent) -> void:
 		return
 	
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		if event.pressed:
-			set_selected(true)
-			if event.is_command_or_control_pressed():
-				_start_rotate()
-			else:
-				request_drag()
+		is_pressed = event.is_pressed()
+		
+		if event.is_pressed():
+			accept_event()
+			select_object(!event.shift_pressed)
 
 
 func _input(event: InputEvent) -> void:
@@ -112,15 +117,17 @@ func _input(event: InputEvent) -> void:
 			set_hovered(false)
 		else:
 			set_hovered(_is_mouse_over())
+		
+		if is_pressed:
+			if event.is_command_or_control_pressed():
+				_start_rotate()
+			else:
+				request_drag()
 	
 	if not can_interact():
 		return
 	
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		if selected and event.pressed:
-			if not _is_mouse_over():
-				set_selected(false)
-		
 		if not event.pressed:
 			if dragging:
 				_on_drag_ended()
@@ -166,20 +173,43 @@ func set_hovered(value: bool) -> void:
 
 
 func set_selected(value: bool) -> void:
+	if selected == value: return
 	selected = value
 	queue_redraw()
 
 
+func select_object(clear_previous_selection: bool) -> void:
+	if selected: return
+	
+	if clear_previous_selection:
+		GameService.selection.select_only(self)
+	else:
+		GameService.selection.toggle(self)
+
+
+func _set_mouse_ignore(value: bool) -> void:
+	if value:
+		_saved_mouse_filter = mouse_filter
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+	else:
+		mouse_filter = _saved_mouse_filter
+
+
 func set_dragging(value: bool) -> void:
+	if dragging == value:
+		return
 	dragging = value
 	
-	if dragging:
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		GameService.set_held_object(self)
-	else:
-		mouse_filter = Control.MOUSE_FILTER_PASS
-		GameService.set_held_object(null)
-	
+	_set_mouse_ignore(dragging)
+	GameService.set_held_object(self if dragging else null)
+	queue_redraw()
+
+
+func set_following(value: bool) -> void:
+	if following == value:
+		return
+	following = value
+	_set_mouse_ignore(following)
 	queue_redraw()
 
 
@@ -195,14 +225,15 @@ func request_drag() -> void:
 	if locked: return
 	if dragging: return
 	
-	var action: GameAction = MoveObjectAction.new(
-		GameService.local_player.ID,
-		id,
-		true
-	)
-	
-	if not game.validate_action(action):
-		return
+	for object in GameService.selection.get_selected_objects():
+		var action: GameAction = MoveObjectAction.new(
+			GameService.local_player.ID,
+			object.id,
+			true
+		)
+		
+		if not game.validate_action(action):
+			return
 	
 	_start_drag()
 
@@ -210,15 +241,47 @@ func request_drag() -> void:
 func _start_drag() -> void:
 	original_pos = global_position
 	drag_offset = global_position - get_global_mouse_position()
-	get_parent().move_child(self, -1)  # Draw above everything else
-	
+	get_parent().move_child(self, -1)
 	set_dragging(true)
 	set_hovered(false)
+	
+	for other in GameService.selection.get_selected_objects():
+		if other == self: continue
+		other.original_pos = other.global_position
+		other._group_offset = other.global_position - global_position
+		other.get_parent().move_child(other, -1)
+		other.set_following(true)
+		followers.append(other)
 
 
 func _on_drag_ended() -> void:
+	_release_followers()
 	set_dragging(false)
+	
 	released.emit(self)
+	
+	for f in followers:
+		f.released.emit(f)
+	followers.clear()
+
+
+func cancel_drag() -> void:
+	if not dragging:
+		return
+	
+	_release_followers()
+	set_dragging(false)
+	return_to_origin()
+	
+	for f in followers:
+		f.return_to_origin()
+	followers.clear()
+
+
+func _release_followers() -> Array:
+	for f in followers:
+		f.set_following(false)
+	return followers
 
 
 func request_flip() -> void:
@@ -231,6 +294,10 @@ func _flip() -> void:
 
 func is_flippable() -> bool:
 	return false
+
+
+func place_centered_at(global_center: Vector2) -> void:
+	global_position = global_center - _get_center()
 
 
 func _get_center() -> Vector2:
@@ -316,6 +383,10 @@ func return_to_origin():
 
 
 func set_locked(value: bool) -> void:
+	if value:
+		set_hovered(false)
+		set_selected(false)
+		GameService.selection.remove(self)
 	locked = value
 
 
@@ -335,11 +406,23 @@ func copy() -> BoardObject:
 
 func _update_border() -> void:
 	if _selection_border:
-		_selection_border.visible = (selected and not dragging)
+		_selection_border.visible = (selected and not (dragging or following))
 		_selection_border.queue_redraw()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		cancel_drag()
 
 
 func _draw() -> void:
 	if Engine.is_editor_hint(): return
 	
 	_update_border()
+
+
+func _exit_tree() -> void:
+	if Engine.is_editor_hint(): return
+	cancel_drag()
+	set_hovered(false)
+	GameService.selection.remove(self)

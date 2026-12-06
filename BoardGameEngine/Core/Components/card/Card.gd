@@ -46,6 +46,7 @@ func restore_setup(obj_setup: ObjectSetup) -> void:
 	super(obj_setup)
 	
 	card_def = obj_setup.restore("card_definition")
+	setup(card_def)
 
 
 func _update_size() -> void:

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c5u04ynk6v68i"]
 
 [ext_resource type="Script" uid="uid://b5ltfubm3jah6" path="res://Game/FishingGameBoard.gd" id="1_eisvb"]
-[ext_resource type="Script" uid="uid://b287j3hmroy1h" path="res://BoardGameEngine/Core/Components/card/Card.gd" id="2_fji08"]
+[ext_resource type="Resource" uid="uid://bfruwhlyrxi7x" path="res://Game/GameInfo.tres" id="2_f38gw"]
 [ext_resource type="Script" uid="uid://cqw2j4gi4rn04" path="res://BoardGameEngine/Core/Components/die/Die.gd" id="7_3ku0t"]
 [ext_resource type="Script" uid="uid://of3ejt08v63b" path="res://BoardGameEngine/Core/Components/ShapeObject.gd" id="7_f38gw"]
 [ext_resource type="Script" uid="uid://bhee665m2swva" path="res://BoardGameEngine/Core/Components/spawners/StackSpawner.gd" id="8_3ku0t"]
@@ -15,189 +15,7 @@ bg_color = Color(0.3372549, 0.59607846, 0.9607843, 1)
 
 [node name="Board" type="Node2D" unique_id=1401451773]
 script = ExtResource("1_eisvb")
-
-[node name="Card" type="TextureRect" parent="." unique_id=1708240641]
-offset_left = -170.0
-offset_right = -170.0
-script = ExtResource("2_fji08")
-metadata/_custom_type_script = "uid://b287j3hmroy1h"
-
-[node name="Card2" type="TextureRect" parent="." unique_id=688732273]
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("2_fji08")
-metadata/_custom_type_script = "uid://b287j3hmroy1h"
-
-[node name="Card3" type="TextureRect" parent="." unique_id=1043578311]
-offset_left = 152.0
-offset_right = 192.0
-offset_bottom = 40.0
-script = ExtResource("2_fji08")
-metadata/_custom_type_script = "uid://b287j3hmroy1h"
-
-[node name="Die" type="TextureRect" parent="." unique_id=1112064534]
-custom_minimum_size = Vector2(160, 160)
-offset_left = -224.0
-offset_top = 302.0
-offset_right = -64.0
-offset_bottom = 462.0
-script = ExtResource("7_3ku0t")
-die_def = ExtResource("8_3owx7")
-metadata/_custom_type_script = "uid://cqw2j4gi4rn04"
-
-[node name="Die2" type="TextureRect" parent="." unique_id=1436090818]
-custom_minimum_size = Vector2(160, 160)
-offset_left = -78.0
-offset_top = 304.0
-offset_right = 82.0
-offset_bottom = 464.0
-script = ExtResource("7_3ku0t")
-die_def = ExtResource("8_3owx7")
-metadata/_custom_type_script = "uid://cqw2j4gi4rn04"
-
-[node name="Die3" type="TextureRect" parent="." unique_id=1239184996]
-custom_minimum_size = Vector2(160, 160)
-offset_left = 67.0
-offset_top = 295.0
-offset_right = 227.0
-offset_bottom = 455.0
-script = ExtResource("7_3ku0t")
-die_def = ExtResource("8_3owx7")
-metadata/_custom_type_script = "uid://cqw2j4gi4rn04"
-
-[node name="Die4" type="TextureRect" parent="." unique_id=2115457353]
-custom_minimum_size = Vector2(160, 160)
-offset_left = 212.0
-offset_top = 304.0
-offset_right = 372.0
-offset_bottom = 464.0
-script = ExtResource("7_3ku0t")
-die_def = ExtResource("8_3owx7")
-metadata/_custom_type_script = "uid://cqw2j4gi4rn04"
-
-[node name="Defausse" type="TextureRect" parent="." unique_id=1852074926]
-name = &"Defausse"
-scene_file_path = ""
-owner = Object(Node2D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","visible":true,"modulate":Color(1, 1, 1, 1),"self_modulate":Color(1, 1, 1, 1),"show_behind_parent":false,"top_level":false,"clip_children":0,"oversampling_with_scale":0,"light_mask":1,"visibility_layer":1,"z_index":0,"z_as_relative":true,"y_sort_enabled":false,"texture_filter":0,"texture_repeat":0,"material":null,"use_parent_material":false,"position":Vector2(0, 0),"rotation":0.0,"scale":Vector2(1, 1),"skew":0.0,"script":ExtResource("1_eisvb"),"bounds":Rect2(-1000, -1000, 2000, 2000),"show_bounds_in_editor":true,"game":null,"common_ui":null,"interface":null,"hand":null,"camera":null,"turn_indicator":null)
-
-multiplayer = Object(SceneMultiplayer,"root_path":NodePath("/root"),"auth_callback":Callable(),"auth_timeout":3.0,"allow_object_decoding":false,"refuse_new_connections":false,"server_relay":true,"max_sync_packet_size":1350,"max_delta_packet_size":65535,"script":null)
-
-Process = null
-"Thread Group" = null
-process_thread_group_order = 0
-process_thread_messages = 0
-"Physics Interpolation" = null
-"Auto Translate" = null
-auto_translate_mode = 1
-"Editor Description" = null
-Visibility = null
-Ordering = null
-Texture = null
-Material = null
-Layout = null
-"Anchor Points" = null
-"Anchor Offsets" = null
-offset_left = -815.0
-offset_top = 259.0
-offset_right = -387.0
-offset_bottom = 687.0
-"Grow Direction" = null
-Transform = null
-size = Vector2(428, 428)
-position = Vector2(-815, 259)
-global_position = Vector2(-815, 259)
-rotation_degrees = 0.0
-"Container Sizing" = null
-"Offset Transform" = null
-Localization = null
-auto_translate = true
-Tooltip = null
-Focus = null
-Mouse = null
-Input = null
-Accessibility = null
-Theme = null
-script = ExtResource("7_f38gw")
-use_stylebox = true
-stylebox = SubResource("StyleBoxFlat_prkuv")
-game = null
-renderer_3D = null
-_selection_border = null
-id = 0
-locked = false
-selected = false
-hovered = false
-dragging = false
-drag_offset = Vector2(0, 0)
-original_pos = Vector2(0, 0)
-rotating = false
-_rotate_start_mouse_angle = 0.0
-_rotate_start_rotation = 0.0
-_rotation_tween = null
-_rotation_target = 0.0
-metadata/_custom_type_script = "uid://of3ejt08v63b"
-
-[node name="Catches" type="TextureRect" parent="." unique_id=566920611]
-name = &"Catches"
-scene_file_path = ""
-owner = Object(Node2D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","visible":true,"modulate":Color(1, 1, 1, 1),"self_modulate":Color(1, 1, 1, 1),"show_behind_parent":false,"top_level":false,"clip_children":0,"oversampling_with_scale":0,"light_mask":1,"visibility_layer":1,"z_index":0,"z_as_relative":true,"y_sort_enabled":false,"texture_filter":0,"texture_repeat":0,"material":null,"use_parent_material":false,"position":Vector2(0, 0),"rotation":0.0,"scale":Vector2(1, 1),"skew":0.0,"script":ExtResource("1_eisvb"),"bounds":Rect2(-1000, -1000, 2000, 2000),"show_bounds_in_editor":true,"game":null,"common_ui":null,"interface":null,"hand":null,"camera":null,"turn_indicator":null)
-
-multiplayer = Object(SceneMultiplayer,"root_path":NodePath("/root"),"auth_callback":Callable(),"auth_timeout":3.0,"allow_object_decoding":false,"refuse_new_connections":false,"server_relay":true,"max_sync_packet_size":1350,"max_delta_packet_size":65535,"script":null)
-
-Process = null
-"Thread Group" = null
-process_thread_group_order = 0
-process_thread_messages = 0
-"Physics Interpolation" = null
-"Auto Translate" = null
-auto_translate_mode = 1
-"Editor Description" = null
-Visibility = null
-Ordering = null
-Texture = null
-Material = null
-Layout = null
-"Anchor Points" = null
-"Anchor Offsets" = null
-offset_left = 651.0
-offset_top = 259.0
-offset_right = 962.0
-offset_bottom = 687.0
-"Grow Direction" = null
-Transform = null
-size = Vector2(311, 428)
-position = Vector2(651, 259)
-global_position = Vector2(651, 259)
-rotation_degrees = 0.0
-"Container Sizing" = null
-"Offset Transform" = null
-Localization = null
-auto_translate = true
-Tooltip = null
-Focus = null
-Mouse = null
-Input = null
-Accessibility = null
-Theme = null
-script = ExtResource("7_f38gw")
-use_stylebox = true
-stylebox = SubResource("StyleBoxFlat_sbf3a")
-game = null
-renderer_3D = null
-_selection_border = null
-id = 0
-locked = false
-selected = false
-hovered = false
-dragging = false
-drag_offset = Vector2(0, 0)
-original_pos = Vector2(0, 0)
-rotating = false
-_rotate_start_mouse_angle = 0.0
-_rotate_start_rotation = 0.0
-_rotation_tween = null
-_rotation_target = 0.0
-metadata/_custom_type_script = "uid://of3ejt08v63b"
+game_info = ExtResource("2_f38gw")
 
 [node name="StackSpawner" type="TextureRect" parent="." unique_id=1816111322]
 offset_left = -815.0
@@ -208,3 +26,65 @@ script = ExtResource("8_3ku0t")
 deck = ExtResource("9_3owx7")
 cards_count = 6
 metadata/_custom_type_script = "uid://bhee665m2swva"
+
+[node name="ActionDie1" type="TextureRect" parent="." unique_id=1112064534]
+custom_minimum_size = Vector2(160, 160)
+offset_left = -224.0
+offset_top = 302.0
+offset_right = -64.0
+offset_bottom = 462.0
+script = ExtResource("7_3ku0t")
+die_def = ExtResource("8_3owx7")
+metadata/_custom_type_script = "uid://cqw2j4gi4rn04"
+
+[node name="ActionDie2" type="TextureRect" parent="." unique_id=1436090818]
+custom_minimum_size = Vector2(160, 160)
+offset_left = -78.0
+offset_top = 304.0
+offset_right = 82.0
+offset_bottom = 464.0
+script = ExtResource("7_3ku0t")
+die_def = ExtResource("8_3owx7")
+metadata/_custom_type_script = "uid://cqw2j4gi4rn04"
+
+[node name="ActionDie3" type="TextureRect" parent="." unique_id=1239184996]
+custom_minimum_size = Vector2(160, 160)
+offset_left = 67.0
+offset_top = 295.0
+offset_right = 227.0
+offset_bottom = 455.0
+script = ExtResource("7_3ku0t")
+die_def = ExtResource("8_3owx7")
+metadata/_custom_type_script = "uid://cqw2j4gi4rn04"
+
+[node name="ActionDie4" type="TextureRect" parent="." unique_id=2115457353]
+custom_minimum_size = Vector2(160, 160)
+offset_left = 212.0
+offset_top = 304.0
+offset_right = 372.0
+offset_bottom = 464.0
+script = ExtResource("7_3ku0t")
+die_def = ExtResource("8_3owx7")
+metadata/_custom_type_script = "uid://cqw2j4gi4rn04"
+
+[node name="Defausse" type="TextureRect" parent="." unique_id=1852074926]
+auto_translate_mode = 1
+offset_left = -815.0
+offset_top = 259.0
+offset_right = -387.0
+offset_bottom = 687.0
+script = ExtResource("7_f38gw")
+use_stylebox = true
+stylebox = SubResource("StyleBoxFlat_prkuv")
+metadata/_custom_type_script = "uid://of3ejt08v63b"
+
+[node name="Catches" type="TextureRect" parent="." unique_id=566920611]
+auto_translate_mode = 1
+offset_left = 651.0
+offset_top = 259.0
+offset_right = 962.0
+offset_bottom = 687.0
+script = ExtResource("7_f38gw")
+use_stylebox = true
+stylebox = SubResource("StyleBoxFlat_sbf3a")
+metadata/_custom_type_script = "uid://of3ejt08v63b"

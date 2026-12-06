@@ -26,7 +26,7 @@ static func launch(
 		board = game_info.board_class.new()
 		board.load_setup(default_board_setup)
 	else:
-		board = game_info.board_scene.instantiate()
+		board = load(game_info.board_scene_path).instantiate()
 	
 	var common_ui: CanvasLayer = COMMON_UI_SCENE.instantiate()
 	board.common_ui = common_ui

@@ -4,6 +4,7 @@ extends Node # GameService.gd
 
 var game: BoardGame
 var board: Board
+var selection: SelectionManager
 
 var occupied_ids: Dictionary[int, Object]
 
@@ -17,6 +18,8 @@ var is_in_setup_mode: bool = false
 
 
 func _ready() -> void:
+	selection = SelectionManager.new()
+	
 	if OS.has_environment("SETUP_EDITOR_MODE"):
 		is_in_setup_mode = true
 
