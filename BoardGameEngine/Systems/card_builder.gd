@@ -6,7 +6,7 @@ extends Control
 
 var regex = RegEx.create_from_string(r"\s*\(\d+\)$")
 
-const DEFAULT_BUILDER_PATH: String = CardData.CARD_BUILDER_DEFAULT_PATH
+const DEFAULT_BUILDER_PATH: String = CardDefinition.CARD_BUILDER_DEFAULT_PATH
 const DEFAULT_FRONT_STYLEBOX_PATH: String = "res://BoardGameEngine/Resources/card_front_default_stylebox.tres"
 const DEFAULT_BACK_STYLEBOX_PATH: String = "res://BoardGameEngine/Resources/card_back_default_stylebox.tres"
 
@@ -25,7 +25,7 @@ func _ready() -> void:
 		back.add_theme_stylebox_override("panel", load(DEFAULT_BACK_STYLEBOX_PATH).duplicate())
 
 
-func apply(data: CardData) -> void:
+func apply(data: CardDefinition) -> void:
 	for field in find_children("Field_*", "", true, false):
 		var property_name: String = field.name.trim_prefix("Field_")
 		property_name = regex.sub(property_name, "")

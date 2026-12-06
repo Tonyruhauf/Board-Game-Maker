@@ -1,5 +1,5 @@
 @tool
-class_name DieData extends Resource
+class_name DieDefinition extends ObjectDefinition
 
 @export var die_name: String
 @export_enum("D4:4", "D6:6", "D8:8", "D10:10", "D12:12", "D20:20") var die_type: int = 6:
@@ -23,6 +23,10 @@ class_name DieData extends Resource
 	set(value):
 		pip_color = value
 		emit_changed()
+
+
+func _init() -> void:
+	object_class = Die
 
 
 func _on_side_changed():

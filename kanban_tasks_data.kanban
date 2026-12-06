@@ -87,6 +87,7 @@
 			"tasks": [
 				"f2616c12-0e06-4d8e-9c15-494bb96260b3",
 				"feebaa5c-c7fb-49d4-87a0-0fd03ec9cf40",
+				"08593efb-eec7-40b8-8774-96a76652deb6",
 				"93ef5ef5-e7ca-442e-9116-6f1fd3572f1f"
 			]
 		},
@@ -94,6 +95,7 @@
 			"uuid": "d5c8ccba-8494-498a-9fdf-2eef6f6c4c3f",
 			"title": "✅ Completed",
 			"tasks": [
+				"acb41c82-b1fd-49a6-9890-b1cdac01b2fe",
 				"f7bbd2b0-b30a-44af-b4e6-5deade13d597",
 				"c6bcb6af-c91f-47d6-ba94-e6c55a6dae7b",
 				"ab12442c-a3bb-43cf-9a7a-79242e7d1aa2",
@@ -1213,6 +1215,20 @@
 			"uuid": "c6bcb6af-c91f-47d6-ba94-e6c55a6dae7b",
 			"title": "Implemented a ShapeObject class",
 			"description": "Useful to add shapes to a Board.",
+			"category": "4d096707-4085-4dda-930c-197d016c00c7",
+			"steps": []
+		},
+		{
+			"uuid": "acb41c82-b1fd-49a6-9890-b1cdac01b2fe",
+			"title": "Implemented ObjectsDefinition",
+			"description": "",
+			"category": "4d096707-4085-4dda-930c-197d016c00c7",
+			"steps": []
+		},
+		{
+			"uuid": "08593efb-eec7-40b8-8774-96a76652deb6",
+			"title": "Finish implementing ObjectsDefinition",
+			"description": "Objects like StackableBoardObject could have a StackableObjectDefinition.",
 			"category": "4d096707-4085-4dda-930c-197d016c00c7",
 			"steps": []
 		}

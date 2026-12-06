@@ -3,6 +3,8 @@ class_name BoardObject extends TextureRect
 
 @onready var game: BoardGame = GameService.get_board_game() if not Engine.is_editor_hint() else null
 
+@export var object_def: ObjectDefinition
+
 var renderer_3D: Object3DRenderer = Object3DRenderer.new() if not Engine.is_editor_hint() else null
 var _selection_border: SelectionBorder
 
@@ -27,6 +29,10 @@ signal released(object: BoardObject)
 
 func _init() -> void:
 	pass
+
+
+func initialize_from_definition(definition) -> void:
+	object_def = definition
 
 
 func _ready() -> void:

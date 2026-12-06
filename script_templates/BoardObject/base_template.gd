@@ -5,6 +5,14 @@
 class_name _CLASS_ extends BoardObject
 
 
+#@export var custom_object_def: _CLASS_Definition
+
+
+func initialize_from_definition(definition) -> void:
+	super(definition)
+	#custom_object_def = definition
+
+
 func _ready() -> void:
 	super()
 

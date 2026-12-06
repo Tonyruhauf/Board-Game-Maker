@@ -63,7 +63,7 @@ func load_setup(setup: BoardSetup) -> void:
 			add_child(obj)
 
 
-func preload_cards(cards: Array[CardData]) -> void:
+func preload_cards(cards: Array[CardDefinition]) -> void:
 	for data in cards:
 		await CardRenderer.get_card_textures(data)
 

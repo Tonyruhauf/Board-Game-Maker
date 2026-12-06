@@ -11,7 +11,7 @@ const DISPLAY_TEXTURE: Texture2D = preload("res://BoardGameEngine/Shared Assets/
 func _spawn() -> void:
 	if not deck or deck.cards.is_empty(): return
 	
-	var choosen_cards: Array[CardData]
+	var choosen_cards: Array[CardDefinition]
 	for i in (cards_count if cards_count > -1 else deck.cards.size()):
 		if randomized:
 			choosen_cards.append(deck.cards.pick_random())

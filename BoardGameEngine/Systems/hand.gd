@@ -111,17 +111,17 @@ func get_fake_object(object: BoardObject) -> BoardObject:
 
 func _try_flipping_card(card: Card) -> void:
 	match card.card_data.hand_flip_preference:
-		CardData.HandFlipPreference.NEVER_FLIP:
+		CardDefinition.HandFlipPreference.NEVER_FLIP:
 			return
 		
-		CardData.HandFlipPreference.ALWAYS_FLIP:
+		CardDefinition.HandFlipPreference.ALWAYS_FLIP:
 			card._flip()
 		
-		CardData.HandFlipPreference.FLIP_TO_FRONT:
+		CardDefinition.HandFlipPreference.FLIP_TO_FRONT:
 			if not card.is_front_up:
 				card._flip()
 		
-		CardData.HandFlipPreference.FLIP_TO_BACK:
+		CardDefinition.HandFlipPreference.FLIP_TO_BACK:
 			if card.is_front_up:
 				card._flip()
 

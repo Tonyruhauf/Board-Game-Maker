@@ -1,5 +1,5 @@
 @tool
-class_name FishCardData extends CardData
+class_name FishCardDefinition extends CardDefinition
 
 @export var name: String
 @export var points: int

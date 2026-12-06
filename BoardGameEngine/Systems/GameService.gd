@@ -54,11 +54,9 @@ func register_object(object: Object) -> void:
 		occupied_ids[object.id] = object
 
 
-func create_object(obj_setup: ObjectSetup) -> BoardObject:
-	var obj: BoardObject = obj_setup.object_class.new()
-	obj.id = obj_setup.object_id
-	obj.restore_setup(obj_setup)
-	register_object(obj)
+func create_object(definition: ObjectDefinition) -> BoardObject:
+	var obj: BoardObject = definition.object_class.new()
+	obj.initialize_from_definition(definition)
 	return obj
 
 

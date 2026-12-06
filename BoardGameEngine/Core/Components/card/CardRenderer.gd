@@ -16,12 +16,12 @@ class _Job extends RefCounted:
 
 
 ## Main entry point. Returns {front: Texture2D, back: Texture2D, upscale: float}.
-static func get_card_textures(data: CardData, upscale: float = -1.0) -> Dictionary:
+static func get_card_textures(card_def: CardDefinition, upscale: float = -1.0) -> Dictionary:
 	if upscale < 0.0:
 		upscale = default_upscale
 	upscale = maxf(upscale, 1.0)
 
-	var key := _make_key(data, upscale)
+	var key := _make_key(card_def, upscale)
 
 	# 1. Already rendered
 	if _cache.has(key):
@@ -36,7 +36,7 @@ static func get_card_textures(data: CardData, upscale: float = -1.0) -> Dictiona
 	var job := _Job.new()
 	_pending[key] = job
 
-	var result := await _render(data, upscale)
+	var result := await _render(card_def, upscale)
 
 	_cache[key] = result
 	_pending.erase(key)
@@ -49,18 +49,18 @@ static func clear_cache() -> void:
 	_cache.clear()
 
 
-static func _make_key(data: CardData, upscale: float) -> String:
-	var id := data.resource_path
+static func _make_key(card_def: CardDefinition, upscale: float) -> String:
+	var id := card_def.resource_path
 	if id == "":
-		id = str(data.get_instance_id())  # resources created in code
+		id = str(card_def.get_instance_id())  # resources created in code
 	return "%s|%s" % [id, upscale]
 
 
-static func _render(data: CardData, upscale: float) -> Dictionary:
+static func _render(card_def: CardDefinition, upscale: float) -> Dictionary:
 	var tree := Engine.get_main_loop() as SceneTree
 
-	var builder: Control = load(data.get_builder_path()).instantiate()
-	builder.apply(data)
+	var builder: Control = load(card_def.get_builder_path()).instantiate()
+	builder.apply(card_def)
 
 	var vp := SubViewport.new()
 	vp.transparent_bg = true

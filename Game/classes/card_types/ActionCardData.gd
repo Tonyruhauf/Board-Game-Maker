@@ -1,4 +1,4 @@
 @tool
-class_name ActionCardData extends CardData
+class_name ActionCardDefinition extends CardDefinition
 
 @export var icon: Texture2D

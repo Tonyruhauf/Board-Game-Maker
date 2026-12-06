@@ -1,11 +1,15 @@
 class_name Card extends StackableBoardObject
 
 
-@export var card_data: CardData
+@export var card_def: CardDefinition
 @export var is_front_up: bool = true
 
 var front_texture: Texture2D
 var back_texture: Texture2D
+
+
+func initialize_from_definition(definition) -> void:
+	card_def = definition
 
 
 func _ready() -> void:
@@ -14,14 +18,14 @@ func _ready() -> void:
 	texture = null
 	renderer_3D.object_thickness = 0.2
 	
-	if card_data:
-		setup(card_data)
+	if card_def:
+		setup(card_def)
 
 
-func setup(_card_data: CardData, upscale: float = 1.0) -> void:
-	card_data = _card_data
+func setup(def: CardDefinition, upscale: float = 1.0) -> void:
+	card_def = def
 	
-	var tex := await CardRenderer.get_card_textures(card_data, upscale)
+	var tex := await CardRenderer.get_card_textures(def, upscale)
 	front_texture = tex.front
 	back_texture = tex.back
 	
@@ -33,7 +37,7 @@ func setup(_card_data: CardData, upscale: float = 1.0) -> void:
 func get_object_setup() -> ObjectSetup:
 	var obj_setup: ObjectSetup = super()
 	obj_setup.register_setup({
-		"card_data": card_data
+		"card_definition": card_def
 	})
 	return obj_setup
 
@@ -41,7 +45,7 @@ func get_object_setup() -> ObjectSetup:
 func restore_setup(obj_setup: ObjectSetup) -> void:
 	super(obj_setup)
 	
-	card_data = obj_setup.restore("card_data")
+	card_def = obj_setup.restore("card_definition")
 
 
 func _update_size() -> void:
@@ -50,12 +54,12 @@ func _update_size() -> void:
 		var tex_size = ref_texture.get_size()
 		if tex_size.x > 0 and tex_size.y > 0:
 			# Scale uniformly to fit within max_size while maintaining aspect ratio
-			var scale_factor = min(card_data.size.x / tex_size.x, card_data.size.y / tex_size.y)
+			var scale_factor = min(card_def.size.x / tex_size.x, card_def.size.y / tex_size.y)
 			size = tex_size * scale_factor
 		else:
-			size = card_data.size
+			size = card_def.size
 	else:
-		size = card_data.size
+		size = card_def.size
 
 
 func _update_texture() -> void:
@@ -66,14 +70,14 @@ func request_flip() -> void:
 	var action: GameAction = FlipCardAction.new(
 		GameService.local_player.ID,
 		id,
-		CardData.Side.BACK if is_front_up else CardData.Side.FRONT
+		CardDefinition.Side.BACK if is_front_up else CardDefinition.Side.FRONT
 	)
 	game.request_action(action)
 
 
-func _flip(specific_side: bool = false, side: CardData.Side = CardData.Side.FRONT) -> void:
+func _flip(specific_side: bool = false, side: CardDefinition.Side = CardDefinition.Side.FRONT) -> void:
 	if specific_side:
-		is_front_up = (side == CardData.Side.FRONT)
+		is_front_up = (side == CardDefinition.Side.FRONT)
 	else:
 		is_front_up = !is_front_up
 	_update_texture()

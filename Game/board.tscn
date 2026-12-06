@@ -2,8 +2,6 @@
 
 [ext_resource type="Script" uid="uid://b5ltfubm3jah6" path="res://Game/FishingGameBoard.gd" id="1_eisvb"]
 [ext_resource type="Script" uid="uid://b287j3hmroy1h" path="res://BoardGameEngine/Core/Components/card/Card.gd" id="2_fji08"]
-[ext_resource type="Resource" uid="uid://bpuby1kfn3j6b" path="res://Game/resources/cards/fish_cards/salmon_card.tres" id="3_nt2nu"]
-[ext_resource type="Resource" uid="uid://2ih6wjt4puhj" path="res://Game/resources/cards/fish_cards/pike_card.tres" id="3_xtqq7"]
 [ext_resource type="Script" uid="uid://cqw2j4gi4rn04" path="res://BoardGameEngine/Core/Components/die/Die.gd" id="7_3ku0t"]
 [ext_resource type="Script" uid="uid://of3ejt08v63b" path="res://BoardGameEngine/Core/Components/ShapeObject.gd" id="7_f38gw"]
 [ext_resource type="Script" uid="uid://bhee665m2swva" path="res://BoardGameEngine/Core/Components/spawners/StackSpawner.gd" id="8_3ku0t"]
@@ -22,14 +20,12 @@ script = ExtResource("1_eisvb")
 offset_left = -170.0
 offset_right = -170.0
 script = ExtResource("2_fji08")
-card_data = ExtResource("3_nt2nu")
 metadata/_custom_type_script = "uid://b287j3hmroy1h"
 
 [node name="Card2" type="TextureRect" parent="." unique_id=688732273]
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("2_fji08")
-card_data = ExtResource("3_xtqq7")
 metadata/_custom_type_script = "uid://b287j3hmroy1h"
 
 [node name="Card3" type="TextureRect" parent="." unique_id=1043578311]
@@ -37,7 +33,6 @@ offset_left = 152.0
 offset_right = 192.0
 offset_bottom = 40.0
 script = ExtResource("2_fji08")
-card_data = ExtResource("3_nt2nu")
 metadata/_custom_type_script = "uid://b287j3hmroy1h"
 
 [node name="Die" type="TextureRect" parent="." unique_id=1112064534]
@@ -47,7 +42,7 @@ offset_top = 302.0
 offset_right = -64.0
 offset_bottom = 462.0
 script = ExtResource("7_3ku0t")
-die_data = ExtResource("8_3owx7")
+die_def = ExtResource("8_3owx7")
 metadata/_custom_type_script = "uid://cqw2j4gi4rn04"
 
 [node name="Die2" type="TextureRect" parent="." unique_id=1436090818]
@@ -57,7 +52,7 @@ offset_top = 304.0
 offset_right = 82.0
 offset_bottom = 464.0
 script = ExtResource("7_3ku0t")
-die_data = ExtResource("8_3owx7")
+die_def = ExtResource("8_3owx7")
 metadata/_custom_type_script = "uid://cqw2j4gi4rn04"
 
 [node name="Die3" type="TextureRect" parent="." unique_id=1239184996]
@@ -67,7 +62,7 @@ offset_top = 295.0
 offset_right = 227.0
 offset_bottom = 455.0
 script = ExtResource("7_3ku0t")
-die_data = ExtResource("8_3owx7")
+die_def = ExtResource("8_3owx7")
 metadata/_custom_type_script = "uid://cqw2j4gi4rn04"
 
 [node name="Die4" type="TextureRect" parent="." unique_id=2115457353]
@@ -77,7 +72,7 @@ offset_top = 304.0
 offset_right = 372.0
 offset_bottom = 464.0
 script = ExtResource("7_3ku0t")
-die_data = ExtResource("8_3owx7")
+die_def = ExtResource("8_3owx7")
 metadata/_custom_type_script = "uid://cqw2j4gi4rn04"
 
 [node name="Defausse" type="TextureRect" parent="." unique_id=1852074926]

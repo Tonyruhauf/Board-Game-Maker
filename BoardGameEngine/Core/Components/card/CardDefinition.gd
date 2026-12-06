@@ -1,8 +1,7 @@
 @tool
-class_name CardData extends Resource
+class_name CardDefinition extends ObjectDefinition
 
 
-@export var object_class: GDScript
 @export_tool_button("Open Card Builder") var open_card_builder_button = _open_card_builder
 
 @export_group("Dimensions")
@@ -27,6 +26,10 @@ enum HandFlipPreference {
 
 const CARD_BUILDER_DEFAULT_PATH: String = "res://BoardGameEngine/Systems/CardBuilder.tscn"
 const CARD_BUILDER_COPY_PATH: String = "res://Game/card_builders/"
+
+
+func _init() -> void:
+	object_class = Card
 
 
 func _create_card_builder() -> bool:
