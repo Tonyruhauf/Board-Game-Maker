@@ -28,6 +28,7 @@ extends TextureRect
 
 const BODY_SHADER := preload("res://BoardGameEngine/Resources/shaders/object_3d_body.gdshader")
 const BEVEL_SHADER := preload("res://BoardGameEngine/Resources/shaders/object_3d_bevel.gdshader")
+const FLIP_FACE_SHADER := preload("res://BoardGameEngine/Resources/shaders/object_3d_flip_face.gdshader")
 
 @export_group("Shadow")
 ## Turn the shadow off while keeping side + bevel (used for objects inside a stack).
@@ -151,6 +152,10 @@ const BEVEL_SHADER := preload("res://BoardGameEngine/Resources/shaders/object_3d
 	set(v):
 		bevel_shade_color = v
 		_apply()
+@export_group("Flip")
+@export var flip_distance := 4.5
+@export_range(0.0, 1.0, 0.01) var flip_shade := 0.18
+@export var hide_shadow_when_flipping: bool = false
 
 ## The TextureRect whose silhouette is used. Defaults to the parent.
 ## Must be the parent or a sibling of this node.
@@ -182,6 +187,9 @@ var _margin := 0.0
 var _last_pos := Vector2.INF
 var _last_size := Vector2.INF
 var _last_rot := INF
+var _flipping := false
+var _face_material: ShaderMaterial
+var _saved_object_material: Material
 
 
 func _ready() -> void:
@@ -237,6 +245,54 @@ func tween_elevation(to: float, duration := 0.15) -> Tween:
 	tw.tween_property(self, "elevation", to, duration) \
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	return tw
+
+
+# ----------------------------------------------------------------------------
+# Flipping logic
+# ----------------------------------------------------------------------------
+
+## Own-object renderers only (a stack renderer must not drive its source's material).
+func begin_flip() -> void:
+	if not is_instance_valid(_object) or _object != get_parent():
+		return
+	if not _flipping:
+		_saved_object_material = _object.material
+	_flipping = true
+	if _face_material == null:
+		_face_material = ShaderMaterial.new()
+		_face_material.shader = FLIP_FACE_SHADER
+	_object.material = _face_material
+	set_flip_angle(0.0)
+	_apply()
+
+
+func set_flip_angle(angle: float) -> void:
+	if not _flipping:
+		return
+	var thickness_units := object_thickness / maxf(_object.size.y, 1.0)
+	_face_material.set_shader_parameter("object_size", _object.size)
+	_face_material.set_shader_parameter("shade_amount", flip_shade)
+	for mat in [_face_material, material, _bevel.material if is_instance_valid(_bevel) else null]:
+		if mat is ShaderMaterial:
+			mat.set_shader_parameter("flip_angle", angle)
+			mat.set_shader_parameter("flip_distance", flip_distance)
+			mat.set_shader_parameter("flip_thickness", thickness_units)
+
+
+func end_flip() -> void:
+	if not _flipping:
+		return
+	set_flip_angle(0.0)   # back to the normal (non-flip) rendering path
+	_flipping = false
+	_object.material = _saved_object_material
+	_saved_object_material = null
+	_apply()
+
+
+## Size multiplier the shader applies at this angle (so the node can compensate for it).
+func get_flip_shrink(angle: float) -> float:
+	var aspect := _object.size.x / maxf(_object.size.y, 1.0)
+	return 1.0 - (0.5 * aspect) * absf(sin(angle)) / flip_distance
 
 
 # ----------------------------------------------------------------------------
@@ -338,9 +394,13 @@ func _apply() -> void:
 	ext_dir = ext_dir.rotated(w2l)
 
 	var sc := shadow_color
-	if not casts_shadow:
+	var can_cast_shadow: bool = casts_shadow
+	if hide_shadow_when_flipping and _flipping:
+		can_cast_shadow = false
+	
+	if not can_cast_shadow:
 		sc.a = 0.0
-	var contact := contact_shadow if casts_shadow else 0.0
+	var contact := contact_shadow if can_cast_shadow else 0.0
 	contact /= (1.0 + e * 1.5) # the contact shadow vanishes as the object lifts off
 
 	mat.set_shader_parameter("object_size", _object.size)

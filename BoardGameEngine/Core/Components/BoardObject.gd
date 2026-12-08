@@ -5,6 +5,10 @@ class_name BoardObject extends TextureRect
 
 @export var object_def: ObjectDefinition
 
+@export var is_front_up: bool = true
+@export var front_texture: Texture2D
+@export var back_texture: Texture2D
+
 var renderer_3D: Object3DRenderer = Object3DRenderer.new() if not Engine.is_editor_hint() else null
 var _selection_border: SelectionBorder
 
@@ -26,10 +30,16 @@ var _rotate_start_mouse_angle: float = 0.0
 var _rotate_start_rotation: float = 0.0
 var _rotation_tween: Tween
 var _rotation_target: float = 0.0
+var is_flipping: bool = false
+var _flip_tween: Tween
+var _flip_base_scale: Vector2
 
 const ROTATE_STEP: float = PI / 2.0
+const FLIP_DURATION: float = 0.34
+const FLIP_LIFT: float = 0.12      # extra size at the midpoint (% bigger)
 
 signal released(object: BoardObject)
+signal flipping_animation_ended
 
 
 func _init() -> void:
@@ -57,6 +67,7 @@ func _ready() -> void:
 	_selection_border = SelectionBorder.new()
 	add_child(_selection_border)
 	
+	renderer_3D.shadow_color.a = 0.3
 	add_child(renderer_3D)
 
 
@@ -104,11 +115,10 @@ func _gui_input(event: InputEvent) -> void:
 		return
 	
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		is_pressed = event.is_pressed()
-		
-		if event.is_pressed():
+		if event.is_pressed() and not is_pressed:
 			accept_event()
 			select_object(!event.shift_pressed)
+		is_pressed = event.is_pressed()
 
 
 func _input(event: InputEvent) -> void:
@@ -175,6 +185,10 @@ func set_hovered(value: bool) -> void:
 func set_selected(value: bool) -> void:
 	if selected == value: return
 	selected = value
+	
+	if not selected:
+		is_pressed = false
+	
 	queue_redraw()
 
 
@@ -199,7 +213,6 @@ func set_dragging(value: bool) -> void:
 	if dragging == value:
 		return
 	dragging = value
-	
 	_set_mouse_ignore(dragging)
 	GameService.set_held_object(self if dragging else null)
 	queue_redraw()
@@ -285,15 +298,61 @@ func _release_followers() -> Array:
 
 
 func request_flip() -> void:
-	pass
-
-
-func _flip() -> void:
-	pass
+	var action: GameAction = FlipObjectAction.new(
+		GameService.local_player.ID,
+		id,
+	)
+	game.request_action(action)
 
 
 func is_flippable() -> bool:
-	return false
+	return front_texture != null and back_texture != null
+
+
+func _flip() -> void:
+	is_front_up = !is_front_up
+	if Engine.is_editor_hint() or not is_inside_tree():
+		_apply_face()
+		return
+	_play_flip_animation()
+
+
+func _apply_face() -> void:
+	texture = front_texture if is_front_up else back_texture
+
+
+func _play_flip_animation() -> void:
+	if _flip_tween:
+		_flip_tween.kill()
+	if not is_flipping:
+		_flip_base_scale = scale
+	is_flipping = true
+	renderer_3D.begin_flip()
+	_set_flip_angle(0.0)
+	queue_redraw()
+	
+	var half: float = FLIP_DURATION * 0.5
+	_flip_tween = create_tween()
+	_flip_tween.tween_method(_set_flip_angle, 0.0, PI / 2.0, half)\
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	_flip_tween.tween_callback(_apply_face)
+	_flip_tween.tween_method(_set_flip_angle, PI / 2.0, PI, half)\
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_flip_tween.tween_callback(_end_flip)
+
+
+func _set_flip_angle(value: float) -> void:
+	renderer_3D.set_flip_angle(value)
+	var lift: float = 1.0 + FLIP_LIFT * absf(sin(value))
+	scale = _flip_base_scale * (lift / renderer_3D.get_flip_shrink(value))
+
+
+func _end_flip() -> void:
+	scale = _flip_base_scale
+	is_flipping = false
+	renderer_3D.end_flip()
+	flipping_animation_ended.emit()
+	queue_redraw()
 
 
 func place_centered_at(global_center: Vector2) -> void:
@@ -406,7 +465,7 @@ func copy() -> BoardObject:
 
 func _update_border() -> void:
 	if _selection_border:
-		_selection_border.visible = (selected and not (dragging or following))
+		_selection_border.visible = (selected and not (dragging or following or is_flipping))
 		_selection_border.queue_redraw()
 
 
@@ -426,3 +485,6 @@ func _exit_tree() -> void:
 	cancel_drag()
 	set_hovered(false)
 	GameService.selection.remove(self)
+	
+	if _flip_tween:
+		_flip_tween.kill()

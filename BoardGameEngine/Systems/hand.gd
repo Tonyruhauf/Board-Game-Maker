@@ -73,17 +73,19 @@ func add_object(object: BoardObject, index: int = -1) -> void:
 	object.set_selected(false)
 	object.set_locked(true)
 	
-	if object is Card:
-		_try_flipping_card(object)
+	var fake_object: BoardObject = add_fake_object(object)
 	
 	object.gui_input.connect(_on_object_gui_input.bind(object))
 	object.mouse_entered.connect(_on_object_mouse_entered.bind(object))
 	object.mouse_exited.connect(_on_object_mouse_exited.bind(object))
 	
-	add_fake_object(object)
+	if object is Card:
+		_try_flipping_card(fake_object)
+		object.hide()
+		fake_object.flipping_animation_ended.connect(object.show)
 
 
-func add_fake_object(original_object: BoardObject) -> void:
+func add_fake_object(original_object: BoardObject) -> BoardObject:
 	var copy: BoardObject = original_object.copy()
 	
 	visual_container.add_child(copy)
@@ -93,6 +95,8 @@ func add_fake_object(original_object: BoardObject) -> void:
 	copy.set_meta("original_id", original_object.id)
 	copy.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	copy.set_locked(true)
+	
+	return copy
 
 
 func remove_fake_object(object: BoardObject) -> void:
@@ -110,7 +114,7 @@ func get_fake_object(object: BoardObject) -> BoardObject:
 
 
 func _try_flipping_card(card: Card) -> void:
-	match card.card_data.hand_flip_preference:
+	match card.card_def.hand_flip_preference:
 		CardDefinition.HandFlipPreference.NEVER_FLIP:
 			return
 		

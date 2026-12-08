@@ -5,6 +5,8 @@ shader_type canvas_item;
 // The node's rect is the object's rect grown by `margin` on every side, with the
 // texture stretched over the whole rect, so UV is remapped to object-local pixels.
 
+#include "res://BoardGameEngine/Resources/shaders/object_3d_flip.gdshaderinc"
+
 const int BLUR_TAPS = 12;
 const int MAX_SIDE_STEPS = 40;
 
@@ -65,6 +67,15 @@ vec2 vogel(int i, int n, float phi) {
 void fragment() {
 	vec2 node_size = object_size + vec2(2.0 * margin);
 	vec2 lp = UV * node_size - vec2(margin); // object-local pixel position
+	
+	vec2 ctr = object_size * 0.5;
+	float flip_c = cos(flip_angle);
+	vec2 sp = lp;
+	if (flip_angle != 0.0) {
+		float k = flip_shrink(object_size.x / object_size.y);
+		sp = (lp - ctr) / k + ctr;
+		sp.x = (sp.x - ctr.x) / max(abs(flip_c), 0.02) + ctr.x;   // shadow narrows with the card
+	}
 
 	// Per-pixel rotation of the blur kernel (stuck to the object) hides banding.
 	float phi = fract(sin(dot(floor(lp), vec2(12.9898, 78.233))) * 43758.5453) * TAU;
@@ -72,7 +83,7 @@ void fragment() {
 	// ---------------- Soft drop shadow ----------------
 	float sh_a = 0.0;
 	if (shadow_color.a * shadow_strength > 0.001) {
-		vec2 c = lp - shadow_offset;
+		vec2 c = sp - shadow_offset;
 		float m = 0.0;
 		if (shadow_blur < 0.75) {
 			m = shadow_shape(TEXTURE, c);
@@ -87,7 +98,7 @@ void fragment() {
 
 	// ---------------- Contact shadow under the bottom face ----------------
 	if (contact_strength > 0.001) {
-		vec2 c = lp - extrude_dir * object_thickness; // footprint of the bottom face
+		vec2 c = sp - extrude_dir * object_thickness; // footprint of the bottom face
 		float m = alpha_at(TEXTURE, c);
 		for (int i = 0; i < 6; i++) {
 			float ang = TAU * float(i) / 6.0 + phi;
@@ -102,7 +113,34 @@ void fragment() {
 	// True extrusion: the object's edge pixels are smeared along extrude_dir, so the
 	// side automatically has the object's own colours, uniformly darkened.
 	vec4 side = vec4(0.0);
-	if (side_visible > 0.5 && object_thickness > 0.05) {
+	if (flip_angle != 0.0) {
+		if (side_visible > 0.5 && object_thickness > 0.05) {
+			float t_u = object_thickness / object_size.y;
+			float sgn = flip_c >= 0.0 ? 1.0 : -1.0;
+			int n = int(clamp(ceil(object_thickness), 2.0, float(MAX_SIDE_STEPS)));
+			vec2 hit = vec2(0.0);
+			float hit_a = 0.0;
+			int hit_i = -1;
+			// Walk from the camera-facing plane to the far plane; the first hit is what we see.
+			for (int i = 0; i <= MAX_SIDE_STEPS; i++) {
+				if (i > n) { break; }
+				float f = float(i) / float(n);
+				float h = sgn * t_u * (0.5 - f);
+				// Same oblique offset as the rest-state extrusion, so the bottom edge stays visible.
+				vec2 spx = lp - extrude_dir * object_thickness * f;
+				vec2 px;
+				if (!flip_unproject(spx, object_size, h, px)) { continue; }
+				float a = alpha_at(TEXTURE, px);
+				if (a > 0.5) { hit = px; hit_a = a; hit_i = i; break; }
+			}
+			// A hit on the first plane is the face itself, which the object draws.
+			if (hit_i > 0) {
+				vec2 cp = clamp(hit, vec2(1.5), object_size - vec2(1.5));
+				vec3 rgb = texture(TEXTURE, cp / object_size).rgb;
+				side = vec4(rgb * (1.0 - side_darkness), hit_a);
+			}
+		}
+	} else if (side_visible > 0.5 && object_thickness > 0.05) {
 		int n = int(clamp(ceil(object_thickness / 1.5), 1.0, float(MAX_SIDE_STEPS)));
 		float best_a = 0.0;
 		vec2 hit = lp;
@@ -123,7 +161,7 @@ void fragment() {
 				break;
 			}
 		}
-
+		
 		if (best_a > 0.0) {
 			// Sample a little inside the silhouette to avoid bleeding from transparent texels.
 			vec2 cp = hit - extrude_dir * 1.5;
@@ -131,7 +169,8 @@ void fragment() {
 			side = vec4(edge_rgb * (1.0 - side_darkness), best_a);
 		}
 	}
-
+	
+	
 	// ---------------- Composite: side over shadow ----------------
 	vec4 shadow = vec4(shadow_color.rgb, sh_a);
 	float out_a = side.a + shadow.a * (1.0 - side.a);

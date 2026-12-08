@@ -6,7 +6,10 @@
 [ext_resource type="Script" uid="uid://of3ejt08v63b" path="res://BoardGameEngine/Core/Components/ShapeObject.gd" id="7_f38gw"]
 [ext_resource type="Script" uid="uid://bhee665m2swva" path="res://BoardGameEngine/Core/Components/spawners/StackSpawner.gd" id="8_3ku0t"]
 [ext_resource type="Resource" uid="uid://cjw8yv8b71k10" path="res://Game/resources/dices/action_die.tres" id="8_3owx7"]
+[ext_resource type="Texture2D" uid="uid://cc7w6rbfmj1td" path="res://red_icon.png" id="8_prkuv"]
+[ext_resource type="Script" uid="uid://46mmmus18g3m" path="res://BoardGameEngine/Core/Components/StackableBoardObject.gd" id="8_sbf3a"]
 [ext_resource type="Resource" uid="uid://6q7p870fjwmx" path="res://Game/resources/decks/fishes_deck.tres" id="9_3owx7"]
+[ext_resource type="Texture2D" uid="uid://c1nvpsrx2r06b" path="res://icon.png" id="10_sbf3a"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prkuv"]
 
@@ -88,3 +91,12 @@ script = ExtResource("7_f38gw")
 use_stylebox = true
 stylebox = SubResource("StyleBoxFlat_sbf3a")
 metadata/_custom_type_script = "uid://of3ejt08v63b"
+
+[node name="StackableBoardObject" type="TextureRect" parent="." unique_id=475705445]
+offset_right = 119.0
+offset_bottom = 119.0
+texture = ExtResource("8_prkuv")
+script = ExtResource("8_sbf3a")
+front_texture = ExtResource("8_prkuv")
+back_texture = ExtResource("10_sbf3a")
+metadata/_custom_type_script = "uid://46mmmus18g3m"

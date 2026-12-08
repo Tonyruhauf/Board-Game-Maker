@@ -1,11 +1,16 @@
+@tool
 class_name Card extends StackableBoardObject
 
 
 @export var card_def: CardDefinition
-@export var is_front_up: bool = true
 
-var front_texture: Texture2D
-var back_texture: Texture2D
+
+func _validate_property(property: Dictionary) -> void:
+	if property.name == "front_texture":
+		property.usage = PROPERTY_USAGE_NO_EDITOR
+	
+	if property.name == "back_texture":
+		property.usage = PROPERTY_USAGE_NO_EDITOR
 
 
 func initialize_from_definition(definition) -> void:
@@ -14,9 +19,11 @@ func initialize_from_definition(definition) -> void:
 
 func _ready() -> void:
 	super()
+	if Engine.is_editor_hint(): return
 	
 	texture = null
 	renderer_3D.object_thickness = 0.2
+	renderer_3D.hide_shadow_when_flipping = true
 	
 	if card_def:
 		setup(card_def)
@@ -31,7 +38,7 @@ func setup(def: CardDefinition, upscale: float = 1.0) -> void:
 	
 	_update_size()
 	expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_update_texture()
+	texture = front_texture if is_front_up else back_texture
 
 
 func get_object_setup() -> ObjectSetup:
@@ -63,10 +70,6 @@ func _update_size() -> void:
 		size = card_def.size
 
 
-func _update_texture() -> void:
-	texture = front_texture if is_front_up else back_texture
-
-
 func request_flip() -> void:
 	var action: GameAction = FlipCardAction.new(
 		GameService.local_player.ID,
@@ -77,12 +80,15 @@ func request_flip() -> void:
 
 
 func _flip(specific_side: bool = false, side: CardDefinition.Side = CardDefinition.Side.FRONT) -> void:
-	if specific_side:
-		is_front_up = (side == CardDefinition.Side.FRONT)
-	else:
-		is_front_up = !is_front_up
-	_update_texture()
+	if specific_side and _get_current_side() == side:
+		return
+	
+	super() # Normal object-flipping behavior
 
 
 func is_flippable() -> bool:
 	return true
+
+
+func _get_current_side() -> CardDefinition.Side:
+	return CardDefinition.Side.FRONT if is_front_up else CardDefinition.Side.BACK

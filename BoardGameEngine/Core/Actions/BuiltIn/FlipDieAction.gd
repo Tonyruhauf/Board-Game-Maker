@@ -1,9 +1,12 @@
-class_name FlipDieAction extends GameAction
+class_name FlipDieAction extends FlipObjectAction
 
 
-@export var die_id: int
+var die_id: int:
+	get():
+		return object_id
+	set(value):
+		object_id = value
 
 
-func _init(_player_id: String, _die_id: int) -> void:
-	player_id = _player_id
-	die_id = _die_id
+func _init(_player_id: String, _object_id: int) -> void:
+	super(_player_id, _object_id)

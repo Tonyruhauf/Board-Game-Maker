@@ -152,6 +152,15 @@ func validate_action(action: GameAction) -> bool:
 	elif action is FlipCardAction:
 		return true
 	
+	elif action is FlipDieAction:
+		return true
+	
+	elif action is FlipStackAction:
+		return true
+	
+	elif action is FlipObjectAction:
+		return true
+	
 	elif action is StackWithObjectAction:
 		return true
 	
@@ -168,12 +177,6 @@ func validate_action(action: GameAction) -> bool:
 		return true
 	
 	elif action is RollDieAction:
-		return true
-	
-	elif action is FlipDieAction:
-		return true
-	
-	elif action is FlipStackAction:
 		return true
 	
 	return false
@@ -207,6 +210,21 @@ func _execute_default_action(action) -> void:
 		var card: Card = GameService.get_object(action.card_id)
 		if card:
 			card._flip(true, action.new_side)
+	
+	elif action is FlipDieAction:
+		var die: Die = GameService.get_object(action.die_id)
+		if die:
+			die.flip_side()
+	
+	elif action is FlipStackAction:
+		var stack: BoardObjectStack = GameService.get_object(action.stack_id)
+		if stack:
+			stack._flip()
+	
+	elif action is FlipObjectAction:
+		var object: BoardObject = GameService.get_object(action.object_id)
+		if object:
+			object._flip()
 	
 	elif action is StackWithObjectAction:
 		var first_object: StackableBoardObject =\
@@ -243,13 +261,3 @@ func _execute_default_action(action) -> void:
 		var die: Die = GameService.get_object(action.die_id)
 		if die:
 			die.roll()
-	
-	elif action is FlipDieAction:
-		var die: Die = GameService.get_object(action.die_id)
-		if die:
-			die.flip_side()
-	
-	elif action is FlipStackAction:
-		var stack: BoardObjectStack = GameService.get_object(action.stack_id)
-		if stack:
-			stack._flip()

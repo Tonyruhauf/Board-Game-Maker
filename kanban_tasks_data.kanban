@@ -76,6 +76,7 @@
 			"uuid": "a549cb8e-33c4-4150-ac7e-0bccba3425e2",
 			"title": "Ideas for later",
 			"tasks": [
+				"32a52bcf-a261-465e-af36-2290573cbf43",
 				"97bb5bff-fbfb-41a0-92a6-4c011e6e82ea",
 				"f984aeb1-ab73-4711-b082-3ea4a4c764e6",
 				"f9170ece-045c-4995-8aeb-b7f7a0e6696a"
@@ -87,7 +88,7 @@
 			"tasks": [
 				"f2616c12-0e06-4d8e-9c15-494bb96260b3",
 				"feebaa5c-c7fb-49d4-87a0-0fd03ec9cf40",
-				"32a52bcf-a261-465e-af36-2290573cbf43",
+				"0d6169fe-ae7e-4bd2-b994-445bf38f13c8",
 				"93ef5ef5-e7ca-442e-9116-6f1fd3572f1f"
 			]
 		},
@@ -95,6 +96,11 @@
 			"uuid": "d5c8ccba-8494-498a-9fdf-2eef6f6c4c3f",
 			"title": "✅ Completed",
 			"tasks": [
+				"ed47f1ec-539c-4a4e-a5c9-e5e710975c54",
+				"2b5a78d4-0338-44f2-bfdb-c71eb42e71a0",
+				"b16aa867-d497-4c63-a81e-f100f7b755a2",
+				"40f8a740-d70e-40ce-a40a-1140c17ac2ec",
+				"656bda45-487b-4160-b259-003e785093c7",
 				"046d99d3-dc79-440d-9822-709990f0e283",
 				"cf1c53a3-52c8-408b-abde-afff9c5627f6",
 				"4e0eba3b-22bb-421b-952b-753e741ea02e",
@@ -1259,7 +1265,7 @@
 		},
 		{
 			"uuid": "32a52bcf-a261-465e-af36-2290573cbf43",
-			"title": "Create a tool to align objects in the setup editor",
+			"title": "Create a tool to align objects in the setup editor ?",
 			"description": "",
 			"category": "4d096707-4085-4dda-930c-197d016c00c7",
 			"steps": []
@@ -1269,6 +1275,55 @@
 			"title": "Implement multi-selection",
 			"description": "",
 			"category": "4d096707-4085-4dda-930c-197d016c00c7",
+			"steps": []
+		},
+		{
+			"uuid": "0d6169fe-ae7e-4bd2-b994-445bf38f13c8",
+			"title": "Implement a Card Slot object class",
+			"description": "Or an ObjectSlot maybe would be better?\nA slot where you can put objects and it has a number limit of how many it can hold (in a pile).",
+			"category": "4d096707-4085-4dda-930c-197d016c00c7",
+			"steps": []
+		},
+		{
+			"uuid": "40f8a740-d70e-40ce-a40a-1140c17ac2ec",
+			"title": "Make BoardObjects flippable without being forced to define the flip behavior for each class",
+			"description": "",
+			"category": "4d096707-4085-4dda-930c-197d016c00c7",
+			"steps": []
+		},
+		{
+			"uuid": "656bda45-487b-4160-b259-003e785093c7",
+			"title": "07/12/2026",
+			"description": "",
+			"category": "e4504c36-30ac-488a-bc61-7614e79cfe09",
+			"steps": []
+		},
+		{
+			"uuid": "2b5a78d4-0338-44f2-bfdb-c71eb42e71a0",
+			"title": "Add a flip animation",
+			"description": "",
+			"category": "2a4f5820-9594-47fb-8e96-b95153bfc2bf",
+			"steps": []
+		},
+		{
+			"uuid": "b16aa867-d497-4c63-a81e-f100f7b755a2",
+			"title": "08/12/2026",
+			"description": "",
+			"category": "e4504c36-30ac-488a-bc61-7614e79cfe09",
+			"steps": []
+		},
+		{
+			"uuid": "ed47f1ec-539c-4a4e-a5c9-e5e710975c54",
+			"title": "Fixed bugs with dragging and stacking",
+			"description": "",
+			"category": "b387926a-9bc2-4530-84ac-7f2a77eb51f9",
+			"steps": []
+		},
+		{
+			"uuid": "360212c2-7a86-4337-a20a-0d1b693527db",
+			"title": "New task",
+			"description": "",
+			"category": "b387926a-9bc2-4530-84ac-7f2a77eb51f9",
 			"steps": []
 		}
 	],

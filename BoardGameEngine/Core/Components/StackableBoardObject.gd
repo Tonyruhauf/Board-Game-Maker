@@ -75,7 +75,14 @@ func _stack_with(object: StackableBoardObject):
 
 func can_stack(other: StackableBoardObject) -> bool:
 	if is_in_stack() or other.is_in_stack(): return false
-	if other == self: return false
+	
+	elif other == self: return false
+	
+	elif other.get_script().get_global_name() != get_script().get_global_name():
+		if not is_instance_of(other, BoardObjectStack)\
+			and not is_instance_of(self, BoardObjectStack):
+				return false
+	
 	return _can_stack_with(other) and other._can_stack_with(self)
 
 

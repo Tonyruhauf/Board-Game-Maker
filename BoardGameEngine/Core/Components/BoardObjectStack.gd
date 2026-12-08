@@ -102,10 +102,13 @@ func _stack_with(other_object: StackableBoardObject) -> void:
 func _can_stack_with(other: StackableBoardObject) -> bool:
 	if other is BoardObjectStack:
 		if other.active_type != active_type: return false
+	
 	elif other.is_in_stack():
 		if other.stack.active_type != active_type: return false
+	
 	elif not is_instance_of(other, active_type):
 		return false
+	
 	return super(other)
 
 
@@ -306,8 +309,8 @@ func add_object(object: StackableBoardObject, index: int = -1) -> void:
 	
 	object.rotation = objects_rotation
 	object.set_hovered(false)
-	object.set_dragging(false)
-	object.set_selected(false)
+	
+	GameService.selection.clear()
 	
 	if object.get_parent():
 		object.reparent(self)

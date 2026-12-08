@@ -6,6 +6,8 @@ shader_type canvas_item;
 // lit by the same light as the shadow: edges facing the light get a highlight, edges
 // facing away get darkened.
 
+#include "res://BoardGameEngine/Resources/shaders/object_3d_flip.gdshaderinc"
+
 const int N = 8; // samples per ring (two rings)
 
 uniform vec2 object_size = vec2(100.0);
@@ -27,8 +29,16 @@ float alpha_at(sampler2D tex, vec2 uv) {
 }
 
 void fragment() {
-	float a0 = texture(TEXTURE, UV).a;
+	vec2 uv = UV;
+	vec2 ld = light_dir;
+	bool on_face = true;
+
+	if (flip_angle != 0.0) {
+		on_face = flip_face_uv(UV, object_size, uv);
+	}
+
 	COLOR = vec4(0.0);
+	float a0 = on_face ? texture(TEXTURE, uv).a : 0.0;
 
 	if (a0 >= 0.005 && bevel_width >= 0.1) {
 		vec2 px = 1.0 / object_size;
@@ -40,20 +50,20 @@ void fragment() {
 			for (int i = 0; i < N; i++) {
 				float ang = TAU * float(i) / float(N) + off;
 				vec2 d = vec2(cos(ang), sin(ang));
-				float a = alpha_at(TEXTURE, UV + d * rad * px);
+				float a = alpha_at(TEXTURE, uv + d * rad * px);
 				sum += a;
-				g += d * a; // points toward the opaque side (inward)
+				g += d * a;
 			}
 		}
 
 		float m = sum / float(1 + 2 * N);
-		float prox = pow(clamp((1.0 - m) * 2.0, 0.0, 1.0), bevel_sharpness); // 1 at the edge, 0 deep inside
+		float prox = pow(clamp((1.0 - m) * 2.0, 0.0, 1.0), bevel_sharpness);
 
 		vec2 gr = g / float(2 * N);
 		float glen = length(gr);
-		vec2 nrm = glen > 0.001 ? -gr / glen : vec2(0.0); // outward normal
+		vec2 nrm = glen > 0.001 ? -gr / glen : vec2(0.0);
 
-		float lit = dot(nrm, -normalize(light_dir));
+		float lit = dot(nrm, -normalize(ld));
 		vec3 rgb = lit >= 0.0 ? highlight_color.rgb : shade_color.rgb;
 		float strength = lit >= 0.0 ? lit * bevel_highlight : -lit * bevel_shadow;
 
