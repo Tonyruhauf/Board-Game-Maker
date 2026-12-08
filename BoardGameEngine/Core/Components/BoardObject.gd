@@ -39,7 +39,6 @@ const FLIP_DURATION: float = 0.34
 const FLIP_LIFT: float = 0.12      # extra size at the midpoint (% bigger)
 
 signal released(object: BoardObject)
-signal flipping_animation_ended
 
 
 func _init() -> void:
@@ -351,7 +350,6 @@ func _end_flip() -> void:
 	scale = _flip_base_scale
 	is_flipping = false
 	renderer_3D.end_flip()
-	flipping_animation_ended.emit()
 	queue_redraw()
 
 

@@ -81,8 +81,6 @@ func add_object(object: BoardObject, index: int = -1) -> void:
 	
 	if object is Card:
 		_try_flipping_card(fake_object)
-		object.hide()
-		fake_object.flipping_animation_ended.connect(object.show)
 
 
 func add_fake_object(original_object: BoardObject) -> BoardObject:
