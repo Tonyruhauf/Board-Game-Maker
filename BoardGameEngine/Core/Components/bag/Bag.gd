@@ -28,7 +28,7 @@ func _gui_input(event: InputEvent) -> void:
 				if event.shift_pressed: return
 				if objects.is_empty(): return
 				set_dragging(false)
-				set_selected(false)
+				update_selected_state(false)
 				request_pickup_object()
 
 

@@ -124,14 +124,14 @@ func request_flip() -> void:
 	game.request_action(action)
 
 
-func _flip() -> void:
+func _flip(_animated: bool = true) -> void:
 	if objects.is_empty(): return
 	
 	var first_object: BoardObject = objects[0]
 	if not first_object.is_flippable(): return
 	
 	for obj in objects:
-		obj._flip()
+		obj._flip(false)
 	
 	objects.reverse()
 
@@ -243,7 +243,7 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func can_interact() -> bool:
-	return not (locked or _dissolving)
+	return not (_selection_locked or _dissolving)
 
 
 func _get_visual_rotation() -> float:
@@ -275,11 +275,16 @@ func _has_point(point: Vector2) -> bool:
 	return _contains_local_point(point)
 
 
-func set_locked(value: bool) -> void:
-	super(value)
-	
+func lock_all() -> void:
+	super()
 	for obj in objects:
-		obj.set_locked(value)
+		obj.lock_all()
+
+
+func unlock_all() -> void:
+	super()
+	for obj in objects:
+		obj.unlock_all()
 
 
 func add_object(object: StackableBoardObject, index: int = -1) -> void:
@@ -318,7 +323,7 @@ func add_object(object: StackableBoardObject, index: int = -1) -> void:
 		add_child(object)
 	
 	object.stack_id = id
-	object.set_locked(true)
+	object.lock_all()
 	
 	object.item_rect_changed.connect(_layout)
 	
@@ -368,7 +373,7 @@ func _release_object(object: StackableBoardObject) -> void:
 	object.stack_id = -1
 	object.rotation = objects_rotation
 	object.reparent(GameService.get_board())
-	object.set_locked(false)
+	object.unlock_all()
 	
 	object.item_rect_changed.disconnect(_layout)
 
@@ -392,7 +397,8 @@ func _free_self() -> void:
 	hide()
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_process_input(false)
-	set_selected(false)
+	
+	GameService.selection.remove(self)
 	
 	if hovered:
 		hovered = false

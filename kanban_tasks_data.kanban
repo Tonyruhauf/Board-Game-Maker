@@ -88,7 +88,6 @@
 			"tasks": [
 				"f2616c12-0e06-4d8e-9c15-494bb96260b3",
 				"feebaa5c-c7fb-49d4-87a0-0fd03ec9cf40",
-				"0057beaf-4077-4491-ae01-97da5c26ea85",
 				"0d6169fe-ae7e-4bd2-b994-445bf38f13c8",
 				"93ef5ef5-e7ca-442e-9116-6f1fd3572f1f"
 			]
@@ -97,6 +96,8 @@
 			"uuid": "d5c8ccba-8494-498a-9fdf-2eef6f6c4c3f",
 			"title": "✅ Completed",
 			"tasks": [
+				"267be550-5921-4ae7-9429-c935694d5b7e",
+				"0057beaf-4077-4491-ae01-97da5c26ea85",
 				"adc9dd65-b9c5-4911-9d79-d9895fe7b68f",
 				"ed47f1ec-539c-4a4e-a5c9-e5e710975c54",
 				"2b5a78d4-0338-44f2-bfdb-c71eb42e71a0",
@@ -1330,8 +1331,8 @@
 		},
 		{
 			"uuid": "0057beaf-4077-4491-ae01-97da5c26ea85",
-			"title": "Fix cards flipping not looking great in hand",
-			"description": "Or make hand not show the flipping animation.",
+			"title": "Fix cards flipping glitched in hand",
+			"description": "",
 			"category": "b387926a-9bc2-4530-84ac-7f2a77eb51f9",
 			"steps": []
 		},
@@ -1340,6 +1341,13 @@
 			"title": "Fix cards not being interactable in hand",
 			"description": "",
 			"category": "b387926a-9bc2-4530-84ac-7f2a77eb51f9",
+			"steps": []
+		},
+		{
+			"uuid": "267be550-5921-4ae7-9429-c935694d5b7e",
+			"title": "Improved object locking logic",
+			"description": "",
+			"category": "4d096707-4085-4dda-930c-197d016c00c7",
 			"steps": []
 		}
 	],

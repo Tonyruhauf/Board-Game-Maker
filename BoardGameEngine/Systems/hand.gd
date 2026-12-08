@@ -70,17 +70,19 @@ func add_object(object: BoardObject, index: int = -1) -> void:
 	objects_container.move_child(object, target_index)
 	
 	object._set_visual_rotation(0.0)
-	object.set_selected(false)
-	object.set_locked(true)
+	object.lock_all()
+	object.set_hoverable(true)
 	
-	var fake_object: BoardObject = add_fake_object(object)
+	GameService.selection.remove(object)
+	
+	add_fake_object(object)
 	
 	object.gui_input.connect(_on_object_gui_input.bind(object))
 	object.mouse_entered.connect(_on_object_mouse_entered.bind(object))
 	object.mouse_exited.connect(_on_object_mouse_exited.bind(object))
 	
 	if object is Card:
-		_try_flipping_card(fake_object)
+		_try_flipping_card(object)
 
 
 func add_fake_object(original_object: BoardObject) -> BoardObject:
@@ -92,7 +94,7 @@ func add_fake_object(original_object: BoardObject) -> BoardObject:
 	
 	copy.set_meta("original_id", original_object.id)
 	copy.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	copy.set_locked(true)
+	copy.lock_all()
 	
 	return copy
 
@@ -117,15 +119,21 @@ func _try_flipping_card(card: Card) -> void:
 			return
 		
 		CardDefinition.HandFlipPreference.ALWAYS_FLIP:
-			card._flip()
+			_flip_object(card)
 		
 		CardDefinition.HandFlipPreference.FLIP_TO_FRONT:
 			if not card.is_front_up:
-				card._flip()
+				_flip_object(card)
 		
 		CardDefinition.HandFlipPreference.FLIP_TO_BACK:
 			if card.is_front_up:
-				card._flip()
+				_flip_object(card)
+
+
+func _flip_object(object: BoardObject) -> void:
+	var fake_object: BoardObject = get_fake_object(object)
+	fake_object._flip()
+	object._flip(false)
 
 
 func _on_object_mouse_entered(object: BoardObject):
@@ -182,8 +190,6 @@ func remove_object(object: BoardObject) -> void:
 	objects_list.erase(object)
 	
 	object.reparent(GameService.get_board())
-	object.set_selected(true)
-	object.set_dragging(true)
 	
 	if object.gui_input.is_connected(_on_object_gui_input):
 		object.gui_input.disconnect(_on_object_gui_input)
@@ -197,7 +203,10 @@ func remove_object(object: BoardObject) -> void:
 	remove_fake_object(object)
 	
 	await get_tree().process_frame
-	object.set_locked(false)
+	object.unlock_all()
+	
+	GameService.selection.select_only(object)
+	object.set_dragging(true)
 
 
 func pickup_object(object: BoardObject) -> void:
@@ -221,6 +230,9 @@ func _on_object_gui_input(event: InputEvent, object: BoardObject) -> void:
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("toggle_hand_visibility"):
 		visible = !visible # TODO: Add a smooth animation instead
+	
+	if event.is_action_pressed("flip_object") and is_instance_valid(hovered_object):
+		_flip_object(hovered_object)
 	
 	if event is InputEventMouseMotion:
 		if entry_area.get_rect().has_point(event.global_position):

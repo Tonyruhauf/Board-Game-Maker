@@ -38,16 +38,16 @@ func clear() -> void:
 func set_selection(objs: Array) -> void:
 	var next: Array[BoardObject] = []
 	for o in objs:
-		if is_instance_valid(o) and not o.locked and o not in next:
+		if is_instance_valid(o) and not o.is_selection_locked() and o not in next:
 			next.append(o)
 	
 	for o in _selected:
 		if is_instance_valid(o) and o not in next:
-			o.set_selected(false)
+			o.update_selected_state(false)
 	
 	_selected = next
 	for o in _selected:
-		o.set_selected(true)
+		o.update_selected_state(true)
 	
 	selection_changed.emit()
 

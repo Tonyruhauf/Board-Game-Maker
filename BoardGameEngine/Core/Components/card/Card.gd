@@ -38,7 +38,7 @@ func setup(def: CardDefinition, upscale: float = 1.0) -> void:
 	
 	_update_size()
 	expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	texture = front_texture if is_front_up else back_texture
+	_apply_face()
 
 
 func get_object_setup() -> ObjectSetup:
@@ -79,11 +79,11 @@ func request_flip() -> void:
 	game.request_action(action)
 
 
-func _flip(specific_side: bool = false, side: CardDefinition.Side = CardDefinition.Side.FRONT) -> void:
+func _flip(animated: bool = true, specific_side: bool = false, side: CardDefinition.Side = CardDefinition.Side.FRONT) -> void:
 	if specific_side and _get_current_side() == side:
 		return
 	
-	super() # Normal object-flipping behavior
+	super(animated) # Normal object-flipping behavior
 
 
 func is_flippable() -> bool:

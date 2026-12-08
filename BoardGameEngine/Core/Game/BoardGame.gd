@@ -209,7 +209,7 @@ func _execute_default_action(action) -> void:
 	elif action is FlipCardAction:
 		var card: Card = GameService.get_object(action.card_id)
 		if card:
-			card._flip(true, action.new_side)
+			card._flip(true, true, action.new_side)
 	
 	elif action is FlipDieAction:
 		var die: Die = GameService.get_object(action.die_id)

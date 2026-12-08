@@ -14,7 +14,10 @@ var _selection_border: SelectionBorder
 
 var id: int
 
-var locked: bool = false
+var _position_locked: bool = false
+var _rotation_locked: bool = false
+var _selection_locked: bool = false
+var _can_be_hovered: bool = true
 var selected: bool = false
 var hovered: bool = false
 var dragging: bool = false
@@ -83,7 +86,9 @@ func get_object_setup() -> ObjectSetup:
 		"scale": scale,
 		"size": size,
 		"texture": texture,
-		"locked": locked
+		"position_locked": _position_locked,
+		"_rotation_locked": _rotation_locked,
+		"_selection_locked": _selection_locked
 	})
 	return obj_setup
 
@@ -96,7 +101,9 @@ func restore_setup(obj_setup: ObjectSetup) -> void:
 	scale = obj_setup.restore("scale", scale)
 	size = obj_setup.restore("size", size)
 	texture = obj_setup.restore("texture", texture)
-	locked = obj_setup.restore("locked", locked)
+	_position_locked = obj_setup.restore("_position_locked", _position_locked)
+	_rotation_locked = obj_setup.restore("_rotation_locked", _rotation_locked)
+	_selection_locked = obj_setup.restore("_selection_locked", _selection_locked)
 
 
 func _process(_delta: float) -> void:
@@ -167,7 +174,7 @@ func _set_visual_rotation(value: float) -> void:
 
 
 func set_hovered(value: bool) -> void:
-	if locked:
+	if not _can_be_hovered:
 		return
 	
 	if hovered == value:
@@ -181,7 +188,7 @@ func set_hovered(value: bool) -> void:
 		GameService.remove_object_from_hover_list(self)
 
 
-func set_selected(value: bool) -> void:
+func update_selected_state(value: bool) -> void:
 	if selected == value: return
 	selected = value
 	
@@ -225,16 +232,12 @@ func set_following(value: bool) -> void:
 	queue_redraw()
 
 
-func is_locked() -> bool:
-	return locked
-
-
 func can_interact() -> bool:
-	return not is_locked()
+	return not _selection_locked
 
 
 func request_drag() -> void:
-	if locked: return
+	if _position_locked: return
 	if dragging: return
 	
 	for object in GameService.selection.get_selected_objects():
@@ -308,12 +311,17 @@ func is_flippable() -> bool:
 	return front_texture != null and back_texture != null
 
 
-func _flip() -> void:
+func _flip(animated: bool = true) -> void:
 	is_front_up = !is_front_up
+	
 	if Engine.is_editor_hint() or not is_inside_tree():
 		_apply_face()
 		return
-	_play_flip_animation()
+	
+	if animated:
+		_play_flip_animation()
+	else:
+		_apply_face()
 
 
 func _apply_face() -> void:
@@ -376,7 +384,7 @@ func center_on_mouse() -> void:
 
 
 func _start_rotate() -> void:
-	if locked or dragging or rotating: return
+	if _rotation_locked or dragging or rotating: return
 	
 	var action: GameAction = RotateObjectAction.new(
 		GameService.local_player.ID,
@@ -411,7 +419,7 @@ func _on_rotate_ended() -> void:
 
 
 func rotate_by_step(step: float) -> void:
-	if locked: return
+	if _rotation_locked: return
 	
 	var action: GameAction = RotateObjectAction.new(
 		GameService.local_player.ID,
@@ -439,16 +447,65 @@ func return_to_origin():
 	global_position = original_pos
 
 
-func set_locked(value: bool) -> void:
+func set_position_locked(value: bool) -> void:
+	_position_locked = value
+
+
+func set_rotation_locked(value: bool) -> void:
+	_rotation_locked = value
+
+
+func set_selection_locked(value: bool) -> void:
+	_selection_locked = value
 	if value:
-		set_hovered(false)
-		set_selected(false)
+		update_selected_state(false)
 		GameService.selection.remove(self)
-	locked = value
+
+
+func set_hoverable(value: bool) -> void:
+	_can_be_hovered = value
+	if not value:
+		set_hovered(false)
+
+
+func is_position_locked() -> bool:
+	return _position_locked
+
+
+func is_rotation_locked() -> bool:
+	return _rotation_locked
+
+
+func is_selection_locked() -> bool:
+	return _selection_locked
+
+
+func is_hoverable() -> bool:
+	return _can_be_hovered
+
+
+func lock_all() -> void:
+	set_position_locked(true)
+	set_rotation_locked(true)
+	set_selection_locked(true)
+	set_hoverable(false)
+
+
+func unlock_all() -> void:
+	set_position_locked(false)
+	set_rotation_locked(false)
+	set_selection_locked(false)
+	set_hoverable(true)
 
 
 func copy() -> BoardObject:
 	var _copy: BoardObject = self.duplicate()
+	
+	# The copy builds its own renderer and selection border, so drop the duplicates.
+	for child in _copy.get_children():
+		if child is Object3DRenderer or child is SelectionBorder:
+			_copy.remove_child(child)
+			child.free()
 	
 	for property in get_property_list():
 		if property.type == TYPE_OBJECT:
