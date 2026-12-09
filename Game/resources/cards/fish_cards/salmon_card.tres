@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://c3y2abytuwi6a" path="res://Game/textures/salmon.png" id="1_vmj7e"]
 [ext_resource type="Script" uid="uid://b287j3hmroy1h" path="res://BoardGameEngine/Core/Components/card/Card.gd" id="2_0pniy"]
-[ext_resource type="Script" uid="uid://c80kh5coq18gk" path="res://Game/classes/card_types/FishCardData.gd" id="2_cq3d6"]
+[ext_resource type="Script" uid="uid://c80kh5coq18gk" path="res://Game/classes/card_types/FishCardDefinition.gd" id="2_cq3d6"]
 
 [resource]
 script = ExtResource("2_cq3d6")

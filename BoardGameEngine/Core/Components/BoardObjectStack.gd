@@ -220,21 +220,19 @@ func _rotated_half_extents(rect_size: Vector2, angle: float) -> Vector2:
 
 
 func _gui_input(event: InputEvent) -> void:
-	if not can_interact():
-		return
-	
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		_is_mouse_down = event.pressed
 		
 		if event.pressed:
 			if event.double_click:
-				select_object(!event.shift_pressed)
+				if can_select():
+					select_object(!event.shift_pressed)
 			
 			if selected:
 				if event.is_command_or_control_pressed():
-					_start_rotate()
+					request_rotate()
 				else:
-					_start_drag()
+					request_drag()
 	
 	if event is InputEventMouseMotion:
 		if _is_mouse_down and not selected:
@@ -242,8 +240,8 @@ func _gui_input(event: InputEvent) -> void:
 			request_pickup_objects(1)
 
 
-func can_interact() -> bool:
-	return not (_selection_locked or _dissolving)
+func can_select() -> bool:
+	return super() and not _dissolving
 
 
 func _get_visual_rotation() -> float:
@@ -256,11 +254,6 @@ func _set_visual_rotation(value: float) -> void:
 	for obj in objects:
 		obj.rotation = value
 	_layout()
-
-
-func _get_center() -> Vector2:
-	# Rotate around the bottom object, which is what actually spins
-	return get_global_transform() * _bottom_center
 
 
 func _contains_local_point(point: Vector2) -> bool:
@@ -339,6 +332,8 @@ func remove_object(object: StackableBoardObject) -> void:
 
 
 func request_pickup_objects(amount: int) -> void:
+	if not can_interact(): return
+	
 	var action = TakeFromStackAction.new(
 		GameService.local_player.ID,
 		id,

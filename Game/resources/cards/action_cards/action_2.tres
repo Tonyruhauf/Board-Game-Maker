@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ActionCardData" format=3 uid="uid://cbpytk52jqc6w"]
 
 [ext_resource type="Texture2D" uid="uid://rt7xkgf3u4le" path="res://Game/textures/action_icon_triangle.png" id="1_vniec"]
-[ext_resource type="Script" uid="uid://fpa33yx2g6sl" path="res://Game/classes/card_types/ActionCardData.gd" id="2_ec2jf"]
+[ext_resource type="Script" uid="uid://fpa33yx2g6sl" path="res://Game/classes/card_types/ActionCardDefinition.gd" id="2_ec2jf"]
 
 [resource]
 script = ExtResource("2_ec2jf")

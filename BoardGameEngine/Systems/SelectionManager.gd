@@ -38,7 +38,7 @@ func clear() -> void:
 func set_selection(objs: Array) -> void:
 	var next: Array[BoardObject] = []
 	for o in objs:
-		if is_instance_valid(o) and not o.is_selection_locked() and o not in next:
+		if is_instance_valid(o) and o.can_select() and o not in next:
 			next.append(o)
 	
 	for o in _selected:

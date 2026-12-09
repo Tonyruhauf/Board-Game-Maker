@@ -17,6 +17,7 @@ var id: int
 var _position_locked: bool = false
 var _rotation_locked: bool = false
 var _selection_locked: bool = false
+var _interaction_locked: bool = false
 var _can_be_hovered: bool = true
 var selected: bool = false
 var hovered: bool = false
@@ -88,7 +89,9 @@ func get_object_setup() -> ObjectSetup:
 		"texture": texture,
 		"position_locked": _position_locked,
 		"_rotation_locked": _rotation_locked,
-		"_selection_locked": _selection_locked
+		"_selection_locked": _selection_locked,
+		"_interaction_locked": _interaction_locked,
+		"_can_be_hovered": _can_be_hovered
 	})
 	return obj_setup
 
@@ -104,6 +107,8 @@ func restore_setup(obj_setup: ObjectSetup) -> void:
 	_position_locked = obj_setup.restore("_position_locked", _position_locked)
 	_rotation_locked = obj_setup.restore("_rotation_locked", _rotation_locked)
 	_selection_locked = obj_setup.restore("_selection_locked", _selection_locked)
+	_interaction_locked = obj_setup.restore("_interaction_locked", _interaction_locked)
+	_can_be_hovered = obj_setup.restore("_can_be_hovered", _can_be_hovered)
 
 
 func _process(_delta: float) -> void:
@@ -117,7 +122,7 @@ func _process(_delta: float) -> void:
 
 
 func _gui_input(event: InputEvent) -> void:
-	if not can_interact():
+	if not can_select():
 		return
 	
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
@@ -136,12 +141,9 @@ func _input(event: InputEvent) -> void:
 		
 		if is_pressed:
 			if event.is_command_or_control_pressed():
-				_start_rotate()
+				request_rotate()
 			else:
 				request_drag()
-	
-	if not can_interact():
-		return
 	
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if not event.pressed:
@@ -150,15 +152,17 @@ func _input(event: InputEvent) -> void:
 			elif rotating:
 				_on_rotate_ended()
 	
-	if event is InputEventKey and event.pressed and not event.echo and selected and not rotating:
-		match event.keycode:
-			KEY_E:
-				rotate_by_step(ROTATE_STEP)    # clockwise
-			KEY_A:
-				rotate_by_step(-ROTATE_STEP)   # counter-clockwise
+	if not _rotation_locked:
+		if event is InputEventKey and event.pressed and not event.echo and selected and not rotating:
+			match event.keycode:
+				KEY_E:
+					request_rotate_by_step(ROTATE_STEP)    # clockwise
+				KEY_A:
+					request_rotate_by_step(-ROTATE_STEP)   # counter-clockwise
 	
-	if event.is_action_pressed("flip_object") and hovered:
-		request_flip()
+	if can_interact():
+		if event.is_action_pressed("flip_object") and hovered:
+			request_flip()
 
 
 func _on_resized() -> void:
@@ -230,10 +234,6 @@ func set_following(value: bool) -> void:
 	following = value
 	_set_mouse_ignore(following)
 	queue_redraw()
-
-
-func can_interact() -> bool:
-	return not _selection_locked
 
 
 func request_drag() -> void:
@@ -362,7 +362,12 @@ func _end_flip() -> void:
 
 
 func place_centered_at(global_center: Vector2) -> void:
-	global_position = global_center - _get_center()
+	var delta_global := global_center - _get_center()
+	var parent := get_parent() as CanvasItem
+	var delta_local := delta_global
+	if parent:
+		delta_local = parent.get_global_transform().affine_inverse().basis_xform(delta_global)
+	position += delta_local
 
 
 func _get_center() -> Vector2:
@@ -383,8 +388,8 @@ func center_on_mouse() -> void:
 	global_position = get_global_mouse_position() - size / 2
 
 
-func _start_rotate() -> void:
-	if _rotation_locked or dragging or rotating: return
+func request_rotate() -> void:
+	if _rotation_locked: return
 	
 	var action: GameAction = RotateObjectAction.new(
 		GameService.local_player.ID,
@@ -393,8 +398,12 @@ func _start_rotate() -> void:
 		_get_visual_rotation()
 	)
 	
-	if not game.validate_action(action):
-		return
+	if game.validate_action(action):
+		_start_rotate()
+
+
+func _start_rotate() -> void:
+	if dragging or rotating: return
 	
 	if _rotation_tween:
 		_rotation_tween.kill()
@@ -418,9 +427,7 @@ func _on_rotate_ended() -> void:
 	# TODO: if rotation should sync in multiplayer, send a RotateObjectAction here
 
 
-func rotate_by_step(step: float) -> void:
-	if _rotation_locked: return
-	
+func request_rotate_by_step(step: float) -> void:
 	var action: GameAction = RotateObjectAction.new(
 		GameService.local_player.ID,
 		id,
@@ -428,9 +435,11 @@ func rotate_by_step(step: float) -> void:
 		_get_visual_rotation()
 	)
 	
-	if not game.validate_action(action):
-		return
-	
+	if game.validate_action(action):
+		rotate_by_step(step)
+
+
+func rotate_by_step(step: float) -> void:
 	var base: float = _rotation_target if (_rotation_tween and _rotation_tween.is_running()) \
 		else _get_visual_rotation()
 	_rotation_target = snappedf(base + step, ROTATE_STEP)
@@ -462,6 +471,10 @@ func set_selection_locked(value: bool) -> void:
 		GameService.selection.remove(self)
 
 
+func set_interaction_locked(value: bool) -> void:
+	_interaction_locked = value
+
+
 func set_hoverable(value: bool) -> void:
 	_can_be_hovered = value
 	if not value:
@@ -476,8 +489,12 @@ func is_rotation_locked() -> bool:
 	return _rotation_locked
 
 
-func is_selection_locked() -> bool:
-	return _selection_locked
+func can_select() -> bool:
+	return not _selection_locked
+
+
+func can_interact() -> bool:
+	return not _interaction_locked
 
 
 func is_hoverable() -> bool:
@@ -488,6 +505,7 @@ func lock_all() -> void:
 	set_position_locked(true)
 	set_rotation_locked(true)
 	set_selection_locked(true)
+	set_interaction_locked(true)
 	set_hoverable(false)
 
 
@@ -495,6 +513,7 @@ func unlock_all() -> void:
 	set_position_locked(false)
 	set_rotation_locked(false)
 	set_selection_locked(false)
+	set_interaction_locked(false)
 	set_hoverable(true)
 
 

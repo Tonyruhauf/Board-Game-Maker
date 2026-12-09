@@ -88,7 +88,7 @@
 			"tasks": [
 				"f2616c12-0e06-4d8e-9c15-494bb96260b3",
 				"feebaa5c-c7fb-49d4-87a0-0fd03ec9cf40",
-				"0d6169fe-ae7e-4bd2-b994-445bf38f13c8",
+				"41ac2de1-d30a-4948-9bb2-c7b62c4bca92",
 				"93ef5ef5-e7ca-442e-9116-6f1fd3572f1f"
 			]
 		},
@@ -96,6 +96,9 @@
 			"uuid": "d5c8ccba-8494-498a-9fdf-2eef6f6c4c3f",
 			"title": "✅ Completed",
 			"tasks": [
+				"0d6169fe-ae7e-4bd2-b994-445bf38f13c8",
+				"e59757f9-03ba-488e-a73c-96f325a64a92",
+				"2bd76e32-0486-47d8-a612-23b164c586ea",
 				"267be550-5921-4ae7-9429-c935694d5b7e",
 				"0057beaf-4077-4491-ae01-97da5c26ea85",
 				"adc9dd65-b9c5-4911-9d79-d9895fe7b68f",
@@ -1347,6 +1350,27 @@
 			"uuid": "267be550-5921-4ae7-9429-c935694d5b7e",
 			"title": "Improved object locking logic",
 			"description": "",
+			"category": "4d096707-4085-4dda-930c-197d016c00c7",
+			"steps": []
+		},
+		{
+			"uuid": "2bd76e32-0486-47d8-a612-23b164c586ea",
+			"title": "Pass BoardObject rotation inputs through requests",
+			"description": "It was poorly handled.",
+			"category": "4d096707-4085-4dda-930c-197d016c00c7",
+			"steps": []
+		},
+		{
+			"uuid": "e59757f9-03ba-488e-a73c-96f325a64a92",
+			"title": "Fixed the \"place_centered_at\" function in BoardObject",
+			"description": "",
+			"category": "b387926a-9bc2-4530-84ac-7f2a77eb51f9",
+			"steps": []
+		},
+		{
+			"uuid": "41ac2de1-d30a-4948-9bb2-c7b62c4bca92",
+			"title": "Make BoardObjectSlot able to hold many BoardObjects",
+			"description": "Currently it cannot hold more than one object unless they are of type StackableBoardObject.\nSo, what if it could also hold multiple of any BoardObjects ? It should't stack them of course, but maybe place them randomly within the slot bounds?",
 			"category": "4d096707-4085-4dda-930c-197d016c00c7",
 			"steps": []
 		}

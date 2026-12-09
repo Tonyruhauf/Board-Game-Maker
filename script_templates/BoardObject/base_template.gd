@@ -38,16 +38,10 @@ func _process(_delta: float) -> void:
 
 func _gui_input(event: InputEvent) -> void:
 	super(event)
-	
-	if not can_interact():
-		return
 
 
 func _input(event: InputEvent) -> void:
 	super(event)
-	
-	if not can_interact():
-		return
 
 
 #func _get_visual_rotation() -> float:
@@ -58,17 +52,17 @@ func _input(event: InputEvent) -> void:
 	#rotation = value
 
 
-#func can_interact() -> bool:
+#func can_select() -> bool:
 	#return super() and #conditions
 
 
 func is_flippable() -> bool:
-	return false
+	return true
 
 
 func request_flip() -> void:
 	pass
 
 
-func _flip() -> void:
-	pass
+func _flip(animated: bool = true) -> void:
+	super(animated)

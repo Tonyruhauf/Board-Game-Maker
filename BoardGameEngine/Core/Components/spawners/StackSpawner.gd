@@ -20,7 +20,7 @@ func _spawn() -> void:
 	
 	var stack: BoardObjectStack = StackingManager.create_stack_from_data(choosen_cards)
 	for i in 3: await get_tree().process_frame
-	stack.place_centered_at(global_position)
+	stack.place_centered_at(_get_center())
 
 
 func _draw_editor_display() -> void:

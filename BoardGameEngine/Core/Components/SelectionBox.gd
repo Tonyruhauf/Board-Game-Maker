@@ -32,7 +32,7 @@ func _apply_box() -> void:
 	for obj in GameService.get_registered_objects():
 		if not is_instance_valid(obj): continue
 		if not obj is BoardObject: continue
-		if obj.is_selection_locked(): continue
+		if not obj.can_select(): continue
 		if box.has_point(obj._get_center()) and obj not in hits and obj.can_interact():
 			hits.append(obj)
 	

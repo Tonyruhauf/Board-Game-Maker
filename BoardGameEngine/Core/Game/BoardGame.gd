@@ -100,6 +100,10 @@ func _on_object_released(object: BoardObject) -> void:
 	if hovered_obj and hovered_obj is Bag:
 		if hovered_obj.try_adding_object(object): return
 	
+	# Adding to Slot
+	if hovered_obj is BoardObjectSlot:
+		if hovered_obj.try_adding_object(object): return
+	
 	# Stacking
 	if object is StackableBoardObject:
 		var stack_candidate: StackableBoardObject = object.stack_candidate
@@ -170,10 +174,16 @@ func validate_action(action: GameAction) -> bool:
 	elif action is TakeFromBagAction:
 		return true
 	
+	elif action is TakeFromSlotAction:
+		return true
+	
 	elif action is AddObjectToHandAction:
 		return true
 	
 	elif action is AddObjectToBagAction:
+		return true
+	
+	elif action is AddObjectToSlotAction:
 		return true
 	
 	elif action is RollDieAction:
@@ -245,6 +255,12 @@ func _execute_default_action(action) -> void:
 		if bag:
 			bag._pickup_object()
 	
+	elif action is TakeFromSlotAction:
+		var slot: BoardObjectSlot = GameService.get_object(action.slot_id)
+		var object: BoardObject = GameService.get_object(action.object_id)
+		if slot:
+			slot._pickup_object(object)
+	
 	elif action is AddObjectToHandAction:
 		var hand: Hand = GameService.get_object(action.hand_id)
 		var object: BoardObject = GameService.get_object(action.object_id)
@@ -256,6 +272,12 @@ func _execute_default_action(action) -> void:
 		var object: BoardObject = GameService.get_object(action.object_id)
 		if bag and object:
 			bag._add_object(object)
+	
+	elif action is AddObjectToSlotAction:
+		var slot: BoardObjectSlot = GameService.get_object(action.slot_id)
+		var object: BoardObject = GameService.get_object(action.object_id)
+		if slot and object:
+			slot._add_object(object)
 	
 	elif action is RollDieAction:
 		var die: Die = GameService.get_object(action.die_id)

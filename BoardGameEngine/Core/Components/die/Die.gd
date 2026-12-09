@@ -202,10 +202,8 @@ func request_flip() -> void:
 	game.request_action(action)
 
 
-func can_interact() -> bool:
-	if not super():
-		return false
-	return not is_rolling
+func can_select() -> bool:
+	return super() and not is_rolling
 
 
 func _play_face_animation() -> void:
