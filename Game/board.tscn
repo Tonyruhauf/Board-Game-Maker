@@ -9,18 +9,33 @@
 [ext_resource type="Texture2D" uid="uid://cc7w6rbfmj1td" path="res://red_icon.png" id="8_prkuv"]
 [ext_resource type="Script" uid="uid://46mmmus18g3m" path="res://BoardGameEngine/Core/Components/StackableBoardObject.gd" id="8_sbf3a"]
 [ext_resource type="Resource" uid="uid://6q7p870fjwmx" path="res://Game/resources/decks/fishes_deck.tres" id="9_3owx7"]
+[ext_resource type="Script" uid="uid://b287j3hmroy1h" path="res://BoardGameEngine/Core/Components/card/Card.gd" id="10_g0dfr"]
 [ext_resource type="Texture2D" uid="uid://c1nvpsrx2r06b" path="res://icon.png" id="10_sbf3a"]
 [ext_resource type="Script" uid="uid://qd53lshjo0hu" path="res://BoardGameEngine/Core/Components/BoardObjectSlot.gd" id="11_mxuk4"]
 [ext_resource type="Script" uid="uid://b7dgtolegskgt" path="res://BoardGameEngine/Core/Components/BoardObjectSlotDefinition.gd" id="12_g0dfr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prkuv"]
 
+[sub_resource type="Resource" id="Resource_rxjn2"]
+script = ExtResource("12_g0dfr")
+filter_by_class = true
+allowed_classes = Array[GDScript]([ExtResource("7_3ku0t")])
+max_amount = -1
+size = Vector2(428, 428)
+border_width = 6.0
+object_class = ExtResource("11_mxuk4")
+metadata/_custom_type_script = "uid://b7dgtolegskgt"
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sbf3a"]
 bg_color = Color(0.3372549, 0.59607846, 0.9607843, 1)
 
 [sub_resource type="Resource" id="Resource_mxuk4"]
 script = ExtResource("12_g0dfr")
-max_amount = 3
+filter_by_class = true
+allowed_classes = Array[GDScript]([ExtResource("10_g0dfr")])
+max_amount = -1
+size = Vector2(311, 428)
+is_invisible = true
 object_class = ExtResource("11_mxuk4")
 metadata/_custom_type_script = "uid://b7dgtolegskgt"
 
@@ -89,16 +104,32 @@ use_stylebox = true
 stylebox = SubResource("StyleBoxFlat_prkuv")
 metadata/_custom_type_script = "uid://of3ejt08v63b"
 
+[node name="BoardObjectSlot" type="TextureRect" parent="Defausse" unique_id=1630010721]
+layout_mode = 0
+offset_right = 428.0
+offset_bottom = 428.0
+script = ExtResource("11_mxuk4")
+slot_def = SubResource("Resource_rxjn2")
+metadata/_custom_type_script = "uid://qd53lshjo0hu"
+
 [node name="Catches" type="TextureRect" parent="." unique_id=566920611]
 auto_translate_mode = 1
-offset_left = 651.0
+offset_left = 563.0
 offset_top = 259.0
-offset_right = 962.0
+offset_right = 874.0
 offset_bottom = 687.0
 script = ExtResource("7_f38gw")
 use_stylebox = true
 stylebox = SubResource("StyleBoxFlat_sbf3a")
 metadata/_custom_type_script = "uid://of3ejt08v63b"
+
+[node name="BoardObjectSlot" type="TextureRect" parent="Catches" unique_id=333689732]
+layout_mode = 0
+offset_right = 311.0
+offset_bottom = 428.0
+script = ExtResource("11_mxuk4")
+slot_def = SubResource("Resource_mxuk4")
+metadata/_custom_type_script = "uid://qd53lshjo0hu"
 
 [node name="StackableBoardObject" type="TextureRect" parent="." unique_id=475705445]
 offset_right = 119.0
@@ -108,12 +139,3 @@ script = ExtResource("8_sbf3a")
 front_texture = ExtResource("8_prkuv")
 back_texture = ExtResource("10_sbf3a")
 metadata/_custom_type_script = "uid://46mmmus18g3m"
-
-[node name="BoardObjectSlot" type="TextureRect" parent="." unique_id=333689732]
-offset_left = 372.0
-offset_top = -467.0
-offset_right = 652.0
-offset_bottom = -67.0
-script = ExtResource("11_mxuk4")
-slot_def = SubResource("Resource_mxuk4")
-metadata/_custom_type_script = "uid://qd53lshjo0hu"

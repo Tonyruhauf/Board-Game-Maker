@@ -3,6 +3,7 @@
 class_name BoardObjectSlot extends BoardObject
 
 
+@export_tool_button("Save Node Size") var save_node_size_button = _set_def_size_from_self
 @export var slot_def: BoardObjectSlotDefinition:
 	set(value):
 		slot_def = value
@@ -10,6 +11,7 @@ class_name BoardObjectSlot extends BoardObject
 		update_slot()
 
 var objects: Array[BoardObject]
+var _placed_objects: Array[BoardObject]
 var _pressed_object: BoardObject = null
 
 
@@ -28,6 +30,10 @@ func update_slot() -> void:
 	queue_redraw()
 
 
+func _set_def_size_from_self() -> void:
+	slot_def.size = size
+
+
 func get_object_setup() -> ObjectSetup:
 	var obj_setup: ObjectSetup = super()
 	obj_setup.register_setup({
@@ -43,16 +49,11 @@ func restore_setup(obj_setup: ObjectSetup) -> void:
 
 func try_adding_object(obj: BoardObject) -> bool:
 	if not obj: return false
-	if get_objects_count() >= slot_def.max_amount: return false
-	if objects.has(obj): return false
 	if is_instance_of(obj, BoardObjectStack): return false
-	
-	if not objects.is_empty():
-		var first_obj: BoardObject = objects[0]
-		if not is_instance_of(first_obj, StackableBoardObject):
-			return false
-		elif is_instance_of(obj, StackableBoardObject):
-			if not obj.can_stack(first_obj): return false
+	if get_objects_count() >= slot_def.max_amount and slot_def.max_amount != -1: return false
+	if objects.has(obj): return false
+	if slot_def.filter_by_class and not slot_def.allowed_classes.has(obj.get_script()):
+		return false
 	
 	request_adding_object(obj)
 	return true
@@ -72,34 +73,60 @@ func _add_object(obj: BoardObject) -> void:
 	
 	if objects.is_empty():
 		GameService.selection.remove(obj)
-		obj.lock_all()
 		obj.place_centered_at(_get_center())
-		obj.gui_input.connect(_on_object_gui_input.bind(obj))
+		objects.append(obj)
+		_on_object_added(obj)
+	else:
+		var first_object: BoardObject = objects[0]
 		
-	elif objects[0] is BoardObjectStack:
-		var action: GameAction = StackWithObjectAction.new(
-			GameService.local_player.ID,
-			obj.id,
-			objects[0].id
+		if first_object is BoardObjectStack:
+			var action: GameAction = StackWithObjectAction.new(
+				GameService.local_player.ID,
+				obj.id,
+				first_object.id
+			)
+			GameService.game.request_action(action)
+			return
+		
+		elif first_object is StackableBoardObject and obj is StackableBoardObject:
+			_disconnect_objects_signals()
+			
+			var stackable_objects: Array[StackableBoardObject]
+			stackable_objects.assign(objects)
+			stackable_objects.append(obj)
+			var stack := StackingManager.create_stack(stackable_objects)
+			
+			objects = [stack]
+			_on_object_added(stack)
+			
+			await get_tree().process_frame
+			stack.place_centered_at(_get_center())
+			return
+		
+		else:
+			objects.append(obj)
+			_on_object_added(obj)
+			_place_objects_randomly()
+			return
+
+
+func _place_objects_randomly() -> void:
+	for obj in objects:
+		if _placed_objects.has(obj): continue
+		
+		var obj_margin: Vector2 = obj.size / 2
+		var random_pos: Vector2 = Vector2(
+			randf_range(global_position.x + obj_margin.x, global_position.x + size.x - obj_margin.x),
+			randf_range(global_position.y + obj_margin.y, global_position.y + size.y - obj_margin.y)
 		)
-		GameService.game.request_action(action)
-		return
-	
-	objects.append(obj)
-	
-	if objects.size() >= 2:
-		_disconnect_objects_signals()
 		
-		var stackable_objects: Array[StackableBoardObject]
-		stackable_objects.assign(objects)
-		var stack := StackingManager.create_stack(stackable_objects)
-		stack.lock_all()
-		stack.gui_input.connect(_on_object_gui_input.bind(stack))
-		
-		objects = [stack]
-		
-		await get_tree().process_frame
-		stack.place_centered_at(_get_center())
+		obj.place_centered_at(random_pos)
+		_placed_objects.append(obj)
+
+
+func _on_object_added(obj) -> void:
+	obj.lock_all()
+	obj.gui_input.connect(_on_object_gui_input.bind(obj))
 
 
 func _disconnect_objects_signals() -> void:
@@ -159,6 +186,8 @@ func _release_object(obj: BoardObject) -> void:
 		_pressed_object = null
 	
 	objects.erase(obj)
+	_placed_objects.erase(obj)
+	
 	obj.unlock_all()
 	obj.gui_input.disconnect(_on_object_gui_input)
 
