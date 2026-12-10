@@ -76,6 +76,8 @@
 			"uuid": "a549cb8e-33c4-4150-ac7e-0bccba3425e2",
 			"title": "Ideas for later",
 			"tasks": [
+				"8b98fb3c-7f20-4499-8801-118528fb70bc",
+				"39f077fe-0fed-472c-88e2-ee60e094a722",
 				"93ef5ef5-e7ca-442e-9116-6f1fd3572f1f",
 				"32a52bcf-a261-465e-af36-2290573cbf43",
 				"97bb5bff-fbfb-41a0-92a6-4c011e6e82ea",
@@ -89,15 +91,15 @@
 			"tasks": [
 				"f2616c12-0e06-4d8e-9c15-494bb96260b3",
 				"feebaa5c-c7fb-49d4-87a0-0fd03ec9cf40",
-				"0d48eb60-1831-4e04-ae6b-7d29f3eb09dd",
-				"8b98fb3c-7f20-4499-8801-118528fb70bc",
-				"39f077fe-0fed-472c-88e2-ee60e094a722"
+				"d15b7ace-e9e6-4440-be24-0f5bf5551a95"
 			]
 		},
 		{
 			"uuid": "d5c8ccba-8494-498a-9fdf-2eef6f6c4c3f",
 			"title": "✅ Completed",
 			"tasks": [
+				"0d48eb60-1831-4e04-ae6b-7d29f3eb09dd",
+				"e0b9f1bf-3347-4e49-a06b-78d3ee1d41f4",
 				"ebd3e034-2a9f-4985-bedc-ce71fa1ef440",
 				"41ac2de1-d30a-4948-9bb2-c7b62c4bca92",
 				"1e46fde5-5754-45eb-b48f-4085d2c05609",
@@ -1403,7 +1405,7 @@
 		{
 			"uuid": "0d48eb60-1831-4e04-ae6b-7d29f3eb09dd",
 			"title": "Implement a way to turn the camera",
-			"description": "Could be great for multiplayer.",
+			"description": "",
 			"category": "4d096707-4085-4dda-930c-197d016c00c7",
 			"steps": []
 		},
@@ -1419,6 +1421,20 @@
 			"title": "Add a way for devs to define a default setup to each player camera",
 			"description": "",
 			"category": "4d096707-4085-4dda-930c-197d016c00c7",
+			"steps": []
+		},
+		{
+			"uuid": "e0b9f1bf-3347-4e49-a06b-78d3ee1d41f4",
+			"title": "10/12/2026",
+			"description": "",
+			"category": "e4504c36-30ac-488a-bc61-7614e79cfe09",
+			"steps": []
+		},
+		{
+			"uuid": "d15b7ace-e9e6-4440-be24-0f5bf5551a95",
+			"title": "Multiplayer Implementation Plan",
+			"description": "Instead of each player having its own camera, I think this is better:\n(NOTE: all of this are ideas, they probably need more reflexion).\n\n1. Implement a way to define the visibility(existence) of a node in multiplayer:\nGlobal -> Every player see this object.\nLocal ->  Each player has its own copy and cannot see the ones of others (e.g, each player board).\nSingle -> Only this player can see it, and its not something that other have too, (eg, a player's card).\n\n2. Add a way to define the side of a player ??\nLike, Player A side is Vector2(0.0, 1.0) (bottom), and Player B side is Vector2(0.5, -0.5) (top right).\nThis would NOT actually place the players there, but it could be used for better animations and stuff.\nFor example, Player B grabs a card that Player A can see, and put it in its hand, then instead of showing where the card is actually moving (the bottom of the screen) which would look strange to Player A, the game applies a direction offset based on the Player B side, so to Player A it look like the card is going toward the top right, as if Player B was there.\n\n3. Add a way to define player boxes (idk how it could be called).\nJust a box that prevent objects inside from being dragged outside it, like that a player cannot place a dice anywhere in the screen and confuse other players.",
+			"category": "b38dfdd7-c810-470a-a4a8-5fea65ae8f77",
 			"steps": []
 		}
 	],
