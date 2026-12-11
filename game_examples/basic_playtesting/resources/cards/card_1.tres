@@ -1,11 +1,9 @@
-[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dv3h80hmj7i00"]
+[gd_resource type="Resource" script_class="CardDefinition" format=3 uid="uid://dv3h80hmj7i00"]
 
-[ext_resource type="Texture2D" uid="uid://5m0uq2rychda" path="res://BoardGameEngine/Shared Assets/card_back_template.png" id="1_r83xx"]
-[ext_resource type="Texture2D" uid="uid://ccuctuejnfanr" path="res://BoardGameEngine/Shared Assets/card_template.png" id="2_kpttu"]
+[ext_resource type="Script" uid="uid://b287j3hmroy1h" path="res://BoardGameEngine/Core/Components/card/Card.gd" id="1_wwdw5"]
 [ext_resource type="Script" uid="uid://bxkuwp2mvjcnd" path="res://BoardGameEngine/Core/Components/card/CardDefinition.gd" id="3_5ule7"]
 
 [resource]
 script = ExtResource("3_5ule7")
-front_texture = ExtResource("2_kpttu")
-back_texture = ExtResource("1_r83xx")
+object_class = ExtResource("1_wwdw5")
 metadata/_custom_type_script = "uid://bxkuwp2mvjcnd"

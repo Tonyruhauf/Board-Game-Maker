@@ -5,9 +5,7 @@
 [ext_resource type="Script" uid="uid://46mmmus18g3m" path="res://BoardGameEngine/Core/Components/StackableBoardObject.gd" id="3_a3isj"]
 [ext_resource type="Texture2D" uid="uid://cc7w6rbfmj1td" path="res://red_icon.png" id="4_j450l"]
 [ext_resource type="Script" uid="uid://b287j3hmroy1h" path="res://BoardGameEngine/Core/Components/card/Card.gd" id="5_0awbp"]
-[ext_resource type="Resource" uid="uid://dv3h80hmj7i00" path="res://game_examples/basic_playtesting/resources/cards/card_1.tres" id="6_6o71o"]
 [ext_resource type="Script" uid="uid://cqw2j4gi4rn04" path="res://BoardGameEngine/Core/Components/die/Die.gd" id="7_j6qq0"]
-[ext_resource type="Resource" uid="uid://lq0mlcvlmj1q" path="res://BoardGameEngine/Resources/dices/d6.tres" id="8_1bc15"]
 [ext_resource type="Texture2D" uid="uid://0hyywhoep002" path="res://BoardGameEngine/Shared Assets/Bag.png" id="9_fyfsb"]
 [ext_resource type="Script" uid="uid://cw0tnboejn7cw" path="res://BoardGameEngine/Core/Components/bag/Bag.gd" id="10_tbqh1"]
 
@@ -61,7 +59,6 @@ offset_top = 1505.0
 offset_right = 1499.0
 offset_bottom = 1545.0
 script = ExtResource("5_0awbp")
-data = ExtResource("6_6o71o")
 
 [node name="Card2" type="TextureRect" parent="." unique_id=1085495630]
 offset_left = 1816.0
@@ -69,7 +66,6 @@ offset_top = 1597.0
 offset_right = 1856.0
 offset_bottom = 1637.0
 script = ExtResource("5_0awbp")
-data = ExtResource("6_6o71o")
 
 [node name="Card3" type="TextureRect" parent="." unique_id=797697866]
 offset_left = 1553.0
@@ -77,7 +73,6 @@ offset_top = 1778.0
 offset_right = 1593.0
 offset_bottom = 1818.0
 script = ExtResource("5_0awbp")
-data = ExtResource("6_6o71o")
 
 [node name="Card4" type="TextureRect" parent="." unique_id=1074176687]
 offset_left = 1459.0
@@ -85,7 +80,6 @@ offset_top = 1505.0
 offset_right = 1499.0
 offset_bottom = 1545.0
 script = ExtResource("5_0awbp")
-data = ExtResource("6_6o71o")
 
 [node name="Card5" type="TextureRect" parent="." unique_id=943431356]
 offset_left = 1816.0
@@ -93,7 +87,6 @@ offset_top = 1597.0
 offset_right = 1856.0
 offset_bottom = 1637.0
 script = ExtResource("5_0awbp")
-data = ExtResource("6_6o71o")
 
 [node name="Card6" type="TextureRect" parent="." unique_id=364759589]
 offset_left = 1553.0
@@ -101,7 +94,6 @@ offset_top = 1778.0
 offset_right = 1593.0
 offset_bottom = 1818.0
 script = ExtResource("5_0awbp")
-data = ExtResource("6_6o71o")
 
 [node name="Card7" type="TextureRect" parent="." unique_id=1919486115]
 offset_left = 1459.0
@@ -109,7 +101,6 @@ offset_top = 1505.0
 offset_right = 1499.0
 offset_bottom = 1545.0
 script = ExtResource("5_0awbp")
-data = ExtResource("6_6o71o")
 
 [node name="Card8" type="TextureRect" parent="." unique_id=973855106]
 offset_left = 1816.0
@@ -117,7 +108,6 @@ offset_top = 1597.0
 offset_right = 1856.0
 offset_bottom = 1637.0
 script = ExtResource("5_0awbp")
-data = ExtResource("6_6o71o")
 
 [node name="Card9" type="TextureRect" parent="." unique_id=1163074398]
 offset_left = 1553.0
@@ -125,7 +115,6 @@ offset_top = 1778.0
 offset_right = 1593.0
 offset_bottom = 1818.0
 script = ExtResource("5_0awbp")
-data = ExtResource("6_6o71o")
 
 [node name="Die" type="TextureRect" parent="." unique_id=1908127915]
 custom_minimum_size = Vector2(160, 160)
@@ -134,7 +123,6 @@ offset_top = 1964.0
 offset_right = 2403.0
 offset_bottom = 2124.0
 script = ExtResource("7_j6qq0")
-data = ExtResource("8_1bc15")
 
 [node name="Bag" type="TextureRect" parent="." unique_id=117009154]
 offset_left = 1961.9999

@@ -1,12 +1,12 @@
-[gd_resource type="Resource" script_class="ActionCardData" format=3 uid="uid://cux4ojfa3a46u"]
+[gd_resource type="Resource" script_class="ActionCardDefinition" format=3 uid="uid://cux4ojfa3a46u"]
 
 [ext_resource type="Texture2D" uid="uid://dxgjsx726ru5u" path="res://Game/textures/action_icon_pentagon.png" id="1_4r7dq"]
 [ext_resource type="Script" uid="uid://fpa33yx2g6sl" path="res://Game/classes/card_types/ActionCardDefinition.gd" id="2_s3pbq"]
+[ext_resource type="Script" uid="uid://b287j3hmroy1h" path="res://BoardGameEngine/Core/Components/card/Card.gd" id="2_xqas7"]
 
 [resource]
 script = ExtResource("2_s3pbq")
 icon = ExtResource("1_4r7dq")
 size = Vector2(168, 240)
-hand_flip_preference = null
-card_builder_path = null
+object_class = ExtResource("2_xqas7")
 metadata/_custom_type_script = "uid://fpa33yx2g6sl"

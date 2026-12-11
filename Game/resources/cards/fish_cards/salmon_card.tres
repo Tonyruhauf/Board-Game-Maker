@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="FishCardData" format=3 uid="uid://bpuby1kfn3j6b"]
+[gd_resource type="Resource" script_class="FishCardDefinition" format=3 uid="uid://bpuby1kfn3j6b"]
 
 [ext_resource type="Texture2D" uid="uid://c3y2abytuwi6a" path="res://Game/textures/salmon.png" id="1_vmj7e"]
 [ext_resource type="Script" uid="uid://b287j3hmroy1h" path="res://BoardGameEngine/Core/Components/card/Card.gd" id="2_0pniy"]
@@ -10,6 +10,6 @@ name = "Saumon"
 points = 4
 requirements = Array[int]([0, 1])
 background = ExtResource("1_vmj7e")
-object_class = ExtResource("2_0pniy")
 card_builder_path = "res://Game/card_builders/FishCardData.tscn"
+object_class = ExtResource("2_0pniy")
 metadata/_custom_type_script = "uid://c80kh5coq18gk"
